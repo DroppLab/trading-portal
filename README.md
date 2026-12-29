@@ -11,7 +11,8 @@ A personal, noise-free charting page: candles, chosen indicators, a local watchl
 
 ## Features
 - Timeframes 15m, 1H, 4H, 1D, 1W, 1M.
-- Indicators: volume, SMA (2), EMA, Bollinger Bands, RSI, Stochastic, MACD; periods in ⚙.
+- 95 indicators from TradingView's built-in list, with the same names, defaults and formulas: search them in the ƒx menu. The same indicator can be added several times; every one has its own lengths, source, levels, lines and colors (⚙ next to its name). 70 of them were compared with TradingView's own chart on BTCUSDT 1D on 2026-12-29 and agree within 0.2%. Totals that add up from the first candle (OBV, Accumulation/Distribution, PVT, NVI, PVI) have the same shape but another level, because less history is loaded.
+- Not included, because the free data does not have it or it needs other symbols: on-chain and fundamental data, open interest, funding, advance/decline, correlation, volume delta. Also not included: Technical Ratings, auto fib and auto trend lines.
 - Custom indicators (ƒx): JavaScript scripts that draw lines, histograms and buy/sell arrows, with signal statistics compared to any bar. Statistics on history, not trading advice.
 - 1 to 5 screens of the same ticker, each with its own timeframe, indicators and scale (triple-screen style). Click a screen to select it; the toolbar edits the selected screen.
 - Strategies on the chart (ƒx menu): the rules of the Telegram bot with a green/red background, LONG/SHORT labels and a table with the current state and the result on the loaded history after fees. A label with "?" means the candle has not closed yet. On the chart: the eye hides and shows the strategy, the gear opens the settings (every length, filter, stop, position size, cost and color), the cross removes it. Settings are kept per screen in the browser; "Bot settings" brings the defaults back. They never change the Telegram bot.
@@ -20,6 +21,7 @@ A personal, noise-free charting page: candles, chosen indicators, a local watchl
 - Indicator panes move up and down with the ▲▼ buttons on each pane.
 - Timeframe, indicators and number of screens are picked from dropdown menus.
 - Drag the line between screens, between the charts and the watchlist, or between panes to resize them. Double-click a line between screens or at the watchlist to reset it. Sizes are saved in the browser, separately for each number of screens.
+- Fib retracement, extension, time zones and speed fan have TradingView's levels and colors. Their ⚙ (or a double click) sets every level, its color, the background, reverse, extended lines, labels and levels by the log scale; "Save as default" keeps the set for new drawings.
 - RSI and Stochastic: a fixed 0 to 100 scale, shaded zones 0-30 and 70-100 and a dashed line at 50. The ⚙ on the pane changes the limits, colors and strength.
 - MACD histogram in four colors: green growing, light green shrinking, red falling, light red recovering.
 - Arithmetic or logarithmic scale of the price: the `log` button at the bottom right of the price chart.
