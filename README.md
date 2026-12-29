@@ -2,7 +2,7 @@
 
 A personal, noise-free charting page: candles, chosen indicators, a local watchlist. No accounts, no feeds, no ads.
 
-**Live:** https://cryptoboomeu.github.io/portal/
+**Live:** https://dropplab.github.io/trading-portal/
 
 ## Data
 - Crypto: Binance public API (Bybit as a fallback), no key needed. Tickers like `BTCUSDT` or just `BTC`.
@@ -18,7 +18,10 @@ A personal, noise-free charting page: candles, chosen indicators, a local watchl
 - 16-hour candles for crypto, built from 8-hour ones and counted like in the bot.
 - Indicator panes move up and down with the ▲▼ buttons on each pane.
 - Timeframe, indicators and number of screens are picked from dropdown menus.
-- Arithmetic or logarithmic scale for each pane separately: the `log` button at the bottom right of every pane.
+- Drag the line between screens, between the charts and the watchlist, or between panes to resize them. Double-click a line between screens or at the watchlist to reset it. Sizes are saved in the browser, separately for each number of screens.
+- RSI and Stochastic: a fixed 0 to 100 scale, shaded zones 0-30 and 70-100 and a dashed line at 50. The ⚙ on the pane changes the limits, colors and strength.
+- MACD histogram in four colors: green growing, light green shrinking, red falling, light red recovering.
+- Arithmetic or logarithmic scale of the price: the `log` button at the bottom right of the price chart.
 - Watchlist saved locally.
 - Drawing tools on the left toolbar (a row on phones): trend line, ray, extended line, arrow, horizontal and vertical lines, parallel channel, regression trend, pitchfork, Fib retracement, trend-based Fib extension, Fib time zones, Fib speed fan, Gann fan, rectangle, ellipse, triangle, brush, text, price label, price/date ranges, long and short positions. Click the small corner arrow (or long-press) to pick a tool in a group. Click to place points or drag; select a drawing to move it, drag its handles, change color, width, dash or delete it. Magnet snaps to open/high/low/close; Ctrl+Z undoes, Del deletes. Drawings are saved per ticker and show on every timeframe and screen.
 
@@ -32,6 +35,8 @@ A personal, noise-free charting page: candles, chosen indicators, a local watchl
 - Try it: `python3 signals/bot.py --dry-run`. Tests: `python3 -m unittest discover signals`.
 
 Single static file (`index.html`) using [Lightweight Charts](https://github.com/tradingview/lightweight-charts) 5.0.9.
+
+![resized screens, zones and MACD colors](docs/resize-zones.png)
 
 ![strategy](docs/strategy-1d.png)
 

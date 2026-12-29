@@ -22,7 +22,7 @@ header{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
 .ico:hover,.ico.on{color:var(--ink);border-color:var(--mute)}
 #star.on{color:var(--sma1);border-color:var(--sma1)}
 .sp{flex:1}
-main{display:grid;grid-template-columns:minmax(0,1fr) 230px;min-height:0}
+main{position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--wlw,230px);min-height:0}
 #wrap{position:relative;min-height:0}
 
 .legend{position:absolute;left:10px;top:8px;z-index:3;pointer-events:none;font-variant-numeric:tabular-nums;line-height:1.5}
@@ -105,19 +105,11 @@ details.api pre{background:#0a0d11;border:1px solid var(--line);border-radius:6p
   .legend .t{font-size:14px}
   .legend div.s{display:none}
 }
-#screens{position:absolute;inset:0;display:grid;gap:1px;background:var(--line)}
-.scr{position:relative;background:var(--bg);min-height:0;overflow:hidden}
+#screens{position:absolute;inset:0;background:var(--line)}
+.scr{position:absolute;background:var(--bg);min-height:0;overflow:hidden}
 .scr .chart{position:absolute;inset:0}
 #screens:not(.n1) .scr.act{box-shadow:inset 0 0 0 1px var(--acc);z-index:1}
 #screens:not(.n1) .scr.act .legend .t{color:#9cc0ff}
-.n1{grid-template-columns:1fr}
-.n2{grid-template-columns:1fr 1fr}
-.n3{grid-template-columns:repeat(3,1fr)}
-.n4{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
-.n5{grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr}
-.n5 .scr{grid-column:span 2}
-.n5 .scr:nth-child(-n+2){grid-column:span 3}
-@media(max-width:1300px){.n3{grid-template-columns:1fr 1fr;grid-template-rows:1.2fr 1fr}.n3 .scr:first-child{grid-column:1/3}}
 .plb{position:absolute;left:4px;z-index:3;font-size:11px;color:var(--mute);display:flex;gap:0;align-items:center;background:#0d1014d9;border-radius:4px;padding:0 0 0 6px;white-space:nowrap}
 .plb button{background:none;border:0;color:var(--mute);cursor:pointer;padding:3px 6px;font-size:10px;line-height:1}
 .plb button:hover{color:var(--ink)}
@@ -174,6 +166,9 @@ aside h2 button:hover{color:var(--ink)}
 .stp td.up{color:var(--up)}.stp td.dn{color:var(--down)}
 .stp .n{max-width:230px;font-size:11px;line-height:1.35}
 .stp .bl{background:var(--cl);color:#06201c}.stp .bs{background:var(--cs);color:#fff}.stp .bn{background:var(--line)}
+#dlg fieldset{border:0;border-top:1px solid var(--line);margin:12px 0 0;padding:6px 0 0}
+#dlg legend{font-size:12px;font-weight:600;color:var(--ink);padding:0 8px 0 0}
+#dlg{color-scheme:dark}
 #sdlg{color-scheme:dark;width:min(440px,94vw)}
 #st_f{max-height:min(62svh,620px);overflow:auto;margin:0 -8px;padding:0 8px}
 #sdlg fieldset{border:0;border-top:1px solid var(--line);margin:0 0 6px;padding:6px 0 0}
@@ -181,7 +176,7 @@ aside h2 button:hover{color:var(--ink)}
 #sdlg select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 6px;font:inherit;font-size:16px;width:100%}
 #sdlg label{grid-template-columns:minmax(0,1fr) 150px}
 #sdlg input[type=checkbox]{width:20px;height:20px;justify-self:end;accent-color:var(--acc)}
-#sdlg input[type=color]{width:52px;height:30px;padding:2px;justify-self:end;cursor:pointer}
+#dlg input[type=color],#sdlg input[type=color]{width:52px;height:30px;padding:2px;justify-self:end;cursor:pointer}
 body.lgmin .scr .stp .more{display:none}
 #screens:not(.n1) .stp .more{display:none}
 #screens:not(.n1) .stp{top:auto;bottom:34px;left:6px;right:auto}
@@ -227,7 +222,22 @@ body:not(.drawmode) .dl .hitf{pointer-events:all;cursor:move}
   #dtb{position:static;flex-direction:row;width:auto;overflow-x:auto;overflow-y:hidden;border-right:0;border-bottom:1px solid var(--line);padding:4px 8px}
   #dtb hr{width:1px;height:22px;border:0;border-left:1px solid var(--line);margin:0 4px}
   #wrap #screens{position:static;left:0}
+  .scr{position:relative;left:auto!important;top:auto!important;width:auto!important;height:62svh!important}
+  #screens:not(.n1) .scr{height:52svh!important}
 }
+.spl{position:absolute;z-index:6;touch-action:none}
+.spl::after{content:"";position:absolute;background:var(--acc);opacity:0;transition:opacity .12s}
+.spl:hover::after,.spl.on::after{opacity:1}
+.spl.v{width:9px;margin-left:-5px;cursor:col-resize}
+.spl.v::after{left:3px;width:3px;top:0;bottom:0}
+.spl.h{height:9px;margin-top:-5px;cursor:row-resize}
+.spl.h::after{top:3px;height:3px;left:0;right:0}
+#wlSpl{right:calc(var(--wlw,230px) - 5px);top:0;bottom:0}
+@media(pointer:coarse){.spl.v{width:21px;margin-left:-11px}.spl.v::after{left:9px}.spl.h{height:21px;margin-top:-11px}.spl.h::after{top:9px}#wlSpl{right:calc(var(--wlw,230px) - 11px)}}
+body.wlhide #wlSpl{display:none}
+body.rsz{user-select:none;-webkit-user-select:none}
+body.rsz .chart{pointer-events:none}
+@media(max-width:760px){.spl{display:none}}
 </style>
 </head>
 <body>
@@ -243,6 +253,7 @@ body:not(.drawmode) .dl .hitf{pointer-events:all;cursor:move}
 <main>
   <div id="wrap"><nav id="dtb" aria-label="Drawing tools"></nav><div id="screens"></div></div>
   <div id="stats"></div>
+  <div class="spl v" id="wlSpl" title="Drag to resize, double-click to reset"></div>
   <aside><h2>Watchlist<button type="button" id="wlRef" title="Refresh stock prices now (1 credit per stock)">⟳</button><button type="button" id="wlClose" title="Hide the watchlist" style="margin-left:0">»</button></h2><div id="wl"></div><div id="tdUse"></div></aside>
 </main>
 <dialog id="dlg">
@@ -255,9 +266,9 @@ body:not(.drawmode) .dl .hitf{pointer-events:all;cursor:move}
     <label>EMA<input id="s_ema" type="number" min="2" max="500"></label>
     <label>Bollinger period<input id="s_bbp" type="number" min="2" max="200"></label>
     <label>Bollinger σ<input id="s_bbk" type="number" min="0.5" max="5" step="0.1"></label>
-    <label>RSI<input id="s_rsi" type="number" min="2" max="100"></label>
-    <label>Stochastic (%K, smooth, %D)<input id="s_stoch" placeholder="14,3,3"></label>
     <label>MACD (fast, slow, signal)<input id="s_macd" placeholder="12,26,9"></label>
+    <fieldset id="s_z_rsi"><legend>RSI</legend><label>Period<input id="s_rsi" type="number" min="2" max="100"></label></fieldset>
+    <fieldset id="s_z_stoch"><legend>Stochastic</legend><label>%K, smooth, %D<input id="s_stoch" placeholder="14,3,3"></label></fieldset>
     <div class="btns"><button class="btn g" value="cancel">Cancel</button><button class="btn" value="ok" id="s_ok">Save</button></div>
   </form>
 </dialog>
@@ -315,7 +326,8 @@ const store = {
 const TFS = [['15m','15m','15min'],['1H','1h','1h'],['4H','4h','4h'],['16H','8h',null],['1D','1d','1day'],['1W','1w','1week'],['1M','1M','1month']];
 const INDS = [['vol','Volume'],['sma1','SMA'],['sma2','SMA'],['ema','EMA'],['bb','BB'],['rsi','RSI'],['stoch','Stoch'],['macd','MACD']];
 const PANE_IND = ['rsi','stoch','macd'];
-const DEF_P = {key:'', sma1:50, sma2:200, ema:20, bbp:20, bbk:2, rsi:14, macd:[12,26,9], stoch:[14,3,3]};
+const DEF_P = {key:'', sma1:50, sma2:200, ema:20, bbp:20, bbk:2, rsi:14, macd:[12,26,9], stoch:[14,3,3],
+  z:{rsi:{lo:30,hi:70,cl:'#26a69a',ch:'#ef5350',o:15}, stoch:{lo:30,hi:70,cl:'#26a69a',ch:'#ef5350',o:15}}}; /* zones 0..lo and hi..100, colors, strength in % */
 const CRYPTO_BASES = new Set('BTC ETH SOL BNB XRP DOGE ADA TON AVAX LINK DOT LTC TRX SUI PEPE SHIB NEAR APT ARB OP UNI ATOM XLM BCH ETC FIL HBAR INJ TIA WIF'.split(' '));
 const MAXN = 5;
 /* Default screens: a triple-screen style set, then two more */
@@ -336,7 +348,9 @@ let S = {
   act: 0,
   scr: store.get('scr',null),
   lgmin: store.get('lgmin',false),
-  wlhide: store.get('wlhide',false)
+  wlhide: store.get('wlhide',false),
+  wlw: store.get('wlw',230), /* watchlist width, px */
+  sz: store.get('sz',{})     /* sizes of the screens for each layout */
 };
 if (!Array.isArray(S.scr)){ /* migrate single-chart settings */
   const ind = store.get('ind',{vol:true,sma1:true,sma2:true,rsi:true});
@@ -344,9 +358,9 @@ if (!Array.isArray(S.scr)){ /* migrate single-chart settings */
   S.scr = [{tf:store.get('tf','1D'), ind, order:[]}];
 }
 S.cu = S.cu.map(({id,name,code})=>({id,name,code}));
-S.scr.forEach(c=>{ if(!c.logs) c.logs = c.log ? {main:true} : {}; delete c.log; });
+S.scr.forEach(c=>{ c.logs = (c.logs ? c.logs.main : c.log) ? {main:true} : {}; delete c.log; }); /* log scale: price only */
 S.n = Math.min(MAXN, Math.max(1, +S.n||1));
-const save = () => { ['sym','wl','p','cu','n','lgmin','wlhide'].forEach(k=>store.set(k,S[k])); store.set('scr',S.scr.map(c=>({tf:c.tf, ind:c.ind, order:c.order||[], logs:c.logs||{}, sp:c.sp||{}, sth:!!c.sth}))); };
+const save = () => { ['sym','wl','p','cu','n','lgmin','wlhide','wlw','sz'].forEach(k=>store.set(k,S[k])); store.set('scr',S.scr.map(c=>({tf:c.tf, ind:c.ind, order:c.order||[], logs:c.logs||{}, sp:c.sp||{}, sth:!!c.sth, ph:c.ph}))); };
 function ensureScreens(){ while(S.scr.length<S.n){ const d=DEF_SCR[S.scr.length]||DEF_SCR[0]; S.scr.push({tf:d.tf, ind:Object.assign({},d.ind), order:[], logs:{}}); } }
 ensureScreens();
 
@@ -877,9 +891,24 @@ const fmtV = x => x>=1e9?(x/1e9).toFixed(2)+'B':x>=1e6?(x/1e6).toFixed(2)+'M':x>
 const pc = x => (x>=0?'+':'')+x.toFixed(2)+'%';
 const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+/* MACD histogram: full color while the bar moves away from zero, light when it shrinks back */
+const macdCol = (h,prev,up,dn) => h>=0 ? (prev==null||h>=prev?up:'#8ed8ce') : (prev==null||h<=prev?dn:'#f9aaa7');
 function paneName(k){ const P=S.p;
   if (k==='rsi') return 'RSI '+P.rsi; if (k==='stoch') return 'Stoch '+P.stoch.join(','); if (k==='macd') return 'MACD '+P.macd.join(',');
   const c=S.cu.find(x=>'cu:'+x.id===k); return c?c.name:k; }
+
+/* colored zones of an oscillator, 0..lo and hi..100 */
+class ZoneLayer {
+  constructor(z){ this.z=z; this.v=[{zOrder:()=>'bottom', renderer:()=>({draw:t=>t.useMediaCoordinateSpace(o=>this.draw(o.context,o.mediaSize))})}]; }
+  attached(p){ this.p=p; }
+  detached(){ this.p=null; }
+  paneViews(){ return this.v; }
+  updateAllViews(){}
+  draw(c, size){
+    const z=this.z, y=v=>this.p.series.priceToCoordinate(v), a=Math.round(z.o*2.55).toString(16).padStart(2,'0');
+    for (const [top,bot,col] of [[100,z.hi,z.ch],[z.lo,0,z.cl]]){ const t=y(top), b=y(bot); if (t==null||b==null) continue; c.fillStyle=col+a; c.fillRect(0,t,size.width,b-t); }
+  }
+}
 
 /* ---------- one screen = one chart ---------- */
 class Screen {
@@ -890,7 +919,10 @@ class Screen {
     el.addEventListener('pointerdown', ()=>setActive(this.i), true);
     this.ro = new ResizeObserver(()=>{ requestAnimationFrame(()=>this.placeLabels()); setTimeout(()=>this.placeLabels(), 150); });
     this.ro.observe(el);
-    el.addEventListener('pointerup', ()=>setTimeout(()=>this.placeLabels(), 30));
+    el.addEventListener('pointerdown', ()=>{ /* keep the pane heights set by dragging the lines between panes */
+      const before=this.heights(); addEventListener('pointerup', ()=>setTimeout(()=>{ const h=this.heights();
+        if (h && before && Object.keys(h).some(k=>k in before && Math.abs(h[k]-before[k])>1e-3)){ this.cfg.ph=Object.assign({},this.cfg.ph,h); save(); }
+        this.placeLabels(); }, 30), {once:true}); }, true);
     this.dl = new DrawLayer(this);
   }
   get cfg(){ return S.scr[this.i]; }
@@ -923,11 +955,13 @@ class Screen {
     if (ind.ema) ser.ema = chart.addSeries(LW.LineSeries, line(css('--ema')));
     this.sl=null; this.sline=[];
     if (st){ this.sl=new StratLayer(); ser.c.attachPrimitive(this.sl); this.sline=[0,1,2,3].slice(0,{'st:cross':4,'st:figs':1,'st:smc':0}[st]??3).map(()=>chart.addSeries(LW.LineSeries, line('#888'))); }
-    const lvl = (s,v)=>s.createPriceLine({price:v,color:'#4a5562',lineStyle:2,lineWidth:1,axisLabelVisible:false});
-    const osc = {priceFormat:{type:'price',precision:1,minMove:0.1}};
+    const osc = {priceFormat:{type:'price',precision:1,minMove:0.1}, autoscaleInfoProvider:()=>({priceRange:{minValue:0,maxValue:100}})};
+    const zones = (s,z)=>{ s.attachPrimitive(new ZoneLayer(z)); s.priceScale().applyOptions({scaleMargins:{top:0.06,bottom:0.06}});
+      const l=(v,color,lineStyle)=>s.createPriceLine({price:v,color,lineStyle,lineWidth:1,axisLabelVisible:false});
+      l(z.hi,z.ch+'99',LW.LineStyle.Dotted); l(z.lo,z.cl+'99',LW.LineStyle.Dotted); l(50,'#8793a1',LW.LineStyle.LargeDashed); };
     const mk = {
-      rsi:()=>{ const p=chart.panes().length; ser.rsi = chart.addSeries(LW.LineSeries, line('#b39ddb',1.5,Object.assign({lastValueVisible:true},osc)), p); lvl(ser.rsi,70); lvl(ser.rsi,30); },
-      stoch:()=>{ const p=chart.panes().length; ser.sk = chart.addSeries(LW.LineSeries, line(css('--ema'),1.5,Object.assign({lastValueVisible:true},osc)), p); ser.sd = chart.addSeries(LW.LineSeries, line('#ff9f43'), p); lvl(ser.sk,80); lvl(ser.sk,20); },
+      rsi:()=>{ const p=chart.panes().length; ser.rsi = chart.addSeries(LW.LineSeries, line('#b39ddb',1.5,Object.assign({lastValueVisible:true},osc)), p); zones(ser.rsi,S.p.z.rsi); },
+      stoch:()=>{ const p=chart.panes().length; ser.sk = chart.addSeries(LW.LineSeries, line(css('--ema'),1.5,Object.assign({lastValueVisible:true},osc)), p); ser.sd = chart.addSeries(LW.LineSeries, line('#ff9f43'), p); zones(ser.sk,S.p.z.stoch); },
       macd:()=>{ const p=chart.panes().length; ser.mh = chart.addSeries(LW.HistogramSeries,{priceLineVisible:false,lastValueVisible:false}, p); ser.mm = chart.addSeries(LW.LineSeries,line(css('--ema')),p); ser.ms = chart.addSeries(LW.LineSeries,line('#ff9f43'),p); }
     };
     const want = PANE_IND.filter(k=>ind[k]), ord=this.cfg.order||[];
@@ -944,6 +978,10 @@ class Screen {
   }
   orderedKeys(){ const m=this.paneKeys(), keys=Object.keys(m), ord=this.cfg.order||[];
     return ord.filter(k=>keys.includes(k)).concat(keys.filter(k=>!ord.includes(k))); }
+  heights(){ /* pane key -> share of the height */
+    if (!this.chart || this.chart.panes().length<2) return null;
+    const m=this.paneKeys(), h={main:this.chart.panes()[0].getStretchFactor()}; for (const k in m) h[k]=m[k].getPane().getStretchFactor(); return h;
+  }
   layoutPanes(){
     if (!this.chart) return;
     const m=this.paneKeys(), keys=this.orderedKeys();
@@ -951,17 +989,12 @@ class Screen {
     if (this.pendingLayout){ this.pendingLayout=false; if(!this.retry){ this.retry=true; requestAnimationFrame(()=>{ this.retry=false; this.layoutPanes(); }); } }
     this.applyScales();
     const ps=this.chart.panes();
-    if (ps.length>1){ ps[0].setStretchFactor(ps.length===2?3:Math.max(2.4,ps.length*0.8)); for(let i=1;i<ps.length;i++) ps[i].setStretchFactor(1); }
+    if (ps.length>1){ ps[0].setStretchFactor(ps.length===2?3:Math.max(2.4,ps.length*0.8)); keys.forEach(k=>m[k].getPane().setStretchFactor(1));
+      const h=this.cfg.ph; if (h && h.main){ ps[0].setStretchFactor(h.main); keys.forEach(k=>{ if (h[k]) m[k].getPane().setStretchFactor(h[k]); }); } }
     requestAnimationFrame(()=>this.placeLabels()); setTimeout(()=>this.placeLabels(), 150);
   }
-  canLog(k){ if (k==='macd') return false; const o=k.startsWith('cu:')&&this.cser[k.slice(3)]; if (o && o.minVal!=null && o.minVal<=0) return false; return true; }
-  applyScales(){
-    if (!this.chart) return;
-    const set=(series,on)=>series.priceScale().applyOptions({mode: on ? LW.PriceScaleMode.Logarithmic : LW.PriceScaleMode.Normal});
-    const L=this.cfg.logs||{}; set(this.ser.c, !!L.main);
-    const m=this.paneKeys(); for (const k in m) set(m[k], !!L[k] && this.canLog(k));
-  }
-  toggleLog(k){ const L=this.cfg.logs=this.cfg.logs||{}; L[k]=!L[k]; if(!L[k]) delete L[k]; save(); this.applyScales(); this.placeLabels(); }
+  applyScales(){ if (this.chart) this.ser.c.priceScale().applyOptions({mode: (this.cfg.logs||{}).main ? LW.PriceScaleMode.Logarithmic : LW.PriceScaleMode.Normal}); }
+  toggleLog(){ this.cfg.logs=(this.cfg.logs||{}).main?{}:{main:true}; save(); this.applyScales(); this.placeLabels(); }
   move(k, d){
     const keys=this.orderedKeys(), i=keys.indexOf(k), j=i+d; if (i<0||j<0||j>=keys.length) return;
     [keys[i],keys[j]]=[keys[j],keys[i]];
@@ -973,12 +1006,11 @@ class Screen {
     const m=this.paneKeys(), keys=this.orderedKeys(), top=this.el.getBoundingClientRect().top, L=this.cfg.logs||{};
     let psw=0; try{ psw=this.chart.priceScale('right').width(); }catch(e){}
     if (psw) this.q('.stp').style.setProperty('--psw', psw+'px');
-    const lg=(k,el)=>{ const r=el.getBoundingClientRect(); if (r.height<46) return ''; const ok=k==='main'||this.canLog(k);
-      return `<button class="lgb${ok&&L[k]?' on':''}" data-lg="${esc(k)}" style="top:${r.bottom-top-24}px;right:${psw+6}px" title="${ok?'Logarithmic scale':'Log scale needs positive values'}"${ok?'':' disabled'}>log</button>`; };
+    const lg=el=>{ const r=el.getBoundingClientRect(); return r.height<46 ? '' : `<button class="lgb${L.main?' on':''}" data-lg="1" style="top:${r.bottom-top-24}px;right:${psw+6}px" title="Logarithmic scale">log</button>`; };
     const mainEl=this.ser.c.getPane().getHTMLElement();
-    box.innerHTML = (mainEl?lg('main',mainEl):'') + keys.map((k,t)=>{ const el=m[k].getPane().getHTMLElement(); if(!el) return '';
+    box.innerHTML = (mainEl?lg(mainEl):'') + keys.map((k,t)=>{ const el=m[k].getPane().getHTMLElement(); if(!el) return '';
       const y=el.getBoundingClientRect().top-top+3;
-      return `<div class="plb" style="top:${y}px">${esc(paneName(k))}<button data-mv="${esc(k)}" data-d="-1" title="Move up"${t===0?' disabled':''}>▲</button><button data-mv="${esc(k)}" data-d="1" title="Move down"${t===keys.length-1?' disabled':''}>▼</button></div>`+lg(k,el); }).join('');
+      return `<div class="plb" style="top:${y}px">${esc(paneName(k))}<button data-mv="${esc(k)}" data-d="-1" title="Move up"${t===0?' disabled':''}>▲</button><button data-mv="${esc(k)}" data-d="1" title="Move down"${t===keys.length-1?' disabled':''}>▼</button>${S.p.z[k]?`<button data-zs="${k}" title="Zones and colors">⚙</button>`:''}</div>`; }).join('');
   }
   setData(fit){
     const bars=this.bars, ser=this.ser, ind=this.cfg.ind, v = bars.map(b=>b.close), P = S.p, up=css('--up'), dn=css('--down');
@@ -996,7 +1028,7 @@ class Screen {
     if (ser.rsi) ser.rsi.setData(pts(bars, rsi(v,P.rsi)));
     if (ser.sk){ const st=stoch(bars,...P.stoch); ser.sk.setData(pts(bars,st.k)); ser.sd.setData(pts(bars,st.d)); }
     if (ser.mm){ const m=macd(v,...P.macd); ser.mm.setData(pts(bars,m.m)); ser.ms.setData(pts(bars,m.sig));
-      ser.mh.setData(bars.map((b,i)=>m.h[i]==null?null:{time:b.time,value:m.h[i],color:m.h[i]>=0?up+'99':dn+'99'}).filter(Boolean)); }
+      ser.mh.setData(bars.map((b,i)=>m.h[i]==null?null:{time:b.time,value:m.h[i],color:macdCol(m.h[i],m.h[i-1],up,dn)}).filter(Boolean)); }
     this.renderStrat();
     this.renderCustom();
     if (fit){ const n=bars.length; this.chart.timeScale().setVisibleLogicalRange({from:Math.max(0,n-(this.cfg.tf==='1M'?n:(stratKey(ind)?Math.min(420,Math.max(180,Math.round(this.el.clientWidth/3))):S.n>2?120:180))), to:n+5}); }
@@ -1052,7 +1084,6 @@ class Screen {
         this.cser[c.id]=o; added=true;
       }
       r.lines.forEach((l,k)=>o.lines[k].setData(pts(bars,l.data)));
-      { let mn=Infinity; r.lines.forEach(l=>l.data.forEach(x=>{ if(x!=null&&x<mn) mn=x; })); if(r.hist) r.hist.data.forEach(x=>{ if(x!=null&&x<mn) mn=x; }); o.minVal = mn===Infinity?null:mn; }
       if (o.hist){ const hc=r.hist.color; o.hist.setData(bars.map((b,i)=>r.hist.data[i]==null?null:{time:b.time,value:r.hist.data[i],color:hc||(r.hist.data[i]>=0?up+'aa':dn+'aa')}).filter(Boolean)); }
       if (r.buy) r.buy.forEach((on,i)=>on&&bars[i]&&marks.push({time:bars[i].time,position:'belowBar',color:up,shape:'arrowUp',size:1}));
       if (r.sell) r.sell.forEach((on,i)=>on&&bars[i]&&marks.push({time:bars[i].time,position:'aboveBar',color:dn,shape:'arrowDown',size:1}));
@@ -1118,10 +1149,48 @@ function layout(){
   while (screens.length>S.n) screens.pop().destroy();
   const box=$('screens');
   while (screens.length<S.n){ const s=new Screen(screens.length); screens.push(s); box.appendChild(s.el); s.load(); }
-  box.className='n'+S.n;
+  box.className='n'+S.n; placeScreens();
   if (S.act>=S.n) S.act=0;
   setActive(S.act, true);
 }
+/* rows of screens; sizes are shares, kept separately for every layout */
+const NARROW = matchMedia('(max-width:1300px)');
+const gridRows = () => ({1:[[0]], 2:[[0,1]], 3:NARROW.matches?[[0],[1,2]]:[[0,1,2]], 4:[[0,1],[2,3]], 5:[[0,1],[2,3,4]]})[S.n];
+const gridKey = () => S.n===3&&NARROW.matches ? '3n' : String(S.n);
+function gridSizes(){
+  const rows=gridRows(), o=S.sz[gridKey()], fit=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(x=>x>0) ? a.map(x=>x/a.reduce((p,q)=>p+q)) : Array(n).fill(1/n);
+  return {r:fit(o&&o.r,rows.length), c:rows.map((l,i)=>fit(o&&o.c&&o.c[i],l.length))};
+}
+function placeScreens(){
+  const box=$('screens'), rows=gridRows(), z=gridSizes(), pc=x=>(x*100).toFixed(4)+'%', spl=[];
+  let y=0;
+  rows.forEach((l,i)=>{ let x=0; const lastR=i===rows.length-1;
+    l.forEach((k,j)=>{ const st=screens[k].el.style, lastC=j===l.length-1; st.left=pc(x); st.top=pc(y); st.width=`calc(${pc(z.c[i][j])} - ${lastC?0:1}px)`; st.height=`calc(${pc(z.r[i])} - ${lastR?0:1}px)`;
+      x+=z.c[i][j]; if (!lastC) spl.push(['v',i,j,`left:${pc(x)};top:${pc(y)};height:${pc(z.r[i])}`]); });
+    y+=z.r[i]; if (!lastR) spl.push(['h',i,0,`top:${pc(y)};left:0;right:0`]); });
+  /* the same elements are kept while dragging */
+  const old=[...box.querySelectorAll('.spl')];
+  spl.forEach(([d,i,j,css],n)=>{ let e=old[n]; if (!e){ e=document.createElement('div'); e.title='Drag to resize, double-click to reset'; box.appendChild(e); }
+    e.classList.remove('v','h'); e.classList.add('spl',d); e.dataset.r=i; e.dataset.c=j; e.style.cssText=css; });
+  old.slice(spl.length).forEach(e=>e.remove());
+}
+NARROW.addEventListener('change', ()=>{ if (screens.length) placeScreens(); });
+function dragSplit(e, el, onMove){
+  if (e.button>0) return; e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add('on'); document.body.classList.add('rsz');
+  const x0=e.clientX, y0=e.clientY, mv=ev=>onMove(ev.clientX-x0, ev.clientY-y0);
+  const end=()=>{ el.removeEventListener('pointermove',mv); el.removeEventListener('pointerup',end); el.removeEventListener('pointercancel',end); el.classList.remove('on'); document.body.classList.remove('rsz'); save(); };
+  el.addEventListener('pointermove',mv); el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
+}
+$('screens').addEventListener('pointerdown', e=>{ const el=e.target.closest('.spl'); if (!el) return;
+  const box=$('screens').getBoundingClientRect(), v=el.classList.contains('v'), z=gridSizes(), a=v?z.c[+el.dataset.r]:z.r, i=v?+el.dataset.c:+el.dataset.r, full=v?box.width:box.height, p=a[i], both=a[i]+a[i+1], min=Math.min((v?180:140)/full, both/2);
+  dragSplit(e, el, (dx,dy)=>{ a[i]=Math.min(both-min, Math.max(min, p+(v?dx:dy)/full)); a[i+1]=both-a[i]; S.sz[gridKey()]=z; placeScreens(); }); });
+$('screens').addEventListener('dblclick', e=>{ const el=e.target.closest('.spl'); if (!el) return;
+  const z=gridSizes(), v=el.classList.contains('v'), i=+el.dataset.r; if (v) z.c[i]=z.c[i].map(()=>1/z.c[i].length); else z.r=z.r.map(()=>1/z.r.length); S.sz[gridKey()]=z; save(); placeScreens(); });
+/* watchlist width */
+const setWl = w => { S.wlw=Math.round(Math.max(170, Math.min(520, w||230))); document.body.style.setProperty('--wlw', `min(${S.wlw}px,45vw)`); };
+setWl(+S.wlw);
+$('wlSpl').addEventListener('pointerdown', e=>{ const w=document.querySelector('aside').offsetWidth; dragSplit(e, $('wlSpl'), dx=>setWl(w-dx)); });
+$('wlSpl').addEventListener('dblclick', ()=>{ setWl(230); save(); });
 function setActive(i, force){
   if (i===S.act && !force) return;
   S.act=i; screens.forEach((s,k)=>{ s.el.classList.toggle('act', k===i); s.dl.showBar(); });
@@ -1144,12 +1213,13 @@ setInterval(()=>tick(false), 10e3);
 document.addEventListener('visibilitychange', ()=>{ if (document.visibilityState==='visible'){ lastInput=Date.now(); tick(Date.now()-lastRefresh > (isCrypto(S.sym)?20e3:5*60e3)); quotesCrypto(); } });
 $('screens').addEventListener('click', e => {
   if (e.target.closest('[data-lgt]')){ S.lgmin=!S.lgmin; save(); applyChrome(); screens.forEach(x=>x.legend(-1)); return; }
-  const lg=e.target.closest('[data-lg]'); if (lg){ const scr=screens.find(s=>s.el.contains(lg)); scr.toggleLog(lg.dataset.lg); return; }
+  const lg=e.target.closest('[data-lg]'); if (lg){ const scr=screens.find(s=>s.el.contains(lg)); scr.toggleLog(); return; }
   const mv=e.target.closest('[data-mv]'); if (mv){ const scr=screens.find(s=>s.el.contains(mv)); scr.move(mv.dataset.mv, +mv.dataset.d); return; }
   const sb=e.target.closest('[data-st]'); if (sb){ const scr=screens.find(x=>x.el.contains(sb)), k=stratKey(scr.cfg.ind), d=sb.dataset.st; if (!k) return;
     if (d==='set'){ openStrat(scr,k); return; }
     if (d==='eye') scr.cfg.sth=!scr.cfg.sth; else delete scr.cfg.ind[k];
     save(); syncUI(); if (d==='del') scr.rebuild(); else { scr.renderStrat(); scr.legend(-1); } return; }
+  const zs=e.target.closest('[data-zs]'); if (zs){ openSettings(zs.dataset.zs); return; }
   if (e.target.closest('[data-key]')) openSettings();
 });
 
@@ -1222,12 +1292,17 @@ $('indMenu').onclick = e => {
   const deep=s.pages; s.cfg.ind[k]=!s.cfg.ind[k]; if(!s.cfg.ind[k]) delete s.cfg.ind[k]; save(); syncUI(); if (s.pages!==deep) s.load(); else s.rebuild(); };
 $('f').onsubmit = e => { e.preventDefault(); const s=norm($('q').value); if(s){ S.sym=s; renderWL(); loadAll(); $('q').blur(); } };
 $('star').onclick = () => { if (S.wl.includes(S.sym)) S.wl=S.wl.filter(s=>s!==S.sym); else { S.wl.push(S.sym); if (isCrypto(S.sym)) quotesCrypto(); else quotesStocks(false,[S.sym]); } save(); renderWL(); syncUI(); };
-function openSettings(){
+const ZF=[['lo','Lower zone: from 0 to','number',0,50],['cl','Lower zone color','color'],['hi','Upper zone: up to 100 from','number',50,100],['ch','Upper zone color','color'],['o','Color strength, %','number',0,60]];
+['rsi','stoch'].forEach(k=>$('s_z_'+k).insertAdjacentHTML('beforeend', ZF.map(([f,t,type,a,b])=>`<label>${t}<input id="s_${k}_${f}" type="${type}"${type==='number'?` min="${a}" max="${b}" step="any" inputmode="decimal"`:''}></label>`).join('')));
+function readZones(){ return Object.fromEntries(['rsi','stoch'].map(k=>[k, Object.fromEntries(ZF.map(([f,,type,a,b])=>{ const v=$(`s_${k}_${f}`).value, x=parseFloat(v); return [f, type==='color' ? v : isNaN(x) ? S.p.z[k][f] : Math.min(b,Math.max(a,x))]; }))])); }
+function openSettings(zone){
   const P=S.p; $('s_key').value=P.key; $('s_sma1').value=P.sma1; $('s_sma2').value=P.sma2; $('s_ema').value=P.ema;
   $('s_bbp').value=P.bbp; $('s_bbk').value=P.bbk; $('s_rsi').value=P.rsi; $('s_macd').value=P.macd.join(','); $('s_stoch').value=P.stoch.join(',');
-  $('dlg').showModal();
+  ['rsi','stoch'].forEach(k=>ZF.forEach(([f])=>{ $(`s_${k}_${f}`).value=P.z[k][f]; }));
+  $('dlg').returnValue=''; $('dlg').showModal(); $('dlg').scrollTop=0;
+  if (zone){ $('s_z_'+zone).scrollIntoView({block:'start'}); $(`s_${zone}_lo`).focus({preventScroll:true}); }
 }
-$('gear').onclick = openSettings;
+$('gear').onclick = () => openSettings();
 /* strategy settings: stored per screen, only what differs from the bot */
 let stFor=null;
 function stForm(key, P){
@@ -1257,7 +1332,7 @@ $('dlg').addEventListener('close', () => {
   const n=(id,d)=>{ const x=+$(id).value; return x>0?x:d; }, P=S.p;
   const m=$('s_macd').value.split(',').map(Number), so=$('s_stoch').value.split(',').map(Number);
   S.p = {key:$('s_key').value.trim(), sma1:Math.round(n('s_sma1',P.sma1)), sma2:Math.round(n('s_sma2',P.sma2)), ema:Math.round(n('s_ema',P.ema)),
-    bbp:Math.round(n('s_bbp',P.bbp)), bbk:n('s_bbk',P.bbk), rsi:Math.round(n('s_rsi',P.rsi)), macd:m.length===3&&m.every(x=>x>0)?m.map(Math.round):P.macd, stoch:so.length===3&&so.every(x=>x>0)?so.map(Math.round):P.stoch};
+    bbp:Math.round(n('s_bbp',P.bbp)), bbk:n('s_bbk',P.bbk), rsi:Math.round(n('s_rsi',P.rsi)), macd:m.length===3&&m.every(x=>x>0)?m.map(Math.round):P.macd, stoch:so.length===3&&so.every(x=>x>0)?so.map(Math.round):P.stoch, z:readZones()};
   save(); loadAll(); quotesStocks(); renderUsage();
 });
 document.addEventListener('keydown', e => { if (e.key==='/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); $('q').select(); } });
