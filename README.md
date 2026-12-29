@@ -6,6 +6,7 @@ A personal, noise-free charting page: candles, chosen indicators, a local watchl
 
 ## Data
 - Crypto: Binance public API (Bybit as a fallback), no key needed. Tickers like `BTCUSDT` or just `BTC`.
+- Bybit EU: put `BYBIT:` in front, for example `BYBIT:BTCUSDC`. No key needed. The history of this pair there starts in June 2025; plain `BTCUSDC` comes from Binance and is longer.
 - US stocks: [Twelve Data](https://twelvedata.com/register) free key (800 requests a day), pasted into ⚙ Settings. The key stays in your browser's localStorage.
 
 ## Features
@@ -22,6 +23,8 @@ A personal, noise-free charting page: candles, chosen indicators, a local watchl
 - RSI and Stochastic: a fixed 0 to 100 scale, shaded zones 0-30 and 70-100 and a dashed line at 50. The ⚙ on the pane changes the limits, colors and strength.
 - MACD histogram in four colors: green growing, light green shrinking, red falling, light red recovering.
 - Arithmetic or logarithmic scale of the price: the `log` button at the bottom right of the price chart.
+- Layouts menu: save the screens, timeframes, indicators with their settings and sizes under a name and switch between them. The ticker, watchlist and drawings stay as they are when you switch. A yellow dot means unsaved changes; "Back to the previous view" returns what was on the screen before the last switch.
+- Export to file / Import from file (in Layouts) moves everything to another browser or phone, or keeps a backup. The Twelve Data key is not in the file.
 - Watchlist saved locally.
 - Drawing tools on the left toolbar (a row on phones): trend line, ray, extended line, arrow, horizontal and vertical lines, parallel channel, regression trend, pitchfork, Fib retracement, trend-based Fib extension, Fib time zones, Fib speed fan, Gann fan, rectangle, ellipse, triangle, brush, text, price label, price/date ranges, long and short positions. Click the small corner arrow (or long-press) to pick a tool in a group. Click to place points or drag; select a drawing to move it, drag its handles, change color, width, dash or delete it. Magnet snaps to open/high/low/close; Ctrl+Z undoes, Del deletes. Drawings are saved per ticker and show on every timeframe and screen.
 

@@ -12,7 +12,7 @@ body{background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system
 button,input{font:inherit;color:inherit}
 header{position:relative;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px max(12px,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line);background:var(--panel)}
 .sym{display:flex;gap:4px;align-items:center}
-#q{width:130px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:16px;text-transform:uppercase;font-weight:600}
+#q{width:158px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:16px;text-transform:uppercase;font-weight:600}
 #q:focus{outline:none;border-color:var(--acc)}
 .grp{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px;gap:2px;flex-wrap:wrap}
 .grp button{background:none;border:0;border-radius:4px;padding:5px 9px;cursor:pointer;color:var(--mute);white-space:nowrap}
@@ -43,6 +43,7 @@ aside h2{font-size:12px;font-weight:600;color:var(--mute);margin:0;padding:10px 
 .row .x{grid-column:4;color:var(--mute);opacity:0;border:0;background:none;cursor:pointer;padding:0 2px}
 .row{grid-template-columns:1fr auto auto 14px}
 .row:hover .x{opacity:1}
+.row small{display:block;color:var(--mute);font-weight:400;font-size:11px;line-height:1.1}
 .up{color:var(--up)}.dn{color:var(--down)}
 dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:min(420px,92vw);padding:18px}
 dialog::backdrop{background:#0009}
@@ -58,6 +59,18 @@ dialog a{color:var(--acc)}
 .legend{max-width:min(760px,calc(100% - 90px));background:#0d1014d9;padding:4px 8px;border-radius:6px;left:4px;top:4px}
 .legend .st{font-size:12px;color:var(--mute);margin-top:4px}
 #stats{display:none}
+#viewBtn .nm{max-width:150px;overflow:hidden;text-overflow:ellipsis}
+#viewBtn.mod .nm::after{content:" •";color:var(--sma1)}
+.vr{display:flex;align-items:center}
+.vr .mi{flex:1}
+.vr .mi span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vr .va{flex:none;background:none;border:0;border-radius:4px;color:var(--mute);cursor:pointer;min-width:32px;height:32px;padding:0 6px}
+.vr .va:last-child{margin-right:6px}
+.vr .va:hover{color:var(--ink);background:var(--line)}
+.vr .va.armed{color:#fff;background:var(--down)}
+#viewMenu{width:290px}
+#viewMenu .no{padding:4px 14px 8px;color:var(--mute);font-size:13px}
+@media(max-width:760px){#viewMenu{width:auto}.vr .va{min-width:42px;height:40px}#viewBtn .nm{max-width:110px}}
 #stats .st{font-size:13px;color:var(--mute);padding:8px 12px;border-top:1px solid var(--line)}
 #stats .st b{color:var(--ink)}
 #stats .err{color:var(--down);font-size:13px;padding:8px 12px}
@@ -246,6 +259,7 @@ body.rsz .chart{pointer-events:none}
   <div class="dd" id="ddTf"><button class="ddb" type="button" id="tfBtn" title="Timeframe of the selected screen">1D</button><div class="menu" id="tfMenu"></div></div>
   <div class="dd" id="ddInd"><button class="ddb" type="button" id="indBtn" title="Indicators of the selected screen"><span class="fx">ƒx</span> Indicators</button><div class="menu" id="indMenu"></div></div>
   <div class="dd" id="ddLay"><button class="ddb" type="button" id="layBtn" title="Number of screens">1 screen</button><div class="menu" id="layMenu"></div></div>
+  <div class="dd" id="ddView"><button class="ddb" type="button" id="viewBtn" title="Saved layouts"><span class="nm">Layouts</span></button><div class="menu" id="viewMenu"></div></div>
   <span class="sp"></span>
   <button class="ico" id="wlBtn" type="button" title="Show or hide the watchlist">☰</button>
   <button class="ico" id="gear" type="button" title="Settings">⚙</button>
@@ -280,6 +294,20 @@ body.rsz .chart{pointer-events:none}
     <div class="btns"><button class="btn g l" type="button" id="st_r">Bot settings</button><button class="btn g" type="button" id="st_c">Cancel</button><button class="btn">Apply</button></div>
   </form>
 </dialog>
+<dialog id="ldlg">
+  <form id="lf">
+    <h3 id="l_t"></h3>
+    <label class="k">Name<input id="l_name" maxlength="40" autocomplete="off" placeholder="For example: BTC daily"></label>
+    <p id="l_err" class="dn" role="alert"></p>
+    <div class="btns"><button class="btn g" type="button" id="l_c">Cancel</button><button class="btn">Save</button></div>
+  </form>
+</dialog>
+<dialog id="idlg">
+  <h3 id="i_t">Import from file</h3>
+  <div id="i_f"></div>
+  <div class="btns"><button class="btn g l" type="button" id="i_c">Cancel</button><button class="btn r" type="button" id="i_all">Replace everything</button><button class="btn" type="button" id="i_add">Add layouts</button></div>
+</dialog>
+<input type="file" id="i_file" accept=".json,application/json" hidden>
 <dialog id="cdlg">
   <h3>Custom indicators</h3>
   <div class="cwrap">
@@ -357,19 +385,27 @@ if (!Array.isArray(S.scr)){ /* migrate single-chart settings */
   S.cu.forEach(c=>{ if(c.on) ind['cu:'+c.id]=true; });
   S.scr = [{tf:store.get('tf','1D'), ind, order:[]}];
 }
+if (!store.get('byb',false)){ /* once: BTC/USDC of Bybit EU joins the watchlist */
+  if (!S.wl.includes('BYBIT:BTCUSDC')){ S.wl.splice(S.wl.findIndex(s=>/^BTCUSD[CT]$/.test(s))+1, 0, 'BYBIT:BTCUSDC'); store.set('wl',S.wl); }
+  store.set('byb',true);
+}
 S.cu = S.cu.map(({id,name,code})=>({id,name,code}));
 S.scr.forEach(c=>{ c.logs = (c.logs ? c.logs.main : c.log) ? {main:true} : {}; delete c.log; }); /* log scale: price only */
 S.n = Math.min(MAXN, Math.max(1, +S.n||1));
-const save = () => { ['sym','wl','p','cu','n','lgmin','wlhide','wlw','sz'].forEach(k=>store.set(k,S[k])); store.set('scr',S.scr.map(c=>({tf:c.tf, ind:c.ind, order:c.order||[], logs:c.logs||{}, sp:c.sp||{}, sth:!!c.sth, ph:c.ph}))); };
+const save = () => { ['sym','wl','p','cu','n','lgmin','wlhide','wlw','sz'].forEach(k=>store.set(k,S[k])); store.set('scr',S.scr.map(c=>({tf:c.tf, ind:c.ind, order:c.order||[], logs:c.logs||{}, sp:c.sp||{}, sth:!!c.sth, ph:c.ph}))); laySync(); };
 function ensureScreens(){ while(S.scr.length<S.n){ const d=DEF_SCR[S.scr.length]||DEF_SCR[0]; S.scr.push({tf:d.tf, ind:Object.assign({},d.ind), order:[], logs:{}}); } }
 ensureScreens();
 
+/* BYBIT:BTCUSDC = prices of Bybit EU; the same ticker without the prefix comes from Binance */
+const isBybit = s => s.startsWith('BYBIT:');
 function norm(s){
-  s = (s||'').toUpperCase().replace(/[^A-Z0-9.\-\/]/g,'').replace('/','');
+  s = (s||'').toUpperCase().replace(/[^A-Z0-9.:\-\/]/g,'').replace('/','');
+  if (isBybit(s)){ s=s.slice(6).replace(/:/g,''); return s ? 'BYBIT:'+s+(CRYPTO_BASES.has(s)?'USDC':'') : ''; }
+  s = s.replace(/:/g,'');
   if (CRYPTO_BASES.has(s)) s += 'USDT';
   return s;
 }
-const isCrypto = s => /(USDT|USDC|FDUSD|BUSD)$/.test(s) || (/(BTC|ETH)$/.test(s) && s.length>5);
+const isCrypto = s => isBybit(s) || /(USDT|USDC|FDUSD|BUSD)$/.test(s) || (/(BTC|ETH)$/.test(s) && s.length>5);
 
 /* ---------- data ---------- */
 async function getJSON(url){
@@ -386,10 +422,15 @@ async function binance(path){
   throw err;
 }
 const BYBIT_TF = {'15m':'15','1H':'60','4H':'240','16H':'240','1D':'D','1W':'W','1M':'M'};
-async function bybitBars(sym, tf){
-  const j = await getJSON(`https://api.bybit.com/v5/market/kline?category=spot&symbol=${sym}&interval=${BYBIT_TF[tf]}&limit=1000`);
-  if (j.retCode) throw new Error(j.retMsg||'Bybit error');
-  const b = j.result.list.slice().reverse().map(r=>({time:Math.floor(+r[0]/1000), open:+r[1], high:+r[2], low:+r[3], close:+r[4], volume:+r[5]}));
+async function bybitBars(sym, tf, host='api.bybit.com', pages=1){
+  let l = [];
+  if (tf==='16H') pages=Math.max(pages,3);
+  for (let n=0; n<pages && l.length===1000*n; n++){
+    const j = await getJSON(`https://${host}/v5/market/kline?category=spot&symbol=${encodeURIComponent(sym)}&interval=${BYBIT_TF[tf]}&limit=1000${n?'&end='+(l[l.length-1][0]-1):''}`);
+    if (j.retCode) throw new Error(j.retMsg||'Bybit error');
+    l = l.concat(j.result.list);
+  }
+  const b = l.reverse().map(r=>({time:Math.floor(+r[0]/1000), open:+r[1], high:+r[2], low:+r[3], close:+r[4], volume:+r[5]}));
   return tf==='16H' ? join16h(b) : b;
 }
 /* 16-hour bars do not exist at the exchanges. Counted from 1970 without a daily restart, exactly like the Telegram bot (signals/cross.py). */
@@ -404,6 +445,7 @@ function join16h(b){
 }
 async function fetchBars(sym, tf, pages=1){
   const t = TFS.find(x=>x[0]===tf);
+  if (isBybit(sym)) return bybitBars(sym.slice(6), tf, 'api.bybit.eu', pages);
   if (isCrypto(sym)){
     let k;
     try{
@@ -1057,7 +1099,7 @@ class Screen {
     const f=marks.find(x=>x.live); if (f) m+=row('At this candle’s close', f.text, f.dir>0?'up':'dn');
     if (real.length) m+=row(`Test from ${day(all[real[0].i].time)}`, `${A.trades.length} closed${A.trades.length?`, ${Math.round(won/A.trades.length*100)}% won`:''}`)
       +row('Result after fees', p1(A.value-1), sg(A.value-1))+row('Worst drawdown', p1(A.dd));
-    const note=[T.tested ? (stIsBot(key,P)?(tf===T.tested?`The rules tested on BTC ${tf}.`:`Tested on BTC: it held up only on ${T.tested}.`):'Your own settings.')+' Not in the Telegram bot.' : stIsBot(key,P) ? (acc?'Same rules as paper account '+acc:'Bot rules, but its paper accounts run on BTCUSDC '+Object.keys(T.accounts).join(' and ')) : 'Your own settings. The Telegram bot keeps its rules.'];
+    const note=[T.tested ? (stIsBot(key,P)?(tf===T.tested?`The rules tested on BTC ${tf}.`:`Tested on BTC: it held up only on ${T.tested}.`):'Your own settings.')+' Not in the Telegram bot.' : stIsBot(key,P) ? (acc?'Same rules as paper account '+acc:'Bot rules, but its paper accounts run on Binance BTCUSDC '+Object.keys(T.accounts).join(' and ')) : 'Your own settings. The Telegram bot keeps its rules.'];
     if (warm<need) note.push('Little history for averages this long: values at the start are rough.');
     m+=`<tr><td colspan="2" class="n">${note.join('<br>')}</td></tr>`;
     this.srows=`<table>${m}</table>`;
@@ -1119,7 +1161,7 @@ class Screen {
     if (ind.ema) add('EMA'+P.ema, ema(v,P.ema), css('--ema'));
     if (ind.rsi) add('RSI'+P.rsi, rsi(v,P.rsi), '#b39ddb');
     if (ind.stoch){ const st=stoch(bars,...P.stoch); add('Stoch %K', st.k, css('--ema')); add('%D', st.d, '#ff9f43'); }
-    L.innerHTML = `<div class="t">${esc(S.sym)} <span class="s">${esc(this.cfg.tf)} · ${isCrypto(S.sym)?'Binance':'Twelve Data'}</span><button class="lgt" data-lgt="1" title="${S.lgmin?'Show':'Hide'} chart info">${S.lgmin?'▸':'▾'}</button></div><div class="more">
+    L.innerHTML = `<div class="t">${esc(S.sym.replace('BYBIT:',''))} <span class="s">${esc(this.cfg.tf)} · ${isBybit(S.sym)?'Bybit EU':isCrypto(S.sym)?'Binance':'Twelve Data'}</span><button class="lgt" data-lgt="1" title="${S.lgmin?'Show':'Hide'} chart info">${S.lgmin?'▸':'▾'}</button></div><div class="more">
       <div>O ${fmt(b.open)} H ${fmt(b.high)} L ${fmt(b.low)} C <span class="${cls}">${fmt(b.close)} (${ch>=0?'+':''}${ch.toFixed(2)}%)</span> <span class="s">V ${fmtV(b.volume)}</span></div>
       <div class="s">${tags.join(' &nbsp;')}</div>${this.statsHTML()}</div>`;
     if (this.i===S.act) this.showStats();
@@ -1136,7 +1178,7 @@ class Screen {
       this.q('.stp').hidden=true;
       if (e.nokey) this.msg('US stocks need a free Twelve Data API key.<br><br><button class="btn" data-key="1">Add key</button>');
       else if (e.net) this.msg('<b>No connection to the data sources.</b><br><br>The page could not reach Binance or Bybit. If you opened this file in a preview (Files, Telegram, Mail), the preview blocks internet access. Open the hosted link, or open the file in Safari or Chrome.<br><span style="font-size:12px">'+esc(e.message)+'</span>');
-      else this.msg('Could not load <b>'+esc(S.sym)+'</b> '+esc(this.cfg.tf)+': '+esc(e.message)+'<br><span style="font-size:12px">Crypto: tickers like BTCUSDT. Stocks: NYSE or Nasdaq tickers like AAPL.</span>');
+      else this.msg('Could not load <b>'+esc(S.sym)+'</b> '+esc(this.cfg.tf)+': '+esc(e.message)+'<br><span style="font-size:12px">Crypto: tickers like BTCUSDT, or BYBIT:BTCUSDC for Bybit EU prices. Stocks: NYSE or Nasdaq tickers like AAPL.</span>');
     }
   }
   async refresh(){ const id=this.loadId; try{ const nb = await loadBars(S.sym,this.cfg.tf,this.pages); if(id===this.loadId && nb.length && this.bars.length){ this.bars=nb; this.setData(false); } }catch(e){} }
@@ -1151,7 +1193,7 @@ function layout(){
   while (screens.length<S.n){ const s=new Screen(screens.length); screens.push(s); box.appendChild(s.el); s.load(); }
   box.className='n'+S.n; placeScreens();
   if (S.act>=S.n) S.act=0;
-  setActive(S.act, true);
+  setActive(S.act, true); laySync();
 }
 /* rows of screens; sizes are shares, kept separately for every layout */
 const NARROW = matchMedia('(max-width:1300px)');
@@ -1226,10 +1268,16 @@ $('screens').addEventListener('click', e => {
 /* ---------- watchlist ---------- */
 let quotes = {};
 function renderWL(){
-  $('wl').innerHTML = S.wl.map(s=>{ const q=quotes[s]||{}; const c=q.ch; return `<div class="row${s===S.sym?' on':''}" data-s="${esc(s)}"><b>${esc(s.replace(/USDT$/,''))}</b><span class="p">${q.p!=null?fmt(q.p):'—'}</span><span class="c ${c==null?'':c>=0?'up':'dn'}">${c==null?'':(c>=0?'+':'')+c.toFixed(2)+'%'}</span><button class="x" title="Remove" data-x="${esc(s)}">×</button></div>`; }).join('') || '<div class="row" style="color:var(--mute);cursor:default">Empty. Tap ★ next to a ticker.</div>';
+  $('wl').innerHTML = S.wl.map(s=>{ const q=quotes[s]||{}; const c=q.ch; return `<div class="row${s===S.sym?' on':''}" data-s="${esc(s)}"><b>${isBybit(s)?esc(s.slice(6))+'<small>Bybit EU</small>':esc(s.replace(/USDT$/,''))}</b><span class="p">${q.p!=null?fmt(q.p):'—'}</span><span class="c ${c==null?'':c>=0?'up':'dn'}">${c==null?'':(c>=0?'+':'')+c.toFixed(2)+'%'}</span><button class="x" title="Remove" data-x="${esc(s)}">×</button></div>`; }).join('') || '<div class="row" style="color:var(--mute);cursor:default">Empty. Tap ★ next to a ticker.</div>';
+}
+async function quotesBybit(){
+  const c = S.wl.filter(isBybit); if(!c.length) return;
+  try{ const j = await getJSON('https://api.bybit.eu/v5/market/tickers?category=spot');
+    j.result.list.forEach(t=>{ const s='BYBIT:'+t.symbol; if (c.includes(s)) quotes[s]={p:+t.lastPrice, ch:+t.price24hPcnt*100}; }); renderWL(); }catch(e){}
 }
 async function quotesCrypto(){
-  const c = S.wl.filter(isCrypto); if(!c.length) return;
+  quotesBybit();
+  const c = S.wl.filter(s=>isCrypto(s)&&!isBybit(s)); if(!c.length) return;
   try{ const j = await binance('/api/v3/ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(c)));
     j.forEach(t=>quotes[t.symbol]={p:+t.lastPrice, ch:+t.priceChangePercent}); renderWL(); }
   catch(e){ try{ const j = await getJSON('https://api.bybit.com/v5/market/tickers?category=spot');
@@ -1336,6 +1384,158 @@ $('dlg').addEventListener('close', () => {
   save(); loadAll(); quotesStocks(); renderUsage();
 });
 document.addEventListener('keydown', e => { if (e.key==='/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){ e.preventDefault(); $('q').select(); } });
+
+/* ---------- layouts: named views of the screens and indicators ----------
+   A layout holds the screens, indicators with settings, sizes and the custom scripts it uses.
+   The ticker, watchlist and drawings are not part of it. The API key never leaves the browser. */
+const isObj = x => !!x && typeof x==='object' && !Array.isArray(x);
+const HEX = /^#[0-9a-f]{6}$/i, CUID = /^[\w-]{1,40}$/;
+const indOk = k => INDS.some(i=>i[0]===k) || !!STRATS[k] || (k.startsWith('cu:') && CUID.test(k.slice(3)));
+const numIn = (v,d,a,b) => typeof v==='number' && isFinite(v) ? Math.min(b,Math.max(a,v)) : d;
+const intIn = (v,d,a,b) => Math.round(numIn(v,d,a,b));
+/* everything read from a file or from storage goes through these */
+function cleanP(p){
+  p=isObj(p)?p:{}; const D0=DEF_P, three=(v,d)=>Array.isArray(v)&&v.length===3&&v.every(x=>typeof x==='number'&&x>=1&&x<=1000)?v.map(Math.round):d.slice();
+  const zone=k=>{ const z=isObj(p.z)&&isObj(p.z[k])?p.z[k]:{}, d=D0.z[k]; return {lo:numIn(z.lo,d.lo,0,50), hi:numIn(z.hi,d.hi,50,100), cl:HEX.test(z.cl)?z.cl:d.cl, ch:HEX.test(z.ch)?z.ch:d.ch, o:numIn(z.o,d.o,0,60)}; };
+  return {sma1:intIn(p.sma1,D0.sma1,1,1000), sma2:intIn(p.sma2,D0.sma2,1,1000), ema:intIn(p.ema,D0.ema,1,1000), bbp:intIn(p.bbp,D0.bbp,1,1000), bbk:numIn(p.bbk,D0.bbk,0.01,20), rsi:intIn(p.rsi,D0.rsi,1,1000),
+    macd:three(p.macd,D0.macd), stoch:three(p.stoch,D0.stoch), z:{rsi:zone('rsi'), stoch:zone('stoch')}};
+}
+function cleanScr(c){
+  c=isObj(c)?c:{}; const o={tf:TFS.some(t=>t[0]===c.tf)?c.tf:'1D', ind:{}, order:[], logs:isObj(c.logs)&&c.logs.main?{main:true}:{}, sp:{}, sth:!!c.sth};
+  if (isObj(c.ind)) for (const k in c.ind) if (c.ind[k] && indOk(k)) o.ind[k]=true;
+  if (Array.isArray(c.order)) o.order=c.order.filter(k=>typeof k==='string'&&indOk(k));
+  if (isObj(c.sp)) for (const k in c.sp) if (STRATS[k] && isObj(c.sp[k])){ const P=stParams(k,c.sp[k]); o.sp[k]=Object.fromEntries(stFields(k).filter(([,...f])=>P[f[0]]!==f[2]).map(([,...f])=>[f[0],P[f[0]]])); }
+  if (isObj(c.ph)){ const h={}; for (const k in c.ph) if ((k==='main'||indOk(k)) && c.ph[k]>0 && isFinite(c.ph[k])) h[k]=+c.ph[k]; if (h.main) o.ph=h; }
+  return o;
+}
+function cleanSz(sz){
+  const o={}, nums=a=>Array.isArray(a)&&a.length<=MAXN&&a.every(x=>typeof x==='number'&&x>0);
+  if (isObj(sz)) for (const k of ['1','2','3','3n','4','5']){ const z=sz[k]; if (isObj(z)&&nums(z.r)&&Array.isArray(z.c)&&z.c.length<=MAXN&&z.c.every(nums)) o[k]={r:z.r.slice(), c:z.c.map(a=>a.slice())}; }
+  return o;
+}
+const cleanCu = l => (Array.isArray(l)?l:[]).filter(c=>isObj(c)&&CUID.test(c.id)&&typeof c.code==='string').map(c=>({id:c.id, name:String(c.name||'My indicator').slice(0,80), code:c.code}));
+function cleanView(v){
+  if (!isObj(v) || !Array.isArray(v.scr) || !v.scr.length) return null;
+  const scr=v.scr.slice(0,MAXN).map(cleanScr);
+  return {n:intIn(v.n,1,1,scr.length), scr, p:cleanP(v.p), lgmin:!!v.lgmin, wlhide:!!v.wlhide, wlw:intIn(v.wlw,230,170,520), sz:cleanSz(v.sz), cu:cleanCu(v.cu)};
+}
+const cleanName = s => String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,40);
+const cleanLays = l => (Array.isArray(l)?l:[]).map(x=>isObj(x)?{id:CUID.test(x.id)?x.id:layNewId(), name:cleanName(x.name)||'Layout', v:cleanView(x.v)}:null).filter(x=>x&&x.v);
+function cleanDraw(d){
+  const o={}; if (!isObj(d)) return o;
+  for (const s in d){ if (!s || norm(s)!==s || !Array.isArray(d[s])) continue;
+    const l=d[s].filter(x=>isObj(x)&&TOOLS[x.type]&&x.type!=='cursor'&&Array.isArray(x.pts)&&x.pts.length>=Math.max(1,TOOLS[x.type].n)&&x.pts.every(q=>isObj(q)&&typeof q.t==='number'&&isFinite(q.t)&&typeof q.p==='number'&&isFinite(q.p)))
+      .map((x,i)=>{ const y={id:typeof x.id==='string'&&CUID.test(x.id)?x.id:'i'+Date.now().toString(36)+i, type:x.type, pts:x.pts.map(q=>({t:q.t,p:q.p}))}; if (HEX.test(x.c)) y.c=x.c; if (x.w) y.w=intIn(x.w,1,1,3); if (x.d) y.d=true; if (typeof x.txt==='string') y.txt=x.txt.slice(0,500); return y; });
+    if (l.length) o[s]=l; }
+  return o;
+}
+let layN=0;
+function layNewId(){ return 'l'+Date.now().toString(36)+(layN++).toString(36); }
+const lays = () => store.get('lays',[]);
+/* storage can be full or blocked: the write is read back */
+function layPut(k, v){ store.set(k,v); return JSON.stringify(store.get(k,null))===JSON.stringify(v); }
+function viewNow(){
+  const scr=S.scr.slice(0,S.n), used=new Set(scr.flatMap(c=>Object.keys(c.ind).filter(k=>c.ind[k]&&k.startsWith('cu:')).map(k=>k.slice(3))));
+  return cleanView({n:S.n, scr, p:S.p, lgmin:S.lgmin, wlhide:S.wlhide, wlw:S.wlw, sz:S.sz, cu:S.cu.filter(c=>used.has(c.id))});
+}
+/* same look? key order does not matter, script texts are not compared */
+const sorted = x => Array.isArray(x) ? x.map(sorted) : isObj(x) ? Object.fromEntries(Object.keys(x).sort().map(k=>[k,sorted(x[k])])) : x;
+const viewKey = v => JSON.stringify(sorted(Object.assign({}, v, {cu:0})));
+const layActive = () => { const id=store.get('layid',null); return lays().find(l=>l.id===id)||null; };
+const layChanged = a => !a || viewKey(a.v)!==viewKey(viewNow());
+function laySync(){
+  const a=layActive(), b=$('viewBtn'); b.querySelector('.nm').textContent=a?a.name:'Layouts';
+  const m=!!a&&layChanged(a); b.classList.toggle('mod', m); b.title=a?a.name+(m?': changed, not saved':': saved'):'Saved layouts';
+}
+function renderViews(){
+  const l=lays(), a=layActive(), m=a&&layChanged(a);
+  $('viewMenu').innerHTML='<h4>Layouts</h4>'
+    +(l.map(x=>`<div class="vr">${mi(`data-lo="${esc(x.id)}"`, a&&a.id===x.id, esc(x.name))}<button type="button" class="va" data-ln="${esc(x.id)}" title="Rename" aria-label="Rename ${esc(x.name)}">✎</button><button type="button" class="va" data-ld="${esc(x.id)}" title="Delete" aria-label="Delete ${esc(x.name)}">✕</button></div>`).join('')
+      ||'<div class="no">Save the screens, timeframes, indicators and sizes under a name and come back to them later.</div>')
+    +'<hr>'+(m?mi('data-la="save"',false,'Save changes to “'+esc(a.name)+'”')+mi('data-la="undo"',false,'Undo changes'):'')
+    +mi('data-la="new"',false,'Save as new layout…')
+    +(store.get('layprev',null)?mi('data-la="prev"',false,'Back to the previous view'):'')
+    +'<hr>'+mi('data-la="exp"',false,'Export to file')+mi('data-la="imp"',false,'Import from file…');
+}
+/* what is on the screen now would be lost: keep it for "Back to the previous view" */
+function layKeep(){ const a=layActive(); if (layChanged(a)) store.set('layprev', {id:a?a.id:null, v:viewNow()}); }
+function layApply(raw, id){
+  const v=cleanView(raw); if (!v) return;
+  v.cu.forEach(c=>{ if (!S.cu.some(x=>x.id===c.id)) S.cu.push(c); });
+  S.n=v.n; S.scr=v.scr.concat(S.scr.slice(v.scr.length)); S.p=Object.assign({}, S.p, v.p);
+  S.lgmin=v.lgmin; S.wlhide=v.wlhide; S.sz=v.sz; S.act=0; setWl(v.wlw);
+  store.set('layid', id); DT.sel=null;
+  while (screens.length) screens.pop().destroy();
+  applyChrome(); layout(); save(); syncUI(); syncDT();
+}
+let lEdit=null;
+function openName(id){ const x=id&&lays().find(l=>l.id===id); lEdit=x?id:null; $('l_t').textContent=x?'Rename layout':'Save layout'; $('l_name').value=x?x.name:''; $('l_err').textContent=''; $('ldlg').showModal(); $('l_name').select(); }
+$('l_c').onclick = () => $('ldlg').close();
+$('lf').onsubmit = e => {
+  e.preventDefault(); const name=cleanName($('l_name').value), l=lays(), err=t=>{ $('l_err').textContent=t; };
+  if (!name) return err('Type a name.');
+  if (l.some(x=>x.id!==lEdit && x.name.toLowerCase()===name.toLowerCase())) return err('There is already a layout with this name.');
+  const x=l.find(y=>y.id===lEdit), id=x?x.id:layNewId();
+  if (x) x.name=name; else l.push({id, name, v:viewNow()});
+  if (!layPut('lays',l)) return err('The browser did not save it: its storage is full or blocked.');
+  if (!x) store.set('layid',id);
+  $('ldlg').close(); laySync();
+};
+$('viewMenu').onclick = e => {
+  const t=e.target, ln=t.closest('[data-ln]'), ld=t.closest('[data-ld]'), lo=t.closest('[data-lo]'), la=t.closest('[data-la]');
+  if (ln){ closeMenus(); openName(ln.dataset.ln); return; }
+  if (ld){ e.stopPropagation(); if (!ld.classList.contains('armed')){ ld.classList.add('armed'); ld.textContent='Delete?'; setTimeout(()=>{ ld.classList.remove('armed'); ld.textContent='✕'; }, 3000); return; }
+    layPut('lays', lays().filter(x=>x.id!==ld.dataset.ld)); laySync(); renderViews(); return; }
+  if (lo){ closeMenus(); const x=lays().find(y=>y.id===lo.dataset.lo); if (x){ layKeep(); layApply(x.v, x.id); } return; }
+  if (!la) return; closeMenus(); const a=layActive();
+  switch(la.dataset.la){
+    case 'new': openName(null); break;
+    case 'save': { const l=lays(), x=l.find(y=>y.id===a.id); x.v=viewNow(); if (!layPut('lays',l)) layNote('Not saved','The browser storage is full or blocked.'); laySync(); break; }
+    case 'undo': layKeep(); layApply(a.v, a.id); break;
+    case 'prev': { const p=store.get('layprev',null); store.set('layprev',null); layKeep(); layApply(p.v, p.id); break; }
+    case 'exp': layExport(); break;
+    case 'imp': $('i_file').value=''; $('i_file').click(); break;
+  }
+};
+async function layExport(){
+  const f={app:'trading-portal', version:1, saved:new Date().toISOString(), layouts:lays(), active:store.get('layid',null), view:viewNow(), ticker:S.sym, watchlist:S.wl, scripts:S.cu, drawings:D};
+  const name='trading-portal-'+f.saved.slice(0,10)+'.json', text=JSON.stringify(f,null,1);
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare){ /* phones: the share sheet has Save to Files and AirDrop */
+    const file=new File([text], name, {type:'application/json'});
+    if (navigator.canShare({files:[file]})){ try{ await navigator.share({files:[file]}); return; }catch(e){ if (e.name==='AbortError') return; } }
+  }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'application/json'})); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 60000);
+}
+let imp=null;
+function layNote(title, text){ imp=null; $('i_t').textContent=title; $('i_f').innerHTML='<p>'+esc(text)+'</p>'; $('i_all').hidden=$('i_add').hidden=true; $('i_c').textContent='Close'; $('idlg').showModal(); }
+$('i_c').onclick = () => $('idlg').close();
+$('i_file').onchange = async () => {
+  const file=$('i_file').files[0]; if (!file) return;
+  let f=null; try{ if (file.size<5e6) f=JSON.parse(await file.text()); }catch(e){}
+  if (!isObj(f) || f.app!=='trading-portal' || !cleanView(f.view)){ layNote('Import from file','This is not a file exported from this portal. Nothing was changed.'); return; }
+  imp={lays:cleanLays(f.layouts), active:f.active, view:cleanView(f.view), sym:norm(String(f.ticker||''))||S.sym, wl:[...new Set((Array.isArray(f.watchlist)?f.watchlist:[]).map(x=>norm(String(x))).filter(Boolean))], cu:cleanCu(f.scripts), draw:cleanDraw(f.drawings)};
+  const nd=Object.values(imp.draw).reduce((a,l)=>a+l.length,0), line=(k,v)=>`<p>${k}: <b style="color:var(--ink)">${v}</b></p>`;
+  $('i_t').textContent='Import from file';
+  $('i_f').innerHTML=line('Layouts', imp.lays.length?esc(imp.lays.map(l=>l.name).join(', ')):'none')+line('Watchlist', imp.wl.length+' tickers')+line('Drawings', nd)+line('Custom scripts', imp.cu.length)
+    +'<p style="margin-top:12px"><b style="color:var(--ink)">Add layouts</b> keeps everything you have here. <b style="color:var(--ink)">Replace everything</b> also takes the current view, ticker, watchlist, drawings and scripts from the file; what is in this browser now is deleted. The Twelve Data key is never in the file and stays as it is.</p>'
+    +(imp.cu.length||imp.lays.some(l=>l.v.cu.length)?'<p>Custom scripts are code that runs on this page: import only your own file.</p>':'');
+  $('i_all').hidden=false; $('i_add').hidden=!imp.lays.length; $('i_c').textContent='Cancel'; $('idlg').showModal();
+};
+$('i_add').onclick = () => {
+  const l=lays(), names=()=>l.map(x=>x.name.toLowerCase());
+  imp.lays.forEach(x=>{
+    if (l.some(y=>y.name===x.name && viewKey(y.v)===viewKey(x.v))) return; /* already here */
+    let name=x.name, k=2; while (names().includes(name.toLowerCase())) name=x.name.slice(0,34)+' ('+(k++)+')';
+    l.push({id:layNewId(), name, v:x.v}); });
+  $('idlg').close(); if (!layPut('lays',l)) layNote('Not imported','The browser storage is full or blocked.'); laySync();
+};
+$('i_all').onclick = () => {
+  const old={}, put={lays:imp.lays, layid:imp.active, layprev:null, sym:imp.sym, wl:imp.wl, cu:imp.cu, draw:imp.draw, n:imp.view.n, scr:imp.view.scr, p:Object.assign({}, imp.view.p, {key:S.p.key}), lgmin:imp.view.lgmin, wlhide:imp.view.wlhide, wlw:imp.view.wlw, sz:imp.view.sz};
+  for (const k in put) old[k]=store.get(k,null);
+  for (const k in put) if (!layPut(k,put[k])){ for (const j in old) store.set(j,old[j]); $('idlg').close(); layNote('Not imported','The browser storage is full or blocked. Nothing was changed.'); return; }
+  location.reload();
+};
+$('ddView').querySelector('.ddb').addEventListener('click', renderViews);
 
 /* ---------- custom indicator editor ---------- */
 const TPL = [
