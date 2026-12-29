@@ -650,6 +650,7 @@ const PAIRS=['1x2','1x3','1x4','2x3','2x4','3x4'].map(p=>[p,'EMA'+p[0]+' × EMA'
 /* field: [key, label, default, min, max, step] | [key, label, true/false] | [key, label, default, [[value, text]…]] | [key, label, '#color'] */
 const MONEY=[['fee','Fee per side, %',0.25,0,5,0.01],['slip','Slippage per side, %',0.02,0,5,0.01],['bL','Borrowing USDC, % a year',5.51,0,100,0.01]];
 const LOOK=[['bg','Background',true],['bgo','Background strength, %',17,1,60,1],['lab','Signal labels',true],['tab','Table',true],['cL','Long color','#26a69a'],['cS','Short color','#ef5350']];
+const USE=[['exit','Close the trade'],['show','Only show']];
 const STRATS={
   'st:cross':{menu:'EMA cross, long and short', accounts:{'1D':2,'16H':3}, run:runCross, title:P=>`EMA${P['e'+P.inp[0]]} × EMA${P['e'+P.inp[2]]}`,
     warm:P=>3*Math.max(...[P.inp[0],P.inp[2],P.out[0],P.out[2]].map(k=>P['e'+k])),
@@ -668,7 +669,10 @@ const STRATS={
       ['Position',[['kL','Long, % of the account',100,0,300,5],['stP','Stop, % below entry (0 = none)',15,0,90,0.5]]],
       ['Costs',MONEY],
       ['Look',LOOK.filter(f=>f[0]!=='cS').concat([['stL','Stop line',true],['l1','SMA line',true],['c1','SMA color','#c77dff'],['l2','Fast EMA line',true],['c2','Fast EMA color','#f5c542'],['l3','Slow EMA line',true],['c3','Slow EMA color','#4c8dff']])]]},
-  'st:figs':{menu:'Channel and triangle breakout', accounts:{'1D':4}, run:runFigs, title:P=>'Figure breakout', warm:P=>Math.max(60, P.swT==='bars'?P.swN*12:0, P.tr?P.trN:0),
+  'st:figs':{menu:'Channel and triangle breakout', accounts:{'1D':4}, run:runFigs, title:P=>'Figure breakout',
+    old:o=>o.tgt>0&&!('tgT' in o)?Object.assign({},o,{tgT:'fig',tgF:o.tgt}):o, /* saved before the take profit had a type */
+    idle:P=>[...(P.trail==='none'||P.trU==='show'?['trail','trU','trK','trP']:[]),...(P.tgT==='none'||P.tgU==='show'?['tgT','tgU','tgF','tgR','tgP']:[])], /* settings that do not change the trades */
+    warm:P=>Math.max(60, P.swT==='bars'?P.swN*12:0, P.tr?P.trN:0),
     groups:[
       ['Swing highs and lows',[['swT','Swing is found by','bars',[['bars','Candles'],['atr','ATR reversal']]],['swN','Candles on each side',8,1,100,1],['swK','Reversal, ATR',3,0.5,20,0.1],['atrN','ATR length (used in all ATR settings)',14,1,200,1]]],
       ['Figures',[['fR','Rising channel',true],['fF','Falling channel',true],['fT','Triangle',true],['fW','Widening figure',false],['age','Lines live for, × figure length',1,0.1,10,0.1],['late','Count a line already broken when the figure appears',true]]],
@@ -676,9 +680,11 @@ const STRATS={
       ['Volume and trend filters',[['vol','Enter only on higher volume',false],['volK','Volume, × average',1.5,0.1,20,0.1],['volN','Average volume, candles',20,1,500,1],['tr','Long only above SMA, short below',false],['trN','SMA length',100,1,1000,1]]],
       ['Position',[['kL','Long, % of the account',100,0,300,5],['kS','Short, % of the account',50,0,300,5]]],
       ['Exit',[['xo','Exit on the opposite breakout',true],['stop','Stop type','swing',[['swing','Last swing'],['line','Broken line'],['atr','ATR'],['pct','Percent'],['none','No stop']]],['stM','Swing stop: at least, ATR',0.5,0,20,0.1],['stA','Line or ATR stop: distance, ATR',1,0.1,20,0.1],['stP','Percent stop, %',15,0.1,90,0.5],
-        ['trail','Trailing stop','none',[['none','None'],['atr','ATR'],['swing','New swings']]],['trK','Trailing distance, ATR',3,0.1,20,0.1],['tgt','Target, × figure height (0 = none)',0,0,20,0.1],['maxN','Exit after N candles (0 = never)',0,0,1000,1]]],
+        ['maxN','Exit after N candles (0 = never)',0,0,1000,1]]],
+      ['Trailing stop',[['trail','Follows the price by','none',[['none','Off'],['atr','ATR'],['pct','Percent'],['swing','New swings']]],['trU','When touched','exit',USE],['trK','Distance, ATR',8,0.1,20,0.1],['trP','Distance, %',10,0.1,90,0.5]]],
+      ['Take profit',[['tgT','Counted from entry in','none',[['none','Off'],['fig','Figure height'],['risk','Stop distance'],['pct','Percent']]],['tgU','When touched','exit',USE],['tgF','× figure height',1,0.1,20,0.1],['tgR','× distance to the stop',2,0.1,50,0.5],['tgP','Percent',20,0.1,1000,0.5]]],
       ['Costs',MONEY.concat([['bS','Borrowing BTC, % a year',1.56,0,100,0.01]])],
-      ['Look',LOOK.concat([['blk','Breakouts blocked by a filter',true],['stL','Stop line',true],['fig','Figures shown for','traded',[['traded','Trades'],['all','All breakouts'],['none','Nothing']]],['cur','Current figure',true],['cU','Up breakout color','#4c8dff'],['cD','Down breakout color','#ff9f43'],['cC','Current figure color','#c9d1d9'],['l1','SMA line, when the trend filter is on',true],['c1','SMA color','#c77dff']])]]},
+      ['Look',LOOK.concat([['blk','Breakouts blocked by a filter',true],['stL','Stop line',true],['trL','Trailing stop line',true],['cT','Trailing stop color','#e879f9'],['tgL','Take profit line',true],['cP','Take profit color','#a3e635'],['fig','Figures shown for','traded',[['traded','Trades'],['all','All breakouts'],['none','Nothing']]],['cur','Current figure',true],['cU','Up breakout color','#4c8dff'],['cD','Down breakout color','#ff9f43'],['cC','Current figure color','#c9d1d9'],['l1','SMA line, when the trend filter is on',true],['c1','SMA color','#c77dff']])]]},
   'st:smc':{menu:'Smart Money: sweep and structure break', accounts:{}, tested:'4H', pages:6, run:runSmc, title:P=>'Smart Money', warm:P=>Math.max(50, P.swN*12),
     groups:[
       ['Structure',[['swN','Swing: candles on each side',5,1,100,1],['brk','Enter on','any',[['any','Any break'],['mss','MSS (reversal)'],['bos','BOS (trend)']]],['imp','Largest candle body of the move at least, ATR (0 = any)',0,0,10,0.1]]],
@@ -702,8 +708,8 @@ function stClean(f, v){ /* f without the group name */
   const x=v===''||v==null?NaN:+v; if (!isFinite(x)) return d;
   const y=Math.min(f[4],Math.max(f[3],x)); return f[5]===1?Math.round(y):y;
 }
-const stParams = (key, own) => Object.fromEntries(stFields(key).map(([,...f])=>[f[0], own&&f[0] in own ? stClean(f,own[f[0]]) : f[2]]));
-const stIsBot = (key, P) => stFields(key).every(([g,...f])=>g==='Look'||P[f[0]]===f[2]);
+const stParams = (key, own) => { if (own&&STRATS[key].old) own=STRATS[key].old(own); return Object.fromEntries(stFields(key).map(([,...f])=>[f[0], own&&f[0] in own ? stClean(f,own[f[0]]) : f[2]])); };
+const stIsBot = (key, P) => { const T=STRATS[key], idle=T.idle?T.idle(P):[]; return stFields(key).every(([g,...f])=>g==='Look'||P[f[0]]===f[2]||idle.includes(f[0])); };
 const secs = t => typeof t==='string' ? Date.parse(t+'T00:00:00Z')/1000 : t;
 function emaFrom1(v,n){ const k=2/(n+1); let e=v[0]; return v.map((x,i)=>i?(e+=k*(x-e)):e); } /* seeded with the first value, as in the bot */
 const trueRange = B => B.map((b,i)=>i?Math.max(b.high,B[i-1].close)-Math.min(b.low,B[i-1].close):b.high-b.low);
@@ -770,7 +776,8 @@ function runTrend(B, P, warm){
 }
 /* Figures from the last two swing highs and two swing lows; prices in logs, so lines are straight on a log chart */
 function runFigs(B, P, warm){
-  const L=k=>B.map(b=>Math.log(b[k])), H=L('high'), W=L('low'), C=L('close'), n=B.length, A=new Paper(P), state=[], marks=[], stops=[], figs=[];
+  const L=k=>B.map(b=>Math.log(b[k])), H=L('high'), W=L('low'), C=L('close'), n=B.length, A=new Paper(P), state=[], marks=[], stops=[], figs=[], trails=[], targets=[], hits=[];
+  const trX=P.trU==='exit', tgX=P.tgU==='exit'; /* false: the level is only shown */
   const atr=wilder(trueRange(B),P.atrN).map((x,i)=>x/B[i].close), sm=sma(B.map(b=>b.close),P.trN), use={rising:P.fR, falling:P.fF, triangle:P.fT, widening:P.fW};
   const av=sma(B.map(b=>b.volume||0),P.volN), vol=i=>i&&av[i-1]?(B[i].volume||0)/av[i-1]:0;
   let pts=[], known=null, broke={}, inside=false, wait=null, cur=null;
@@ -795,7 +802,8 @@ function runFigs(B, P, warm){
     f.u=f.up.at(i); f.d=f.dn.at(i); if (f.u<=f.d) return null;
     f.kind=f.up.k>0?(f.dn.k>0?'rising':'widening'):(f.dn.k>0?'triangle':'falling'); return f;
   };
-  let side=0, t=null; /* t: the open trade {i, best, target} */
+  let side=0, t=null; /* t: the open trade {i, best, target, tr, trOff, tgOff}; tr: the trailing level once it is tighter than the first stop; trOff, tgOff: candle where a level that is only shown was touched */
+  const level=i=>{ stops[i]=trX&&t.tr!=null?null:A.p.stop; trails[i]=t.trOff==null?t.tr:null; targets[i]=t.tgOff==null?t.target:null; };
   for (let i=0;i<n;i++){
     /* 1. the breakout of this candle: q = {side, line, height, fig} */
     swing(i); if (pts!==known){ known=pts; broke={}; inside=false; }
@@ -816,34 +824,45 @@ function runFigs(B, P, warm){
       if (q) wait=q;
     } else go=q;
     if (go&&((P.vol&&vol(go.i)<P.volK)||(P.tr&&!(sm[i]!=null&&(B[i].close-sm[i])*go.side>0)))){ blocked=go.side; go=null; }
-    if (i<=warm){ state.push(null); stops.push(null); continue; }
+    stops.push(null); trails.push(null); targets.push(null);
+    if (i<=warm){ state.push(null); continue; }
     /* 3. the open trade: stop, then target, then exits at the close */
     const b=B[i], was=side, mark=(text,d)=>marks.push({i, text, dir:d}); let shown=false;
     const leave=(x,text)=>{ A.close(b,x); mark(text,-was); side=0; };
     if (side){
-      const x=A.hit(b), g=t.target;
-      if (x!=null) leave(x,'STOP');
-      else if (g!=null&&(side>0?b.high>=g:b.low<=g)) leave(side>0?Math.max(b.open,g):Math.min(b.open,g),'EXIT target');
+      level(i);
+      const x=A.hit(b), g=t.target, full=g!=null&&(side>0?b.high>=g:b.low<=g);
+      if (!trX&&t.tr!=null&&t.trOff==null&&(side>0?b.low<=t.tr:b.high>=t.tr)){ t.trOff=i; hits.push({i, y:t.tr, k:'cT'}); }
+      if (!tgX&&full&&t.tgOff==null){ t.tgOff=i; hits.push({i, y:g, k:'cP'}); }
+      if (x!=null) leave(x,trX&&t.tr!=null?'TRAIL STOP':'STOP');
+      else if (tgX&&full) leave(side>0?Math.max(b.open,g):Math.min(b.open,g),'TAKE PROFIT');
       else if (P.xo&&q&&q.side===-side){ const into=go&&go.side===-side&&A.size[go.side]; A.close(b,b.close); if (!into) mark('EXIT',-was); side=0; shown=true; }
       else if (P.maxN&&i-t.i>=P.maxN) leave(b.close,'EXIT time');
       else {
         t.best=side>0?Math.max(t.best,C[i]):Math.min(t.best,C[i]);
-        const s=P.trail==='atr'?[t.best-side*P.trK*atr[i]]:P.trail==='swing'?pts.slice(-2).filter(p=>p[2]===-side).map(p=>p[1]):[];
-        for (const y of s) A.p.stop=A.p.stop==null?Math.exp(y):side>0?Math.max(A.p.stop,Math.exp(y)):Math.min(A.p.stop,Math.exp(y));
+        const s=P.trail==='atr'?[t.best-side*P.trK*atr[i]]:P.trail==='pct'?[t.best+Math.log(1-side*P.trP/100)]:P.trail==='swing'?pts.slice(-2).filter(p=>p[2]===-side).map(p=>p[1]):[];
+        for (const y of s){ const z=Math.exp(y), at=t.tr??A.p.stop; if (at==null||(z-at)*side>0){ t.tr=z; if (trX) A.p.stop=z; } }
       }
     }
     if (!side&&go&&A.size[go.side]){
       const s=go.side, a=atr[i], dist={swing:Math.max((C[i]-go.opp)*s,P.stM*a), line:Math.max((C[i]-go.line.at(i))*s,0)+P.stA*a, atr:P.stA*a}[P.stop];
       const y=P.stop==='pct'?b.close*(1-s*P.stP/100):dist!=null?Math.exp(C[i]-s*dist):null;
-      if (A.open(i,b,s,y)){ side=s; t={i, best:C[i], target:P.tgt?Math.exp(C[i]+s*Math.max(go.h*P.tgt,a)):null}; mark(s>0?'LONG':'SHORT',s); shown=true; if (go!==q&&P.fig==='traded') figs.push({f:go.f, to:i, dir:s}); }
+      if (A.open(i,b,s,y)){
+        const g=P.tgT==='fig'?Math.exp(C[i]+s*Math.max(go.h*P.tgF,a)):P.tgT==='pct'?b.close*(1+s*P.tgP/100):P.tgT==='risk'&&y!=null?b.close+(b.close-y)*P.tgR:null;
+        side=s; t={i, best:C[i], target:g>0?g:null, tr:null, why:g==null?'needs a stop':'below zero'}; level(i); mark(s>0?'LONG':'SHORT',s); shown=true; if (go!==q&&P.fig==='traded') figs.push({f:go.f, to:i, dir:s}); }
     } else if (blocked&&!side&&A.size[blocked]) marks.push({i, blocked:true, dir:blocked});
     if (q&&(P.fig==='all'||(P.fig==='traded'&&shown&&(go===q||!go)))) figs.push({f:q.f, to:i, dir:q.side});
-    A.mark(b); state.push(side); stops.push(A.p?A.p.stop:null);
+    A.mark(b); state.push(side);
   }
   if (cur&&P.cur) figs.push({f:cur, to:n-1, dir:0});
   const KIND={rising:'Rising channel', falling:'Falling channel', triangle:'Triangle', widening:'Widening'}, rows=cur?[['Figure now',KIND[cur.kind]+(use[cur.kind]?'':', not traded')],['Upper line',fmt(Math.exp(cur.u))],['Lower line',fmt(Math.exp(cur.d))]]:[['Figure now','none']];
-  if (t&&side&&t.target!=null) rows.push(['Target',fmt(t.target)]);
-  return {state, marks, A, stops, figs, info:rows, rows:[], lines:[[sm,'SMA'+P.trN,P.tr&&P.l1,P.c1,P.tr]]};
+  if (side){
+    level(n); /* what holds for the next candle */
+    const day=i=>new Date(secs(B[i].time)*1000).toISOString().slice(0,10), show=(name,y,off,x)=>rows.push([name+(x?'':' (only shown)'), off!=null?'touched '+day(off):y==null?'not set yet':fmt(y)]);
+    if (P.trail!=='none') show('Trailing stop',t.tr,t.trOff,trX);
+    if (P.tgT!=='none') t.target==null?rows.push(['Take profit',t.why]):show('Take profit',t.target,t.tgOff,tgX);
+  }
+  return {state, marks, A, stops, trails, targets, hits, figs, info:rows, rows:[], lines:[[sm,'SMA'+P.trN,P.tr&&P.l1,P.c1,P.tr]]};
 }
 /* Smart Money. Structure turns up when a candle closes above the last confirmed swing high (down: below the last swing low).
    A break against the previous direction is an MSS, with it a BOS. Sweep: the wick that started the move took an older swing low,
@@ -925,13 +944,19 @@ function runSmc(B, P, warm, tf){
 }
 /* Trend background and LONG / SHORT labels, drawn inside the chart so that they follow zoom and scroll */
 class StratLayer {
-  constructor(){ this.d=null; const v=(z,f)=>({zOrder:()=>z, renderer:()=>({draw:t=>{ if(this.d) t.useMediaCoordinateSpace(o=>f.call(this,o.context,o.mediaSize)); }})}); this.v=[v('bottom',this.bands), v('top',this.figures), v('top',this.levels), v('top',this.stops), v('top',this.labels)]; }
+  constructor(){ this.d=null; const v=(z,f)=>({zOrder:()=>z, renderer:()=>({draw:t=>{ if(this.d) t.useMediaCoordinateSpace(o=>f.call(this,o.context,o.mediaSize)); }})}); this.v=[v('bottom',this.bands), v('top',this.figures), v('top',this.levels), v('top',this.stops), v('top',this.exits), v('top',this.labels)]; }
   attached(p){ this.p=p; }
   detached(){ this.p=null; }
   paneViews(){ return this.v; }
   updateAllViews(){}
   set(d){ this.d=d; if (this.p) this.p.requestUpdate(); }
   range(){ const r=this.p.chart.timeScale().getVisibleLogicalRange(), n=this.d.bars.length; return r&&n ? [Math.max(0,Math.floor(r.from)-1), Math.min(n-1,Math.ceil(r.to)+1)] : [0,-1]; }
+  autoscaleInfo(from, to){ /* keep the trailing stop and the take profit of the visible trades on the screen */
+    const d=this.d; if (!d||!d.trails) return null;
+    let lo=Infinity, hi=-Infinity;
+    for (const [on,v] of [[d.P.trL,d.trails],[d.P.tgL,d.targets]]) if (on) for (let i=Math.max(0,Math.floor(from));i<=to&&i<v.length;i++) if (v[i]!=null){ lo=Math.min(lo,v[i]); hi=Math.max(hi,v[i]); }
+    return lo<=hi?{priceRange:{minValue:lo,maxValue:hi}}:null;
+  }
   bands(c, size){
     const ts=this.p.chart.timeScale(), half=ts.options().barSpacing/2, [a,b]=this.range(), st=this.d.state, P=this.d.P; if (!P.bg) return;
     for (let i=a;i<=b;){
@@ -975,13 +1000,31 @@ class StratLayer {
     }
     c.setLineDash([]);
   }
+  exits(c, size){ /* trailing stop as steps, take profit as a dashed line, a dot where a level that is only shown was touched, names at the open trade */
+    const d=this.d, P=d.P; if (!d.trails) return;
+    const ts=this.p.chart.timeScale(), half=ts.options().barSpacing/2, [a,b]=this.range(), Y=v=>v==null?null:this.p.series.priceToCoordinate(v), end=d.bars.length-1, names=[];
+    for (const [on,v,col,dash,name] of [[P.stL,d.stops,'#ff9f43'],[P.trL,d.trails,P.cT,[],'Trail'],[P.tgL,d.targets,P.cP,[4,3],'TP']]){
+      if (!on) continue;
+      if (b===end&&Y(v[end])!=null) names.push([Y(v[end]),name||'Stop',col]);
+      if (!name) continue;
+      c.strokeStyle=col; c.lineWidth=1.5; c.setLineDash(dash); c.beginPath(); let pen=false;
+      for (let i=a;i<=b;i++){ const y=Y(v[i]); if (y==null){ pen=false; continue; }
+        const x=ts.logicalToCoordinate(i); if (pen&&(name==='Trail'||v[i]===v[i-1])) c.lineTo(x-half,y); else c.moveTo(x-half,y); c.lineTo(x+half,y); pen=true; }
+      c.stroke();
+    }
+    c.setLineDash([]);
+    for (const h of d.hits) if (h.i>=a&&h.i<=b&&P[h.k==='cT'?'trL':'tgL']&&Y(h.y)!=null){ c.fillStyle=P[h.k]; c.beginPath(); c.arc(ts.logicalToCoordinate(h.i),Y(h.y),3.5,0,7); c.fill(); }
+    if (P.trail==='none'&&P.tgT==='none') return;
+    c.font='600 10px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'; c.textAlign='left'; c.textBaseline='middle';
+    let last=-Infinity; for (const [y,name,col] of names.sort((p,q)=>p[0]-q[0])){ last=Math.max(y,last+11); const x=ts.logicalToCoordinate(end)+half, fits=x+7+c.measureText(name).width<=size.width; c.textAlign=fits?'left':'right'; c.fillStyle=col; c.fillText(name,fits?x+5:x,fits?last:last-14); }
+  }
   labels(c){
     const ts=this.p.chart.timeScale(), [a,b]=this.range(), P=this.d.P; if (!P.lab) return;
     c.font='600 11px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'; c.textAlign='center'; c.textBaseline='middle';
     for (const m of this.d.marks){
       if (m.i<a||m.i>b) continue;
       const bar=this.d.bars[m.i], up=m.dir>0, x=ts.logicalToCoordinate(m.i), y0=this.p.series.priceToCoordinate(up?bar.low:bar.high); if (x==null||y0==null) continue;
-      const out=/^(EXIT|STOP)/.test(m.text||''), col=out?'#66727f':up?P.cL:P.cS, s=up?1:-1, y=y0+s*5;
+      const out=/^(EXIT|STOP|TRAIL|TAKE)/.test(m.text||''), col=out?'#66727f':up?P.cL:P.cS, s=up?1:-1, y=y0+s*5;
       if (m.blocked){ if (P.blk){ c.beginPath(); c.moveTo(x,y); c.lineTo(x-5,y+s*8); c.lineTo(x+5,y+s*8); c.closePath(); c.strokeStyle=col; c.lineWidth=1.5; c.stroke(); } continue; }
       const w=c.measureText(m.text).width+12, h=18, top=up?y+5:y-5-h;
       c.beginPath(); c.moveTo(x,y); c.lineTo(x-5,y+s*6); c.lineTo(x+5,y+s*6); c.closePath();
@@ -1425,21 +1468,23 @@ class Screen {
     if (off||n<=warm+1){ clear(); box.innerHTML=head('bn',off?'':'NOT ENOUGH HISTORY'); return; }
     const r=T.run(all.slice(0,n),P,warm,tf), live=n<all.length?T.run(all,P,warm,tf):null, state=r.state.slice(), marks=r.marks.slice(), A=r.A;
     if (live){ state.push(state[i]); live.marks.filter(m=>m.i===n).forEach(m=>marks.push(m.blocked?m:Object.assign({live:true},m,{text:m.text+'?'}))); }
-    this.sl.set({bars:all, state, marks, P, stops:r.stops, figs:r.figs, segs:r.segs});
+    this.sl.set({bars:all, state, marks, P, stops:r.stops, trails:r.trails, targets:r.targets, hits:r.hits, figs:r.figs, segs:r.segs});
     (live||r).lines.forEach((l,k)=>{ this.sline[k].applyOptions({color:l[3]}); this.sline[k].setData(l[2]?pts(all,l[0].map((x,j)=>j<warm?null:x)):[]); });
     const day=t=>new Date(secs(t)*1000).toISOString().slice(0,10), row=(a,b,c)=>`<tr><td>${a}</td><td class="${c||''}">${b}</td></tr>`, last=all[all.length-1].close, sg=x=>x>=0?'up':'dn';
     const s=state[i], word=s>0?'LONG':s<0?'SHORT':'IN USDC', acc=S.sym==='BTCUSDC'&&T.accounts[tf], real=r.marks.filter(m=>!m.blocked), mk=real[real.length-1], won=A.trades.filter(t=>t.net>0).length, p1=x=>(x>=0?'+':'−')+Math.abs(x*100).toFixed(1)+'%';
-    let m='';
+    let m='', shown='';
     if (mk) m+=row('Since', `${day(all[mk.i].time)} at ${fmt(all[mk.i].close)}`)+(s?row('Price since', p1(last/all[mk.i].close-1), sg(s*(last-all[mk.i].close))):'');
     if (r.ok) m+=r.okN.map((x,k)=>row(x, r.ok[i][k]?'yes':'no', r.ok[i][k]?'up':'dn')).join('');
     else m+=r.lines.filter(l=>l[2]||l[4]).map(l=>row(l[1], fmt(l[0][i]))).join('');
     if (r.info) m+=r.info.map(x=>row(...x)).join('');
     m+=r.rows.map(x=>row(x[0], x[1][i].toFixed(1))).join('');
-    if (A.p&&A.p.stop!=null) m+=row('Stop', fmt(A.p.stop));
+    if (A.p&&A.p.stop!=null&&!(r.trails&&r.stops[n]==null)) m+=row('Stop', fmt(A.p.stop));
     const f=marks.find(x=>x.live); if (f) m+=row('At this candle’s close', f.text, f.dir>0?'up':'dn');
     if (real.length) m+=row(`Test from ${day(all[real[0].i].time)}`, `${A.trades.length} closed${A.trades.length?`, ${Math.round(won/A.trades.length*100)}% won`:''}`)
       +row('Result after fees', p1(A.value-1), sg(A.value-1))+row('Worst drawdown', p1(A.dd));
+    if (r.trails&&((P.trail!=='none'&&P.trU==='show')||(P.tgT!=='none'&&P.tgU==='show'))) shown='Levels marked “only shown” do not close trades.';
     const note=[T.tested ? (stIsBot(key,P)?(tf===T.tested?`The rules tested on BTC ${tf}.`:`Tested on BTC: it held up only on ${T.tested}.`):'Your own settings.')+' Not in the Telegram bot.' : stIsBot(key,P) ? (acc?'Same rules as paper account '+acc:'Bot rules, but its paper accounts run on Binance BTCUSDC '+Object.keys(T.accounts).join(' and ')) : 'Your own settings. The Telegram bot keeps its rules.'];
+    if (shown) note.push(shown);
     if (warm<need) note.push('Little history for averages this long: values at the start are rough.');
     m+=`<tr><td colspan="2" class="n">${note.join('<br>')}</td></tr>`;
     this.srows=`<table>${m}</table>`;
