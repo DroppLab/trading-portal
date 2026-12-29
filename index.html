@@ -228,23 +228,70 @@ body.lgmin .scr .stp .more{display:none}
 .menu.tmenu{position:fixed;min-width:230px}
 .menu.tmenu.open{display:block}
 .tic{display:grid;color:var(--mute)}
-.dl{position:absolute;left:0;top:0;z-index:2;pointer-events:none;overflow:hidden;touch-action:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.tg2{position:relative;flex:none}
+.menu .tic svg{width:18px;height:18px}
+.menu .vr.dim .mi{opacity:.45}
+.menu .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:190px}
+.emo{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:4px}
+.emo button{background:none;border:0;border-radius:6px;font-size:20px;line-height:1;padding:6px 0;cursor:pointer}
+.emo button:hover{background:var(--line)}
+.dl,.dlx{position:absolute;left:0;top:0;z-index:2;pointer-events:none;overflow:hidden;touch-action:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+.dlx{width:100%;height:100%}
+.dl text{user-select:none;-webkit-user-select:none}
 .dl.drawing{pointer-events:all;cursor:crosshair}
+.erasing .dl.drawing{pointer-events:none}
 .dl .hit{stroke:transparent;stroke-width:12;fill:none;pointer-events:none}
-.dl .hitf{fill:transparent;stroke:transparent;stroke-width:12;pointer-events:none}
-body:not(.drawmode) .dl .hit{pointer-events:stroke;cursor:move}
-body:not(.drawmode) .dl .hitf{pointer-events:all;cursor:move}
-.dl .hd{fill:var(--bg);stroke-width:2;pointer-events:all;cursor:grab}
-.dl .lbl{paint-order:stroke;stroke:#0d1014;stroke-width:3px;stroke-linejoin:round}
+.dl .hitf{fill:transparent;stroke:transparent;stroke-width:8;pointer-events:none}
+body:not(.drawmode) .dl .hit,.erasing .dl .hit{pointer-events:stroke;cursor:pointer}
+body:not(.drawmode) .dl .hitf,.erasing .dl .hitf{pointer-events:all;cursor:pointer}
+.dl .sel .hit,.dl .sel .hitf{cursor:move}
+.dl .lkd .hit,.dl .lkd .hitf{cursor:default}
+.erasing .dl .hit,.erasing .dl .hitf{cursor:not-allowed}
+.dl .hds,.dl .onh{visibility:hidden}
+.dl .sel>.hds,.dl .sel>.onh,.dl g[data-id]:hover>.hds,.dl g[data-id]:hover>.onh,.drawmode .dl g[data-id="p"]>.onh{visibility:visible}
+.drawmode .dl .hds{visibility:hidden!important}
+.dl .hd{fill:var(--bg);stroke-width:1.5;pointer-events:all;cursor:grab}
+.dl .hd.lk{pointer-events:none}
+.dmoving,.dmoving *{cursor:grabbing!important}
+.dl .lbl{paint-order:stroke;stroke:var(--bg);stroke-width:6px;stroke-linejoin:round}
 @media(pointer:coarse){.dl .hit{stroke-width:24}.dl .hd{r:9px}}
-.dsel{position:absolute;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px;box-shadow:0 4px 16px #0008;max-width:calc(100% - 16px);overflow-x:auto}
-.dsel[hidden]{display:none}
-.dsel button{background:none;border:0;color:var(--mute);border-radius:4px;height:26px;min-width:26px;flex:none;display:grid;place-items:center;cursor:pointer;padding:0 4px;font-size:12px}
-.dsel button:hover{color:var(--ink)}
+body[data-cur=c_dot] .chart{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Ccircle cx='8' cy='8' r='3' fill='%23dbdbdb'/%3E%3C/svg%3E") 8 8,default}
+body[data-cur=c_demo] .chart{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23f23645' opacity='.4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23f23645'/%3E%3C/svg%3E") 16 16,default}
+body[data-cur=c_arrow] .chart{cursor:default}
+body:is([data-cur=c_dot],[data-cur=c_demo],[data-cur=c_arrow]) .chart *{cursor:inherit!important}
+.dsel,.dhint{position:absolute;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px;box-shadow:0 4px 16px #0008;max-width:calc(100% - 16px);overflow-x:auto;scrollbar-width:none}
+.dsel[hidden],.dpop[hidden],.dhint[hidden]{display:none}
+.dsel button{background:none;border:0;color:var(--mute);border-radius:4px;height:30px;min-width:30px;flex:none;display:grid;place-items:center;cursor:pointer;padding:0 4px;font-size:12px}
+.dsel button:hover{color:var(--ink);background:var(--line)}
 .dsel button.on{color:var(--ink);background:var(--line)}
-.dsel .sw{min-width:18px;width:18px;height:18px;border-radius:50%;padding:0;margin:0 2px;border:2px solid transparent}
-.dsel .sw.on{border-color:#fff}
-.dsel i{width:1px;height:20px;flex:none;background:var(--line);margin:0 4px}
+.dsel>i{width:1px;height:20px;flex:none;background:var(--line);margin:0 4px}
+.swb{display:grid;justify-items:center}
+.swb svg{width:16px;height:16px}
+.swc{width:18px;height:4px;border-radius:2px;border:0;margin-top:2px;box-shadow:0 0 0 1px #fff2}
+.dpop{position:absolute;left:50%;transform:translateX(-50%);z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px;box-shadow:0 4px 16px #0008;max-height:320px;overflow:auto;max-width:calc(100% - 16px)}
+.dpop .mi{white-space:nowrap}
+.dpop label{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--mute);font-size:12px;margin:8px 4px 2px}
+.dpop input[type=color]{width:44px;height:26px;padding:2px;background:var(--bg);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+.dpop input[type=range]{width:150px;accent-color:var(--acc)}
+.dpop .emo{width:min(300px,80vw)}
+.pal{display:grid;grid-template-columns:repeat(10,20px);gap:4px;padding:4px}
+.pal button{width:20px;height:20px;border:1px solid #fff2;border-radius:4px;padding:0;cursor:pointer}
+.pal button.on{outline:2px solid #fff;outline-offset:1px}
+.dhint{top:44px;font-size:12px;color:var(--ink);gap:8px;padding:5px 6px 5px 12px;white-space:nowrap}
+.dhint button{background:var(--line);border:0;border-radius:5px;color:var(--ink);padding:5px 10px;cursor:pointer;font-size:12px}
+.dted{position:absolute;z-index:7;width:180px;min-height:32px;resize:none;overflow:hidden;background:var(--panel);color:var(--ink);border:1px solid var(--acc);border-radius:6px;padding:6px 8px;font:16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;outline:none}
+#x_tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 8px;overflow-x:auto;scrollbar-width:none}
+#x_tabs[hidden]{display:none}
+#x_tabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);padding:6px 8px;cursor:pointer;white-space:nowrap}
+#x_tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+#xdlg textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 8px;font:inherit;font-size:16px;width:100%;resize:vertical}
+#xdlg .xr{flex-wrap:wrap}
+#xdlg .xr input[type=number]{width:88px}
+#xdlg .xr input[type=date],#xdlg .xr input[type=datetime-local]{width:auto}
+#xdlg input.sh{width:80px;justify-self:end}
+#xdlg .xr:has([type=date],[type=datetime-local]){display:flex;width:100%}
+
+@media(max-width:760px){dialog .btns .btn{padding-left:8px;padding-right:8px}}
 @media(max-width:760px){
   .scr .stp{top:auto;bottom:62px;left:6px;right:auto;font-size:12px}
   .sth button{min-width:36px;height:34px;font-size:15px}
@@ -307,6 +354,7 @@ body.rsz .chart{pointer-events:none}
 <dialog id="xdlg">
   <form id="xf">
     <h3 id="x_t"></h3>
+    <div id="x_tabs" role="tablist" hidden></div>
     <div id="x_f"></div>
     <div class="btns"><button class="btn g l" type="button" id="x_r">Defaults</button><button class="btn g" type="button" id="x_s">Save as default</button><button class="btn g" type="button" id="x_c">Cancel</button><button class="btn">Apply</button></div>
   </form>
@@ -648,6 +696,8 @@ function stClean(f, v){ /* f without the group name */
   const d=f[2];
   if (typeof d==='boolean') return typeof v==='boolean'?v:d;
   if (Array.isArray(f[3])) return f[3].some(o=>o[0]===v)?v:d;
+  if (f[3]==='txt'||f[3]==='str') return typeof v==='string'?v.slice(0,f[4]||2000):d;
+  if (f[3]==='day'||f[3]==='min') return typeof v==='number'&&isFinite(v)?v:d;
   if (typeof d==='string') return /^#[0-9a-f]{6}$/i.test(v)?v:d;
   const x=v===''||v==null?NaN:+v; if (!isFinite(x)) return d;
   const y=Math.min(f[4],Math.max(f[3],x)); return f[5]===1?Math.round(y):y;
@@ -1607,15 +1657,22 @@ function ixAdd(scr, k){
   if (scr.cfg.ix.length>=25) return; scr.cfg.ix.push({id:'x'+Date.now().toString(36)+(layN++).toString(36), k, s:{}}); save(); scr.rebuild(); syncUI();
 }
 function ixRemove(scr, id){ const c=scr.cfg; c.ix=c.ix.filter(x=>x.id!==id); c.order=(c.order||[]).filter(x=>x!==id); if (c.ph) delete c.ph[id]; save(); scr.rebuild(); syncUI(); }
-/* one form for the settings of indicators and Fibonacci tools */
+/* one form for the settings of indicators and drawings */
 function setField(f, P, bare){ const id='xf_'+f[0], v=P[f[0]], d=f[2], lab=bare?` aria-label="${esc(f[1])}" title="${esc(f[1])}"`:'';
-  return typeof d==='boolean' ? `<input type="checkbox" id="${id}"${v?' checked':''}${lab}>`
+  return f[3]==='txt' ? `<textarea id="${id}" rows="3" maxlength="${f[4]}"${lab}>${esc(v)}</textarea>`
+    : f[3]==='str' ? `<input type="text" class="sh" id="${id}" value="${esc(v)}" maxlength="${f[4]}"${lab}>`
+    : f[3]==='day'||f[3]==='min' ? `<input type="${f[3]==='day'?'date':'datetime-local'}" id="${id}" value="${new Date(v*1000).toISOString().slice(0,f[3]==='day'?10:16)}"${lab}>`
+    : typeof d==='boolean' ? `<input type="checkbox" id="${id}"${v?' checked':''}${lab}>`
     : Array.isArray(f[3]) ? `<select id="${id}"${lab}>${f[3].map(o=>`<option value="${esc(o[0])}"${o[0]===v?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`
     : typeof d==='string' ? `<input type="color" id="${id}" value="${esc(v)}"${lab}>` : `<input type="number" inputmode="${f[3]<0?'text':'decimal'}" id="${id}" value="${v}" min="${f[3]}" max="${f[4]}" step="${f[5]===1?1:'any'}"${lab}>`; }
-function setForm(groups, P){ $('x_f').innerHTML=groups.map(([g,l])=>`<fieldset><legend>${esc(g)}</legend>`+l.map(x=>x.r!=null?`<div class="xr"><span>${esc(x.r)}</span>${x.f.map(f=>setField(f,P,true)).join('')}</div>`:`<label>${esc(x[1])}${setField(x,P)}</label>`).join('')+'</fieldset>').join(''); }
-const readForm = groups => Object.fromEntries(flds(groups).map(f=>{ const el=$('xf_'+f[0]); let v=el.type==='checkbox'?el.checked:el.value; if (Array.isArray(f[3])&&typeof f[2]==='number') v=+v; return [f[0],v]; }));
+let xTab='Style';
+function setForm(groups, P){ const tabs=[...new Set(groups.map(g=>g[2]||'Style'))]; if (!tabs.includes(xTab)) xTab=tabs[0]; const many=tabs.length>1;
+  $('x_tabs').hidden=!many; $('x_tabs').innerHTML=many?tabs.map(t=>`<button type="button" role="tab" aria-selected="${t===xTab}" data-tab="${t}">${t}</button>`).join(''):'';
+  $('x_f').innerHTML=groups.map(([g,l,tb])=>`<fieldset data-tb="${tb||'Style'}"${many&&(tb||'Style')!==xTab?' hidden':''}><legend>${esc(g)}</legend>`+l.map(x=>x.r!=null?`<div class="xr"><span>${esc(x.r)}</span>${x.f.map(f=>setField(f,P,true)).join('')}</div>`:`<label${x[3]==='txt'?' class="k"':''}>${esc(x[1])}${setField(x,P)}</label>`).join('')+'</fieldset>').join(''); }
+$('x_tabs').onclick = e => { const b=e.target.closest('[data-tab]'); if (!b) return; xTab=b.dataset.tab; $('x_tabs').querySelectorAll('button').forEach(q=>q.setAttribute('aria-selected',q===b)); $('x_f').querySelectorAll('fieldset').forEach(f=>{ f.hidden=f.dataset.tb!==xTab; }); $('x_f').scrollTop=0; };
+const readForm = groups => Object.fromEntries(flds(groups).map(f=>{ const el=$('xf_'+f[0]); let v=el.type==='checkbox'?el.checked:f[3]==='day'||f[3]==='min'?Date.parse(el.value+(f[3]==='day'?'T00:00Z':'Z'))/1000:el.value; if (Array.isArray(f[3])&&typeof f[2]==='number') v=+v; return [f[0],v]; }));
 let xFor=null;
-function openForm(title, groups, P, def, apply, asDef){ xFor={groups,def,apply,asDef}; $('x_t').textContent=title; $('x_s').hidden=!asDef; $('x_s').textContent='Save as default'; setForm(groups,P); $('xdlg').showModal(); $('x_f').scrollTop=0; }
+function openForm(title, groups, P, def, apply, asDef){ xFor={groups,def,apply,asDef}; $('x_t').textContent=title; $('x_s').hidden=!asDef; $('x_s').textContent='Save as default'; xTab='Style'; setForm(groups,P); $('xdlg').showModal(); $('x_f').scrollTop=0; }
 function openIx(scr, id){ const it=scr&&scr.cfg.ix.find(x=>x.id===id); if (!it) return; const g=ixGroups(LIB[it.k]);
   openForm(LIB[it.k].name, g, ixParams(it.k,it.s), ixParams(it.k,{}), v=>{ it.s=ownOf(g,v); save(); scr.rebuild(); syncUI(); }); }
 $('x_c').onclick = () => $('xdlg').close();
@@ -1722,10 +1779,7 @@ const cleanName = s => String(s==null?'':s).replace(/\s+/g,' ').trim().slice(0,4
 const cleanLays = l => (Array.isArray(l)?l:[]).map(x=>isObj(x)?{id:CUID.test(x.id)?x.id:layNewId(), name:cleanName(x.name)||'Layout', v:cleanView(x.v)}:null).filter(x=>x&&x.v);
 function cleanDraw(d){
   const o={}; if (!isObj(d)) return o;
-  for (const s in d){ if (!s || norm(s)!==s || !Array.isArray(d[s])) continue;
-    const l=d[s].filter(x=>isObj(x)&&TOOLS[x.type]&&x.type!=='cursor'&&Array.isArray(x.pts)&&x.pts.length>=Math.max(1,TOOLS[x.type].n)&&x.pts.every(q=>isObj(q)&&typeof q.t==='number'&&isFinite(q.t)&&typeof q.p==='number'&&isFinite(q.p)))
-      .map((x,i)=>{ const y={id:typeof x.id==='string'&&CUID.test(x.id)?x.id:'i'+Date.now().toString(36)+i, type:x.type, pts:x.pts.map(q=>({t:q.t,p:q.p}))}; if (HEX.test(x.c)) y.c=x.c; if (x.w) y.w=intIn(x.w,1,1,3); if (x.d) y.d=true; if (typeof x.txt==='string') y.txt=x.txt.slice(0,500); if (FTYPES[x.type]&&isObj(x.fs)) y.fs=ownOf(fibGroups(x.type),x.fs); return y; });
-    if (l.length) o[s]=l; }
+  for (const s in d){ if (!s || norm(s)!==s || !Array.isArray(d[s])) continue; const l=d[s].map(dClean).filter(Boolean); if (l.length) o[s]=l; }
   return o;
 }
 let layN=0;
@@ -1919,102 +1973,469 @@ $('c_del').onclick = () => {
   save(); syncUI(); screens.forEach(x=>{ if(x.bars.length){ x.renderCustom(); x.legend(-1); } }); cEdit(S.cu[0]?S.cu[0].id:null);
 };
 
-/* ---------- drawing tools ---------- */
-const DCOL=['#4c8dff','#26a69a','#ef5350','#f5c542','#c77dff','#ff9f43','#d7dde4','#7c8794'];
-/* Fibonacci tools: levels, colors and defaults of TradingView. A level is [value, color, shown] */
-const FC={g:'#787b86',r:'#f23645',o:'#ff9800',e:'#4caf50',t:'#089981',c:'#00bcd4',b:'#2962ff',p:'#9c27b0',k:'#e91e63'};
+/* ---------- drawing tools: names, order, default colors and settings of TradingView ---------- */
+const FC={g:'#808080',r:'#f23645',o:'#ff9800',e:'#4caf50',t:'#089981',c:'#00bcd4',b:'#2962ff',p:'#9c27b0',k:'#e91e63',v:'#673ab7'};
+/* a level is [value, color, shown] */
 const FLV=[[0,'g',1],[.236,'r',1],[.382,'o',1],[.5,'e',1],[.618,'t',1],[.786,'c',1],[1,'g',1],[1.618,'b',1],[2.618,'r',1],[3.618,'p',1],[4.236,'k',1],[1.272,'o'],[1.414,'r'],[2.272,'o'],[2.414,'e'],[2,'t'],[3,'c'],[3.272,'g'],[3.414,'b'],[4,'r'],[4.272,'p'],[4.414,'k'],[4.618,'o'],[4.764,'t']];
 const FTM=[[0,'g',1],[1,'b',1],[2,'b',1],[3,'b',1],[5,'b',1],[8,'b',1],[13,'b',1],[21,'b',1],[34,'b',1],[55,'b',1],[89,'b',1]];
 const FFN=[[0,'g',1],[.25,'o',1],[.382,'c',1],[.5,'e',1],[.618,'t',1],[.75,'b',1],[1,'g',1]];
-const FTYPES={fib:FLV, fibext:FLV, fibtime:FTM, fibfan:FFN};
-const fibG={};
-function fibGroups(type){
-  if (fibG[type]) return fibG[type]; const lv=(l,q='')=>l.map(([v,c,on],i)=>({r:'',f:[['on'+q+i,'Show level',!!on],['v'+q+i,'Level',v,-1000,1000,0],['c'+q+i,'Color',FC[c]]]})), g=[], h=type==='fib'||type==='fibext';
-  g.push([type==='fibfan'?'Price levels':'Levels',lv(FTYPES[type])]); if (type==='fibfan') g.push(['Time levels',lv(FFN,'t')]);
-  g.push(['Lines',[{r:'Trend line',f:[['tl','Trend line',true],['tc','Trend line color',FC.g]]},{r:'One color for all',f:[['one','One color for all levels',false],['oc','The color',FC.b]]},...(h?[['exl','Extend lines left',false],['exr','Extend lines right',false],['rev','Reverse',false],['log','Fib levels based on log scale',false]]:type==='fibfan'?[['rev','Reverse',false],['grid','Grid',true]]:[]),...(type==='fibtime'?[]:[{r:'Background',f:[['bg','Background',true],['bo','Background strength, %',20,0,100,0]]}])]]);
-  g.push(['Labels',h?[['pr','Prices',true],['lt','Levels','v',[['v','Values'],['p','Percents'],['n','None']]],['lp','Labels','l',[['l','Left'],['c','Center'],['r','Right']]]]:[['lb','Labels',true]]]);
-  return fibG[type]=g;
-}
-const fibP = d => Object.fromEntries(flds(fibGroups(d.type)).map(f=>[f[0], isOwn(d.fs,f[0])?stClean(f,d.fs[f[0]]):f[2]]));
-/* shown levels, sorted by value: [value, color] */
-const fibLv = (P,n,q='') => Array.from({length:n},(_,i)=>i).filter(i=>P['on'+q+i]).map(i=>[P['v'+q+i],P.one?P.oc:P['c'+q+i]]).sort((a,b)=>a[0]-b[0]);
-const GANN=[[8,'8×1'],[4,'4×1'],[3,'3×1'],[2,'2×1'],[1,'1×1'],[1/2,'1×2'],[1/3,'1×3'],[1/4,'1×4'],[1/8,'1×8']];
+const FTB=[[0,'g',1],[.382,'r',1],[.5,'#81c784'],[.618,'e',1],[1,'t',1],[1.382,'c',1],[1.618,'g',1],[2,'b',1],[2.382,'k',1],[2.618,'p',1],[3,'v',1]];
+const FCR=[[.236,'r',1],[.382,'o',1],[.5,'t',1],[.618,'e',1],[.786,'c',1],[1,'g',1],[1.618,'b',1],[2.618,'k',1],[3.618,'b',1],[4.236,'k',1],[4.618,'r',1]];
+const FWD=[[.236,'r',1],[.382,'o',1],[.5,'e',1],[.618,'t',1],[.786,'c',1],[1,'g',1],[1.618,'b'],[2.618,'r'],[3.618,'v'],[4.236,'k'],[4.618,'k']];
+const FPF=[[.25,'#ffb74d'],[.382,'#81c784'],[.5,'t',1],[.618,'t'],[.75,'c'],[1,'b',1],[1.5,'p'],[1.75,'k'],[2,'#f77c80']];
+const GANN=[[1,8,'o'],[1,4,'t'],[1,3,'e'],[1,2,'t'],[1,1,'c'],[2,1,'b'],[3,1,'p'],[4,1,'k'],[8,1,'r']];
+const GLV=['g','o','c','e','t','g'], GFN=[[8,1,'#b39ddb'],[5,1,'r'],[4,1,'g'],[3,1,'o'],[2,1,'c',1],[1,1,'e',1],[1,2,'t',1],[1,3,'t'],[1,4,'b'],[1,5,'#9575cd'],[1,8,'#b39ddb']];
+const GAR=[[1,0,'o'],[1,1,'o'],[1.5,0,'o'],[2,0,'c'],[2,1,'c'],[3,0,'e'],[3,1,'e'],[4,0,'t'],[4,1,'t'],[5,0,'b'],[5,1,'b']];
+/* Elliott degrees: [name, digits, letters, brackets]; o = in a circle */
+const EDEG=[['Supermillennium','a','A','o'],['Millennium','a','A','()'],['Submillennium','a','A',''],['Grand supercycle','I','a','o'],['Supercycle','I','a','()'],['Cycle','I','a',''],['Primary','a','A','o'],['Intermediate','a','A','()'],['Minor','a','A',''],['Minute','i','a','o'],['Minuette','i','a','()'],['Subminuette','i','a',''],['Micro','a','A','o'],['Submicro','a','A','()'],['Miniscule','a','A','']];
+const LSO=[[0,'Solid'],[1,'Dashed'],[2,'Dotted']], ENDS=[['n','No end'],['a','Arrow'],['o','Circle']], HA=[['l','Left'],['c','Center'],['r','Right']], VA=[['t','Top'],['m','Middle'],['b','Bottom']];
+const fcol = c => c[0]==='#'?c:FC[c];
+/* pieces of the settings form: a row {r,f} or one field [key, name, default, …] */
+const fRow=(r,...f)=>({r,f});
+const fLine=(c,w=2,ls=0,k='',name='Line')=>fRow(name,['c'+k,name+' color',c],['w'+k,name+' width',w,1,20,1],['ls'+k,name+' style',ls,LSO]);
+const fBg=(c,on=true,o=20,name='Background')=>fRow(name,['bg',name,on],['bc',name+' color',c],['bo',name+' opacity, %',o,0,100,1]);
+const fShade=(o=20)=>fRow('Background',['bg','Background',true],['bo','Background opacity, %',o,0,100,1]);
+const fExt=(l=false,r=false)=>[['el','Extend left',l],['er','Extend right',r]];
+const fTrend=(on=true,ls=1)=>fRow('Trend line',['tl','Trend line',on],['tlc','Trend line color',FC.g],['tlw','Trend line width',2,1,20,1],['tls','Trend line style',ls,LSO]);
+const fLv=(l,q='')=>l.map(([v,c,on],i)=>fRow('',['on'+q+i,'Show level',!!on],['v'+q+i,'Level',v,-1000,1000,0],['c'+q+i,'Color',fcol(c)]));
+const fOne=fRow('One color for all',['one','One color for all levels',false],['oc','The color',FC.b]);
+const fTxt=(c,sz=14,o={})=>['Text',[['txt','Text','','txt',2000],fRow('Font',['tc','Text color',c],['fz','Text size',sz,6,120,1],['tb','Bold',!!o.b],['ti','Italic',false]),...(o.h?[['ha','Horizontal position',o.h,HA]]:[]),...(o.v?[['va','Vertical position',o.v,VA]]:[])],'Text'];
+const fStats=on=>['Statistics',[['s_p','Price range',on],['s_c','Percent change',on],['s_k','Change in ticks',on],['s_b','Bars range',on],['s_t','Date/time range',on],['s_d','Distance',on],['s_a','Angle',on],['sp','Position',on?'c':'r',[['l','Left'],['c','Center'],['r','Right']]],['sa','Always show',on]]];
+const sLine=(el,er,re='n',info=false)=>()=>[['Style',[fLine(FC.b),...fExt(el,er),fRow('Line ends',['le','Left end','n',ENDS],['re','Right end',re,ENDS]),['mp','Middle point',false],['pl','Price labels',false]]],fStats(info),fTxt(FC.b,14,{h:'c',v:'t'})];
+const sAxis=(v,time,price)=>()=>[['Style',[fLine(FC.b),...(price?[['pr','Price label',true]]:[]),...(time?[['tm','Time label',true]]:[])]],...(v?[fTxt(FC.b,time?14:12,{h:'c',v})]:[])];
+const sChan=c=>()=>[['Style',[fLine(c),...fExt(),fRow('Line ends',['le','Left end','n',ENDS],['re','Right end','n',ENDS]),['pl','Prices',false],fBg(c)]],fTxt(c,14,{h:'l',v:'b'})];
+const sFork=k=>()=>[['Style',[['kind','Kind',k,[['o','Original'],['s','Schiff'],['m','Modified Schiff'],['i','Inside']]],['eb','Extend lines back',false],fLine(FC.r,2,0,'m','Median')]],['Levels',[fRow('Levels',['w','Width',2,1,20,1],['ls','Style',0,LSO]),...fLv(FPF)]],['Colors',[fOne,fShade()]]];
+const sFib=ext=>()=>[['Levels',[fRow('Levels line',['w','Width',2,1,20,1],['ls','Style',0,LSO]),...fLv(FLV)]],['Lines',[fTrend(),fOne,['exl','Extend lines left',false],['exr','Extend lines right',false],['rev','Reverse',false],['log','Fib levels based on log scale',false],fShade()]],
+  ['Labels',[['pr','Prices',true],['lt','Levels','v',[['v','Values'],['p','Percents'],['n','None']]],['lp','Labels','l',HA],['lv','Label height','m',VA],['fz','Font size',12,6,60,1]]]];
+const sLev=(l,o={})=>()=>[['Levels',[fRow('Levels line',['w','Width',2,1,20,1],['ls','Style',0,LSO]),...fLv(l)]],['Lines',[...(o.tl===false?[]:[fTrend(true,o.tls??1)]),fOne,...(o.x||[]),o.bg===false?fRow('Background',['bg','Background',false],['bo','Background opacity, %',20,0,100,1]):fShade()]],['Labels',[['lb','Levels',true],...(o.lb||[]),['fz','Font size',12,6,60,1]]]];
+const SIDES=[['lbl','Left labels',true],['lbr','Right labels',true],['lbt','Top labels',true],['lbb','Bottom labels',true]];
+const gGrid=(q,name)=>[name,fLv(FFN,q)];
+const sGann=full=>()=>[['Levels',GLV.map((c,i)=>fRow('Level '+i,['lo'+i,'Show level',true],['lc'+i,'Color',fcol(c)],['lw'+i,'Width',2,1,20,1]))],['Fans',GFN.map(([x,y,c,on],i)=>fRow(x+'×'+y,['fo'+i,'Show fan',!!on],['fc'+i,'Color',fcol(c)],['fw'+i,'Width',2,1,20,1]))],['Arcs',GAR.map(([x,y,c],i)=>fRow(x+'×'+y,['ao'+i,'Show arc',true],['ac'+i,'Color',fcol(c)],['aw'+i,'Width',2,1,20,1]))],['Style',[fOne,fShade(),['rev','Reverse',false],...(full?[['lb','Ranges and ratio',true]]:[])]]];
+const sPat=(c,sz=12,bg=true)=>()=>[['Style',[fRow('Labels',['tc','Label text color','#ffffff'],['fz','Label size',sz,6,60,1],['tb','Bold',false],['ti','Italic',false]),fLine(c,2,0,'','Border'),...(bg?[fBg(c,true,15)]:[])]]];
+const sWave=c=>()=>[['Style',[fLine(c),['wv','Show wave',true],['deg','Degree',7,EDEG.map((x,i)=>[i,x[0]])]]]];
+const sShape=(c,o={})=>()=>[['Style',[fLine(c,2,0,'','Border'),...(o.x||[]),fBg(c,o.bg??true)]],...(o.t?[fTxt(c,14,o.t)]:[])];
+const sCurve=c=>()=>[['Style',[fLine(c),...fExt(),fRow('Line ends',['le','Left end','n',ENDS],['re','Right end','n',ENDS]),fBg(c,false)]]];
+const sRange=(p,t)=>()=>[['Style',[fLine(FC.b),fBg(FC.b,true,15),...(p&&t?[['bd','Border',false]]:p?fExt():[['et','Extend top',false],['eb','Extend bottom',false]])]],['Statistics',[...(p?[['s_p','Price range',true],['s_c','Percent change',true],['s_k','Change in ticks',true]]:[]),...(t?[['s_b','Bars range',true],['s_t','Date/time range',true]]:[]),['s_v','Volume',true],fRow('Label',['lc','Label text color','#ffffff'],['lz','Label size',12,6,60,1],['lo','Label background',true],['lg','Label background color','#222222']) ]],fTxt(FC.b,12)];
+const sPos=()=>[['Account',[['acc','Account size',1000,0,1e12,0],['lot','Lot size',1,0,1e9,0],['rk','Risk',25,0,1e12,0],['rm','Risk is in','p',[['p','Percent'],['a','Money']]],['lev','Leverage',10000,.01,1e5,0]]],['Style',[fRow('Lines',['c','Line color',FC.g],['w','Line width',1,1,20,1]),fRow('Profit',['pc','Profit color','#089981'],['po','Profit opacity, %',20,0,100,1]),fRow('Loss',['sc','Loss color',FC.r],['so','Loss opacity, %',20,0,100,1]),fRow('Text',['tc','Text color','#ffffff'],['fz','Text size',12,6,60,1]),['sa','Always show the numbers',false],['cmp','Compact numbers',false],['pl','Price labels',true]]]];
+const sVP=anch=>()=>[['Inputs',[['rows','Number of rows',24,2,500,1],['va','Value area, %',70,1,100,1],['vm','Volume','ud',[['ud','Up/Down'],['t','Total'],['d','Delta']]],['vw',anch?'Width, % of the chart':'Width, % of the box',30,1,100,1],['pls','Placement',anch?'r':'l',[['l','Left'],['r','Right']]],...(anch?[]:[['er','Extend right',false]])]],['Style',[fRow('Up volume',['uc','Up volume color','#26c6da'],['uo','Up volume opacity, %',35,0,100,1]),fRow('Down volume',['dc','Down volume color','#ec407a'],['do','Down volume opacity, %',35,0,100,1]),fRow('Value area up',['uv','Value area up color','#26c6da'],['uvo','Value area up opacity, %',75,0,100,1]),fRow('Value area down',['dv','Value area down color','#ec407a'],['dvo','Value area down opacity, %',75,0,100,1]),fRow('Point of control',['poc','Point of control',true],['c','Point of control color','#dbdbdb'],['w','Width',2,1,20,1],['ls','Style',0,LSO]),fRow('Value area lines',['vh','Value area lines',false],['vc','Value area line color','#dbdbdb']),fRow('Box',['bg','Box',true],['bc','Box color','#37a6ef'],['bo','Box opacity, %',6,0,100,1])]]];
+const sVwap=()=>[['Inputs',[['src','Source','hlc3',[['open','Open'],['high','High'],['low','Low'],['close','Close'],['hl2','(H + L) / 2'],['hlc3','(H + L + C) / 3'],['ohlc4','(O + H + L + C) / 4']]],['bm','Bands','sd',[['sd','Standard deviation'],['pc','Percentage']]],...[1,2,3].map(i=>fRow('Band '+i,['b'+i,'Show band '+i,i===1],['m'+i,'Multiplier '+i,i,0,1000,0],['bc'+i,'Band color '+i,['#4caf50','#808000','#00897b'][i-1]]))]],['Style',[fLine('#1e88e5',1),fRow('Background',['bg','Background',true],['bo','Background opacity, %',5,0,100,1]),['pr','Price label',true]]]];
+const fPlate=(bg,o,bd)=>[fRow('Background',['bg','Background',true],['bc','Background color',bg],['bo','Background opacity, %',o,0,100,1]),fRow('Border',['bd','Border',bd!==false],['bdc','Border color',bd||'#464646'])];
+/* icons 20×20, drawn for this portal */
 const ic=(d,x='')=>`<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/>${x}</svg>`;
-const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="1.7" fill="currentColor"/>`;
-/* n = points to click; 0 = freehand */
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="1.7" fill="currentColor"/>`, dots=(...a)=>a.map(p=>dot(...p)).join(''), icT=(t,s=8,x=10,y=13)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" stroke="none" fill="currentColor" font-weight="600">${t}</text>`;
+const icPos=up=>`<svg viewBox="0 0 20 20" width="20" height="20"><rect x="3" y="3" width="14" height="7" fill="${up?'#089981':FC.r}" opacity=".8"/><rect x="3" y="10" width="14" height="7" fill="${up?FC.r:'#089981'}" opacity=".8"/></svg>`;
+/* n = points to click; 0 = freehand, -1 = any number (double click ends); s = settings; tx = has a text of its own */
 const TOOLS={
-  cursor:{name:'Cursor', ic:ic('M10 3v14M3 10h14')},
-  trend:{name:'Trend line', n:2, ic:ic('M4 16L16 4',dot(4,16)+dot(16,4))},
-  ray:{name:'Ray', n:2, ic:ic('M4 16L18 2',dot(4,16)+dot(11,9))},
-  ext:{name:'Extended line', n:2, ic:ic('M2 18L18 2',dot(7,13)+dot(13,7))},
-  arrow:{name:'Arrow', n:2, ic:ic('M4 16L15 5M9 5h6v6')},
-  hline:{name:'Horizontal line', n:1, ic:ic('M2 10h16',dot(10,10))},
-  hray:{name:'Horizontal ray', n:1, ic:ic('M6 10h12',dot(6,10))},
-  vline:{name:'Vertical line', n:1, ic:ic('M10 2v16',dot(10,10))},
-  cross:{name:'Cross line', n:1, ic:ic('M10 2v16M2 10h16')},
-  channel:{name:'Parallel channel', n:3, ic:ic('M3 12L12 3M8 17L17 8')},
-  regression:{name:'Regression trend', n:2, ic:ic('M3 13L17 6M3 9L17 2M3 17L17 10','')},
-  pitchfork:{name:'Pitchfork', n:3, ic:ic('M3 10h14M8 5h9M8 15h9M8 5v10')},
-  fib:{name:'Fib retracement', n:2, ic:ic('M2 4h16M2 8h16M2 12h16M2 16h16')},
-  fibext:{name:'Trend-based fib extension', n:3, ic:ic('M8 4h10M8 9h10M8 14h10M2 17l3-11 3 5')},
-  fibtime:{name:'Fib time zone', n:2, ic:ic('M3 2v16M5 2v16M8 2v16M13 2v16')},
-  fibfan:{name:'Fib speed fan', n:2, ic:ic('M3 17L17 3M3 17L17 8M3 17L17 13M3 17h14')},
-  gannfan:{name:'Gann fan', n:2, ic:ic('M3 17L17 3M3 17L17 8M3 17L17 13M3 17L12 3M3 17L7 3')},
-  rect:{name:'Rectangle', n:2, ic:ic('M3 5h14v10H3z')},
-  ellipse:{name:'Ellipse', n:2, ic:'<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="10" cy="10" rx="7.5" ry="5"/></svg>'},
-  triangle:{name:'Triangle', n:3, ic:ic('M3 16L10 4l7 12z')},
-  brush:{name:'Brush', n:0, ic:ic('M3 15c3-7 5 1 8-4s4-5 6-7')},
-  text:{name:'Text', n:1, ic:ic('M4 5h12M10 5v11')},
-  plabel:{name:'Price label', n:1, ic:ic('M3 10l4-5h10v10H7z')},
-  pricerange:{name:'Price range', n:2, ic:ic('M10 3v14M7 6l3-3 3 3M7 14l3 3 3-3')},
-  daterange:{name:'Date range', n:2, ic:ic('M3 10h14M6 7l-3 3 3 3M14 7l3 3-3 3')},
-  measure:{name:'Date and price range', n:2, ic:ic('M3 3h14v14H3zM6 14l8-8M10 6h4v4')},
-  long:{name:'Long position', n:2, ic:'<svg viewBox="0 0 20 20" width="20" height="20"><rect x="3" y="3" width="14" height="8" fill="#26a69a" opacity=".8"/><rect x="3" y="11" width="14" height="5" fill="#ef5350" opacity=".8"/></svg>'},
-  short:{name:'Short position', n:2, ic:'<svg viewBox="0 0 20 20" width="20" height="20"><rect x="3" y="4" width="14" height="5" fill="#ef5350" opacity=".8"/><rect x="3" y="9" width="14" height="8" fill="#26a69a" opacity=".8"/></svg>'}
+  cursor:{name:'Cross', ic:ic('M10 2v6M10 12v6M2 10h6M12 10h6')},
+  trend:{name:'Trendline', n:2, s:sLine(false,false), ic:ic('M4 16L16 4',dots([4,16],[16,4]))},
+  ray:{name:'Ray', n:2, s:sLine(false,true), ic:ic('M4 16L18 2',dots([4,16],[11,9]))},
+  info:{name:'Info line', n:2, s:sLine(false,false,'n',true), ic:ic('M3 17L12 8M12 3h6v6h-6z',dots([3,17],[12,8]))},
+  ext:{name:'Extended line', n:2, s:sLine(true,true), ic:ic('M2 18L18 2',dots([7,13],[13,7]))},
+  angle:{name:'Trend angle', n:2, s:()=>[['Style',[fLine(FC.b),...fExt(),['mp','Middle point',false],['pl','Price labels',false],fRow('Angle',['tc','Angle color',FC.b],['fz','Angle size',12,6,60,1],['tb','Bold',false],['ti','Italic',false])]],fStats(false)], ic:ic('M3 16L15 4M3 16h13M10 16a7 7 0 0 0-2-5')},
+  hline:{name:'Horizontal line', n:1, s:sAxis('m',false,true), ic:ic('M2 10h16',dot(10,10))},
+  hray:{name:'Horizontal ray', n:1, s:sAxis('t',false,true), ic:ic('M6 10h12',dot(6,10))},
+  vline:{name:'Vertical line', n:1, s:sAxis('m',true,false), ic:ic('M10 2v16',dot(10,10))},
+  cross:{name:'Crossline', n:1, s:sAxis('',true,true), ic:ic('M10 2v16M2 10h16',dot(10,10))},
+  channel:{name:'Parallel channel', n:3, s:()=>[['Levels',[[-.25,0,1],[0,1,2],[.25,0,1],[.5,1,1,1],[.75,0,1],[1,1,2],[1.25,0,1]].map(([v,on,w,ls],i)=>fRow('',['on'+i,'Show level',!!on],['v'+i,'Level',v,-100,100,0],['c'+i,'Color',FC.b],['w'+i,'Width',w,1,20,1],['l'+i,'Style',ls||0,LSO]))],['Style',[...fExt(),fBg(FC.b)]],fTxt(FC.b,14,{h:'l',v:'b'})], ic:ic('M3 12L12 3M8 17L17 8',dots([3,12],[12,3],[8,17]))},
+  regression:{name:'Regression trend', n:2, s:()=>[['Inputs',[['up','Upper deviation',2,-100,100,0],['dn','Lower deviation',-2,-100,100,0],['uu','Use upper deviation',true],['ud','Use lower deviation',true],['src','Source','close',[['open','Open'],['high','High'],['low','Low'],['close','Close'],['hl2','(H + L) / 2'],['hlc3','(H + L + C) / 3'],['ohlc4','(O + H + L + C) / 4']]]]],['Style',[fLine(FC.r,1,1,'b','Base'),fLine(FC.b,2,0,'u','Up'),fLine(FC.b,2,0,'d','Down'),['er','Extend lines',false],['pe',"Pearson's R",true],fShade(30)]]], ic:ic('M3 13L17 6M3 9L17 2M3 17L17 10')},
+  flat:{name:'Flat top/bottom', n:3, s:sChan(FC.o), ic:ic('M3 13L16 3M3 17h13',dots([3,13],[16,3],[16,17]))},
+  disjoint:{name:'Disjoint channel', n:3, s:sChan(FC.t), ic:ic('M3 8L16 3M3 12l13 5',dots([3,8],[16,3],[16,17]))},
+  pitchfork:{name:'Pitchfork', n:3, s:sFork('o'), ic:ic('M3 10h14M8 5h9M8 15h9M8 5v10')},
+  schiff:{name:'Schiff pitchfork', n:3, s:sFork('s'), ic:ic('M3 13h14M8 8h9M8 17h9M8 8v9M3 13V4l5 4')},
+  mschiff:{name:'Modified Schiff pitchfork', n:3, s:sFork('m'), ic:ic('M5 11h12M9 6h8M9 16h8M9 6v10M2 17L9 6')},
+  inside:{name:'Inside pitchfork', n:3, s:sFork('i'), ic:ic('M9 11h8M8 6h9M10 16h7M8 6l2 10M3 17L8 6M5 12l5 4')},
+  fib:{name:'Fib retracement', n:2, s:sFib(false), ic:ic('M2 4h16M2 8h16M2 12h16M2 16h16')},
+  fibext:{name:'Trend-based fib extension', n:3, s:sFib(true), ic:ic('M8 4h10M8 9h10M8 14h10M2 17l3-11 3 5')},
+  fibchan:{name:'Fib channel', n:3, s:()=>{ const g=sLev(FLV,{tl:false,x:fExt(),lb:[['pr','Prices',true],['pct','Levels as percents',false],['lp','Labels','l',HA],['lv','Label height','m',VA]]})(); return g; }, ic:ic('M2 11L11 2M4 14L14 4M6 17L17 6M9 18l9-9')},
+  fibtime:{name:'Fib time zone', n:2, s:sLev(FTM,{bg:false}), ic:ic('M3 2v16M5 2v16M8 2v16M13 2v16')},
+  fibfan:{name:'Fib speed resistance fan', n:2, s:()=>[['Price levels',[fRow('Lines',['w','Width',2,1,20,1],['ls','Style',0,LSO]),...fLv(FFN)]],gGrid('t','Time levels'),['Lines',[fOne,fRow('Grid',['grid','Grid',true],['gc','Grid color','#153899'],['gw','Grid width',1,1,20,1],['gs','Grid style',0,LSO]),['rev','Reverse',false],fShade()]],['Labels',[...SIDES,['fz','Font size',12,6,60,1]]]], ic:ic('M3 17L17 3M3 17L17 8M3 17L17 13M3 17h14')},
+  fibtrendtime:{name:'Trend-based fib time', n:3, s:sLev(FTB), ic:ic('M9 3v14M12 3v14M17 3v14M2 15L4 6l3 5')},
+  fibcircles:{name:'Fib circles', n:2, s:sLev(FCR,{lb:[['pct','Levels as percents',false]]}), ic:ic('',`<circle cx="10" cy="10" r="2"/><circle cx="10" cy="10" r="5"/><circle cx="10" cy="10" r="8"/>`)},
+  fibspiral:{name:'Fib spiral', n:2, s:()=>[['Style',[fLine(FC.c),['cc','Counterclockwise',false]]]], ic:ic('M10 10a1.5 1.5 0 0 1 2 2 3 3 0 0 1-5 0 5 5 0 0 1 5-7 7 7 0 0 1 6 8')},
+  fibarcs:{name:'Fib speed resistance arcs', n:2, s:sLev(FCR,{x:[['full','Full circles',false]]}), ic:ic('M7 4a3 3 0 0 0 6 0M4 4a6 6 0 0 0 12 0M1.5 4a8.5 8.5 0 0 0 17 0M10 4v14')},
+  fibwedge:{name:'Fib wedge', n:3, s:sLev(FWD,{tls:0}), ic:ic('M3 16L16 4M3 16h15M9 10.5a8 8 0 0 1 2 5.5M12.500 7.300a13 13 0 0 1 2.500 8.700')},
+  pitchfan:{name:'Pitchfan', n:3, s:()=>[['Style',[fLine(FC.r,2,0,'m','Median')]],['Levels',[fRow('Levels',['w','Width',2,1,20,1],['ls','Style',0,LSO]),...fLv(FPF.map((x,i)=>i===2?[.5,'c',1]:x))]],['Colors',[fOne,fShade()]]], ic:ic('M3 10h15M3 10L17 3M3 10l14 7M12 5.500v9')},
+  gannbox:{name:'Gann box', n:2, s:()=>[gGrid('','Price levels'),gGrid('t','Time levels'),['Style',[fRow('Levels',['w','Width',2,1,20,1],['ls','Style',0,LSO]),fOne,fRow('Angles',['an','Angles',false],['gc','Angles color','#153899']),['rev','Reverse',false],fRow('Price background',['bg','Price background',true],['bo','Price background opacity, %',20,0,100,1]),fRow('Time background',['bgt','Time background',true],['bt','Time background opacity, %',20,0,100,1])]],['Labels',[...SIDES,['fz','Font size',12,6,60,1]]]], ic:ic('M3 3h14v14H3zM3 8h14M3 12h14M8 3v14M12 3v14')},
+  gannfix:{name:'Gann square fixed', n:2, s:sGann(false), ic:ic('M3 3h14v14H3zM3 17L17 3M3 10a7 7 0 0 1 7 7M3 5a12 12 0 0 1 12 12')},
+  gannsq:{name:'Gann square', n:2, s:sGann(true), ic:ic('M3 3h14v14H3zM3 10h14M10 3v14M3 17L17 3M3 10a7 7 0 0 1 7 7')},
+  gannfan:{name:'Gann fan', n:2, s:()=>[['Fans',GANN.map(([x,y,c],i)=>fRow(x+'/'+y,['on'+i,'Show',true],['c'+i,'Color',fcol(c)]))],['Style',[fRow('Lines',['w','Width',2,1,20,1],['ls','Style',0,LSO]),fOne,fShade(),['lb','Labels',true]]]], ic:ic('M3 17L17 3M3 17L17 8M3 17L17 13M3 17L12 3M3 17L7 3')},
+  xabcd:{name:'XABCD pattern', n:5, s:sPat(FC.b), ic:ic('M2 16L6 4l4 7 4-8 4 12M2 16l8-5 8 4',dots([2,16],[6,4],[10,11],[14,3],[18,15]))},
+  cypher:{name:'Cypher pattern', n:5, s:sPat(FC.b), ic:ic('M2 16L6 6l4 5 4-8 4 11M2 16L14 3',dots([2,16],[6,6],[10,11],[14,3],[18,14]))},
+  hns:{name:'Head and shoulders', n:7, s:sPat(FC.t), ic:ic('M1 16l4-7 2 5 3-10 3 10 2-5 4 7M4 14h12')},
+  abcd:{name:'ABCD pattern', n:4, s:sPat(FC.t,12,false), ic:ic('M3 16L8 6l4 7 5-10',dots([3,16],[8,6],[12,13],[17,3]))},
+  tripat:{name:'Triangle pattern', n:4, s:sPat(FC.v), ic:ic('M2 3l16 7L2 17M4 15l3-9 4 7 3-5')},
+  drives:{name:'Three drives pattern', n:7, s:sPat(FC.v,12,false), ic:ic('M1 17l3-6 2 3 4-7 2 4 4-8 3 6')},
+  ewi:{name:'Elliott impulse wave (1·2·3·4·5)', sh:'Impulse wave', n:6, s:sWave('#3d85c6'), ic:ic('M2 18l3-8 3 5 4-9 3 5 3-6',icT('5',7,18,4.5))},
+  ewc:{name:'Elliott correction wave (A·B·C)', sh:'Correction wave', n:4, s:sWave('#3d85c6'), ic:ic('M2 6l5 9 4-7 6 9',icT('C',7,17,9))},
+  ewt:{name:'Elliott triangle wave (A·B·C·D·E)', sh:'Triangle wave', n:6, s:sWave(FC.o), ic:ic('M1 3l4 13 4-10 3 7 3-5 3 3',icT('E',7,18,8))},
+  ewd:{name:'Elliott double combo wave (W·X·Y)', sh:'Double combo wave', n:4, s:sWave('#6aa84f'), ic:ic('M2 16l5-9 4 6 6-9',icT('Y',7,17,15))},
+  ewx:{name:'Elliott triple combo wave (W·X·Y·X·Z)', sh:'Triple combo wave', n:6, s:sWave('#6aa84f'), ic:ic('M1 17l4-8 3 4 3-7 3 5 4-8',icT('Z',7,17,17))},
+  cyclic:{name:'Cyclic lines', n:2, s:()=>[['Style',[fLine('#80ccdb')]]], ic:ic('M3 3v14M8 3v14M13 3v14M18 3v14',dots([3,10],[8,10]))},
+  cycles:{name:'Time cycles', n:2, s:()=>[['Style',[fLine('#159980'),fBg('#6aa84f',true,50)]]], ic:ic('M1 14a4.500 4.500 0 0 1 9 0M10 14a4.500 4.500 0 0 1 9 0M1 14h18')},
+  sine:{name:'Sine line', n:2, s:()=>[['Style',[fLine('#159980')]]], ic:ic('M1 10c3-9 5-9 9 0s6 9 9 0')},
+  long:{name:'Long position', n:1, s:sPos, ic:icPos(true)},
+  short:{name:'Short position', n:1, s:sPos, ic:icPos(false)},
+  forecast:{name:'Position forecast', n:2, s:()=>[['Style',[fLine(FC.b),fRow('Source',['sc','Source background',FC.b],['st','Source text','#ffffff']),fRow('Target',['gc','Target background',FC.b],['gt','Target text','#ffffff']),fRow('Success',['yc','Success background',FC.e],['yt','Success text','#ffffff']),fRow('Failure',['nc','Failure background',FC.r],['nt','Failure text','#ffffff'])]]], ic:ic('M4 16c8 0 11-4 11-11M12 7l3-3 3 3',dot(4,16))},
+  bars:{name:'Bars pattern', n:2, s:()=>[['Style',[fRow('Color',['c','Color',FC.b],['w','Width',2,1,20,1]),['md','Mode','hl',[['hl','HL bars'],['oc','OC bars'],['c','Line - close'],['o','Line - open'],['h','Line - high'],['l','Line - low'],['m','Line - HL/2']]],['mi','Mirrored',false],['fl','Flipped',false]]]], ic:ic('M3 12v5M6 8v7M9 5v7M12 8v6M15 4v7M18 2v6')},
+  ghost:{name:'Ghost feed', n:-1, s:()=>[['Style',[['hl','Candle size, % of the average',100,1,1000,1],['vr','Variance, %',50,0,100,1],fRow('Candles',['uc','Up color','#ace5dc'],['dc','Down color','#faa1a4']),fRow('Borders',['bd','Borders',true],['ub','Up border','#089981'],['db','Down border',FC.r]),fRow('Wicks',['wk','Wicks',true],['kc','Wick color',FC.g]),['go','Opacity, %',50,5,100,1]]]], ic:ic('M4 9v9M9 5v9M14 8v9M3 11h2v4H3zM8 7h2v4H8zM13 10h2v4h-2z')},
+  sector:{name:'Sector', n:3, s:()=>[['Style',[fLine('#9c9c9c',2,0,'','Border'),fRow('Background',['bg','Background',true],['bc','Background color',FC.b],['bc2','Background color 2',FC.p],['bo','Background opacity, %',20,0,100,1])]]], ic:ic('M3 11L15 4a14 14 0 0 1 1 11z')},
+  avwap:{name:'Anchored VWAP', n:1, s:sVwap, ic:ic('M2 6c4 0 5 8 9 7s4-4 7-4M2 3v14',dot(2,6))},
+  frvp:{name:'Fixed range volume profile', n:2, s:sVP(false), ic:ic('M3 3v14M17 3v14M3 5h4M3 8h8M3 11h6M3 14h3')},
+  avp:{name:'Anchored volume profile', n:1, s:sVP(true), ic:ic('M17 3v14M17 5h-4M17 8H9M17 11h-6M17 14h-3',dot(4,10))},
+  pricerange:{name:'Price range', n:2, s:sRange(true,false), ic:ic('M4 3h12M4 17h12M10 5v10M7 8l3-3 3 3')},
+  daterange:{name:'Date range', n:2, s:sRange(false,true), ic:ic('M3 4v12M17 4v12M5 10h10M12 7l3 3-3 3')},
+  measure:{name:'Date and price range', n:2, s:sRange(true,true), ic:ic('M3 3h14v14H3zM10 17V5M7 7l3-3 3 3M3 10h12')},
+  brush:{name:'Brush', n:0, s:()=>[['Style',[fRow('Line',['c','Line color',FC.c],['w','Line width',2,1,20,1]),fRow('Line ends',['le','Left end','n',ENDS],['re','Right end','n',ENDS]),fBg(FC.c,false)]]], ic:ic('M3 17c0-3 1-4 3-4s3 2 2 3-3 1-5 1zM8 12L16 3l1 1-8 9')},
+  hilite:{name:'Highlighter', n:0, s:()=>[['Style',[fRow('Line',['c','Line color',FC.r],['w','Line width',20,1,60,1],['bo','Opacity, %',20,1,100,1])]]], ic:ic('M4 16h5M7 13l7-9 3 2-6 9H7z')},
+  amark:{name:'Arrow marker', n:2, tx:1, s:()=>[['Style',[['c','Color','#1e53e5']]],fTxt('#1e53e5',16,{b:1})], ic:ic('M3 17L11 6 9 4l8-1-2 8-2-2z')},
+  arrow:{name:'Arrow', n:2, s:sLine(false,false,'a'), ic:ic('M4 16L15 5M9 5h6v6')},
+  aup:{name:'Arrow mark up', n:1, tx:1, s:()=>[['Style',[['c','Color',FC.t]]],fTxt(FC.t)], ic:ic('M10 3l6 7h-3v7H7v-7H4z')},
+  adown:{name:'Arrow mark down', n:1, tx:1, s:()=>[['Style',[['c','Color','#cc2f3c']]],fTxt('#cc2f3c')], ic:ic('M10 17l6-7h-3V3H7v7H4z')},
+  rect:{name:'Rectangle', n:2, s:sShape(FC.p,{x:[...fExt(),fRow('Middle line',['ml','Middle line',false],['mc','Middle line color',FC.p],['mw','Middle line width',1,1,20,1],['ms','Middle line style',1,LSO])],t:{h:'c',v:'m'}}), ic:ic('M3 5h14v10H3z')},
+  rrect:{name:'Rotated rectangle', n:3, s:sShape(FC.e), ic:ic('M2 11L12 3l6 6-10 8z')},
+  path:{name:'Path', n:-1, s:()=>[['Style',[fLine(FC.b),fRow('Line ends',['le','Left end','n',ENDS],['re','Right end','a',ENDS])]]], ic:ic('M3 16l4-8 5 5 5-9M13 5l4-1 1 4',dots([3,16],[7,8],[12,13]))},
+  circle:{name:'Circle', n:2, s:sShape(FC.o,{t:{}}), ic:ic('',`<circle cx="10" cy="10" r="7"/>`+dot(10,10))},
+  ellipse:{name:'Ellipse', n:3, min:2, s:sShape(FC.r,{t:{}}), ic:ic('',`<ellipse cx="10" cy="10" rx="7.5" ry="5"/>`)},
+  poly:{name:'Polyline', n:-1, s:()=>[['Style',[fLine(FC.c),['cl','Closed',false],fBg(FC.c)]]], ic:ic('M3 8l6-5 8 5-3 9H6z',dots([3,8],[9,3],[17,8],[14,17],[6,17]))},
+  triangle:{name:'Triangle', n:3, s:sShape(FC.t), ic:ic('M3 16L10 4l7 12z')},
+  arc:{name:'Arc', n:3, s:sShape(FC.k), ic:ic('M3 15C5 3 15 3 17 15z')},
+  curve:{name:'Curve', n:2, s:sCurve(FC.b), ic:ic('M3 16C5 7 9 4 17 4',dots([3,16],[17,4]))},
+  dcurve:{name:'Double curve', n:2, s:sCurve(FC.v), ic:ic('M3 16C9 16 11 4 17 4',dots([3,16],[17,4]))},
+  text:{name:'Text', n:1, tx:2, s:()=>[fTxt(FC.b),['Box',[fRow('Background',['bg','Background',false],['bc','Background color',FC.b],['bo','Background opacity, %',25,0,100,1]),fRow('Border',['bd','Border',false],['bdc','Border color','#707070'])],'Text']], ic:ic('M4 5h12M10 5v11')},
+  note:{name:'Note', n:2, tx:1, s:()=>[['Style',[['c','Line color','#dbdbdb'],...fPlate('#222222',100,'#464646')]],fTxt('#dbdbdb')], ic:ic('M3 17l5-6M8 4h9v7H8z',dot(3,17))},
+  pnote:{name:'Price note', n:2, s:()=>[['Style',[['c','Line color',FC.b],fRow('Price label',['bc','Label background',FC.b],['pc','Label text','#ffffff'],['pz','Label size',12,6,60,1])]],fTxt(FC.b,14,{h:'c',v:'t'})], ic:ic('M3 17l5-6M8 4h10v7H8z',icT('$',7,13,10.200))},
+  pin:{name:'Pin', n:1, tx:1, s:()=>[['Style',[['c','Pin color',FC.b],...fPlate('#222222',100,'#464646'),['sa','Always show the text',false]]],fTxt('#dbdbdb')], ic:ic('M10 18c4-5 6-7 6-10a6 6 0 0 0-12 0c0 3 2 5 6 10z',dot(10,8))},
+  table:{name:'Table', n:1, s:()=>[['Style',[fRow('Text',['tc','Text color','#dbdbdb'],['fz','Text size',14,6,60,1]),['ha','Alignment','l',HA],fRow('Background',['bc','Background color','#0d1014'],['bo','Background opacity, %',100,0,100,1]),['c','Border color','#555555']]]], ic:ic('M3 4h14v12H3zM3 8h14M3 12h14M8 4v12M13 4v12')},
+  callout:{name:'Callout', n:2, tx:1, s:()=>[['Style',fPlate('#0097a7',70,'#0097a7')],fTxt('#ffffff')], ic:ic('M7 3h11v8h-7L3 17l4-6z')},
+  comment:{name:'Comment', n:1, tx:1, s:()=>[['Style',fPlate(FC.b,100,FC.b)],fTxt('#ffffff',16)], ic:ic('M3 17V9a5 5 0 0 1 5-5h4a6 6 0 0 1 0 13z')},
+  plabel:{name:'Price label', n:1, s:()=>[['Style',[...fPlate(FC.b,100,FC.b),fRow('Text',['tc','Text color','#ffffff'],['fz','Text size',14,6,60,1],['tb','Bold',true],['ti','Italic',false])]]], ic:ic('M3 17l3-6V4h12v7H9z',icT('$',7,12,10.200))},
+  signpost:{name:'Signpost', n:2, tx:1, s:()=>[['Style',[fRow('Emoji pin',['em','Emoji pin',false],['ej','Emoji','🙂','str',8],['c','Pin color',FC.b])]],fTxt('#dbdbdb',12)], ic:ic('M10 9v9M4 3h12v6H4z')},
+  flag:{name:'Flag mark', n:1, s:()=>[['Style',[['c','Color',FC.b]]]], ic:ic('M5 18V3h11l-3 4 3 4H5')},
+  icon:{name:'Icon', n:1, s:()=>[['Style',[['ej','Icon','🚀','str',8],['fz','Size',36,8,300,1]]]], ic:ic('M7 12c1 2 5 2 6 0',`<circle cx="10" cy="10" r="7.500"/>`+dots([7.500,8],[12.500,8]))}
 };
 const TGROUPS=[
-  ['lines','Lines',['trend','ray','ext','arrow','hline','hray','vline','cross']],
-  ['channels','Channels and pitchfork',['channel','regression','pitchfork']],
-  ['fib','Fibonacci and Gann',['fib','fibext','fibtime','fibfan','gannfan']],
-  ['shapes','Shapes',['rect','ellipse','triangle','brush']],
-  ['text','Text',['text','plabel']],
-  ['measure','Measure and positions',['pricerange','daterange','measure','long','short']]
+  ['cur','Cursors',[['Cursors',['cursor','c_dot','c_arrow','c_demo','c_erase']]]],
+  ['lines','Lines, channels, pitchforks',[['Lines',['trend','ray','info','ext','angle','hline','hray','vline','cross']],['Channels',['channel','regression','flat','disjoint']],['Pitchforks',['pitchfork','schiff','mschiff','inside']]]],
+  ['fib','Fibonacci and Gann',[['Fibonacci',['fib','fibext','fibchan','fibtime','fibfan','fibtrendtime','fibcircles','fibspiral','fibarcs','fibwedge','pitchfan']],['Gann',['gannbox','gannfix','gannsq','gannfan']]]],
+  ['pat','Patterns',[['Chart patterns',['xabcd','cypher','hns','abcd','tripat','drives']],['Elliott waves',['ewi','ewc','ewt','ewd','ewx']],['Cycles',['cyclic','cycles','sine']]]],
+  ['measure','Forecasting and measurement',[['Forecasting',['long','short','forecast','bars','ghost','sector']],['Volume-based',['avwap','frvp','avp']],['Measurers',['pricerange','daterange','measure']]]],
+  ['shapes','Brushes, arrows, shapes',[['Brushes',['brush','hilite']],['Arrows',['amark','arrow','aup','adown']],['Shapes',['rect','rrect','path','circle','ellipse','poly','triangle','arc','curve','dcurve']]]],
+  ['text','Text and notes',[['Text and notes',['text','note','pnote','pin','table','callout','comment','plabel','signpost','flag']]]],
+  ['icons','Icons',[['Icons',['icon']]]]
 ];
-const DT = Object.assign({tool:'cursor', sel:null, magnet:false, hide:false, last:{}}, store.get('dt',{}), {tool:'cursor', sel:null});
+const TKEYS={trend:'Alt+T',hline:'Alt+H',hray:'Alt+J',vline:'Alt+V',cross:'Alt+C',fib:'Alt+F',rect:'Alt+Shift+R'};
+const CURS={cursor:['Cross',TOOLS.cursor.ic],c_dot:['Dot',ic('',dot(10,10))],c_arrow:['Arrow',ic('M5 3l11 7-5 1-3 5z')],c_demo:['Demonstration',ic('',`<circle cx="10" cy="10" r="7" fill="#f23645" opacity=".4" stroke="none"/>`+dot(10,10))],c_erase:['Eraser',ic('M8 17l-5-5 8-8 6 6-7 7zM7 8l6 6')]};
+const EMOJI='🚀 🌙 📈 📉 💰 💎 💵 🪙 🏦 🎯 🔥 ⚡ ⭐ 🌟 💥 ❗ ❓ ⚠️ 🚨 🛑 ⛔ ✅ ❌ ➕ ➖ 👍 👎 👀 🤔 🙂 😀 😂 😎 😍 😱 😡 😭 🥳 🤯 🤑 💀 👻 🤖 🐂 🐻 🐳 🦈 🐸 🦅 🦄 🍀 🌈 ☀️ ❄️ ⏰ ⏳ 📌 📍 🔒 🔓 🔔 💡 🧠 💪 🙏 👑 🏆 🥇 🎉 🎁 ❤️ 💔 🔴 🟢 🔵 🟡 ⬆️ ⬇️ ➡️ ⬅️ ↗️ ↘️ 🔺 🔻'.split(' ');
+const TFN=TFS.map(t=>t[0]);
+/* the ruler and zoom are used once and are not saved */
+const TNAME = t => CURS[t]?CURS[t][0]:TOOLS[t].name;
+const gAll={}, gOf = t => gAll[t] || (gAll[t]=[...TOOLS[t].s(), ['Drawing',[['op','Opacity, %',100,5,100,1]]]]);
+const fldOf = t => gOf(t).m || (gOf(t).m=Object.fromEntries(flds(gOf(t)).map(f=>[f[0],f])));
+/* all settings of a drawing. d.fs holds what differs from the defaults and is replaced, never changed in place */
+const dpC=new WeakMap();
+function dP(d){ const k=d.fs||d; let P=dpC.get(k); if (!P||P.$!==d.type){ P={$:d.type}; const m=fldOf(d.type); for (const n in m) P[n]=isOwn(d.fs,n)?stClean(m[n],d.fs[n]):m[n][2]; dpC.set(k,P); } return P; }
+function dSet(d, o){ d.fs=ownOf(gOf(d.type), Object.assign({},dP(d),o)); if (!Object.keys(d.fs).length) delete d.fs; }
+/* drawings saved before the settings existed had c (color), w (width), d (dashed), txt */
+function dMig(d){
+  if (d.c===undefined&&d.w===undefined&&d.d===undefined&&d.txt===undefined) return d;
+  const m=fldOf(d.type), o={}, had=isObj(d.fs), isF=/^fib/.test(d.type);
+  if (!isF&&d.type!=='gannfan'){ if (d.c){ for (const k of ['c','tc','bc']) if (m[k]&&!(d.type==='plabel'&&k==='tc')) o[k]=d.c; } if (d.w&&d.type!=='text') for (const k of ['w','wb','wu','wd','wm']) if (m[k]) o[k]=d.w; }
+  if (d.d) for (const k of ['ls','lsu','lsd']) if (m[k]) o[k]=1;
+  if (d.type==='text') o.fz=[0,14,18,24][d.w]||14; if (typeof d.txt==='string'&&m.txt) o.txt=d.txt;
+  if (d.type==='brush') o.bc=d.c||FC.c; if (d.type==='long'||d.type==='short') Object.assign(o,{c:FC.g,w:1,sa:true});
+  if (d.type==='pitchfork'){ o.cm=d.c||FC.r; o.w=d.w||1; }
+  d.fs=ownOf(gOf(d.type),Object.assign({},o,had?d.fs:{})); delete d.c; delete d.w; delete d.d; delete d.txt; return d;
+}
+/* one drawing from the storage or from a file */
+function dClean(x, i){
+  if (!isObj(x)||!isOwn(TOOLS,x.type)||x.type==='cursor'||!Array.isArray(x.pts)) return null; const T=TOOLS[x.type], num=v=>typeof v==='number'&&isFinite(v);
+  if (x.pts.length<Math.max(1,T.min||(T.n<0?2:T.n))||x.pts.length>5000||!x.pts.every(q=>isObj(q)&&num(q.t)&&num(q.p))) return null;
+  const y={id:typeof x.id==='string'&&CUID.test(x.id)?x.id:'i'+Date.now().toString(36)+i, type:x.type, pts:x.pts.map(q=>({t:q.t,p:q.p}))};
+  if (isObj(x.fs)) y.fs=ownOf(gOf(x.type),x.fs);
+  if (HEX.test(x.c)) y.c=x.c; if (x.w) y.w=intIn(x.w,1,1,3); if (x.d) y.d=true; if (typeof x.txt==='string') y.txt=x.txt.slice(0,2000);
+  if (x.lk) y.lk=true; if (x.off) y.off=true; if (Array.isArray(x.vis)){ const v=x.vis.filter(t=>TFN.includes(t)); if (v.length) y.vis=v; }
+  if (x.type==='bars'){ if (!Array.isArray(x.bp)||x.bp.length<2||x.bp.length>1000||!x.bp.every(b=>Array.isArray(b)&&b.length===4&&b.every(num))) return null; y.bp=x.bp.map(b=>b.slice()); }
+  if (x.type==='table'){ const c=Array.isArray(x.cells)?x.cells.slice(0,50).filter(Array.isArray).map(r=>r.slice(0,20).map(v=>String(v??'').slice(0,300))):[]; if (!c.length||!c[0].length) return null; const n=c[0].length; y.cells=c.map(r=>Array.from({length:n},(_,k)=>r[k]||'')); y.cw=Array.from({length:n},(_,k)=>num((x.cw||[])[k])?Math.min(600,Math.max(24,x.cw[k])):120); }
+  return dMig(y);
+}
+const DT = Object.assign({mag:0, hide:false, keep:false, lock:false, last:{}, def:{}}, store.get('dt',{}), {tool:'cursor', sel:null, clip:null});
+if (DT.magnet&&!DT.mag) DT.mag=2; delete DT.magnet; if (DT.fib){ DT.def=Object.assign({},DT.fib,DT.def); delete DT.fib; }
 let D = store.get('draw',{});
-const undoSt = {};
-const saveDT = () => store.set('dt', {magnet:DT.magnet, hide:DT.hide, last:DT.last, fib:DT.fib});
+for (const k in D) D[k]=(Array.isArray(D[k])?D[k]:[]).map(dClean).filter(Boolean);
+const undoSt = {}, redoSt = {};
+const saveDT = () => store.set('dt', {mag:DT.mag, hide:DT.hide, keep:DT.keep, lock:DT.lock, last:DT.last, def:DT.def, cur:DT.cur});
 const dlist = () => (D[S.sym] = D[S.sym] || []);
 function dSave(){ for (const k in D) if (!D[k].length) delete D[k]; store.set('draw', D); }
-function dPush(){ const u=undoSt[S.sym]=undoSt[S.sym]||[]; u.push(JSON.stringify(D[S.sym]||[])); if(u.length>60) u.shift(); }
-function dChanged(){ dSave(); screens.forEach(s=>s.dl&&s.dl.render()); syncDT(); }
-function dUndo(){ const u=undoSt[S.sym]; if(!u||!u.length) return; D[S.sym]=JSON.parse(u.pop()); DT.sel=null; dChanged(); }
+function dPush(){ const u=undoSt[S.sym]=undoSt[S.sym]||[]; u.push(JSON.stringify(D[S.sym]||[])); if(u.length>60) u.shift(); redoSt[S.sym]=[]; }
+const dRender = () => screens.forEach(s=>s.dl&&s.dl.render());
+function dChanged(){ dSave(); dRender(); syncDT(); }
+function dUndo(redo){ const u=(redo?redoSt:undoSt)[S.sym]; if(!u||!u.length) return; const o=redo?undoSt:redoSt; (o[S.sym]=o[S.sym]||[]).push(JSON.stringify(D[S.sym]||[])); D[S.sym]=JSON.parse(u.pop()); DT.sel=null; dChanged(); }
 function dDel(id){ dPush(); D[S.sym]=dlist().filter(x=>x.id!==id); if(DT.sel===id) DT.sel=null; dChanged(); }
-const dGet = id => dlist().find(x=>x.id===id);
-const fa = (c,a) => c+(a||'22');
+const dGet = id => dlist().find(x=>x.id===id), dNewId = () => Math.random().toString(36).slice(2,9);
+const fa = (c,o) => c+Math.round(Math.max(0,Math.min(100,o??13))*2.55).toString(16).padStart(2,'0');
+const dashA = (s,w) => s===1?` stroke-dasharray="${w*2+4} ${w+4}"`:s===2?` stroke-dasharray="${w} ${w*2+1}"`:'';
+const stk = (c,w,s) => `stroke="${c}" stroke-width="${w}"${dashA(s,w)} fill="none"`;
+const mctx=document.createElement('canvas').getContext('2d'), DFONT='system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', twC=new Map();
+function tw(t, z, b, i){ const k=z+(b?'b':'')+(i?'i':'')+t; let w=twC.get(k); if (w==null){ mctx.font=(i?'italic ':'')+(b?'600 ':'')+z+'px '+DFONT; w=mctx.measureText(t.replace(/\d/g,'0')).width+1; if (twC.size>3000) twC.clear(); twC.set(k,w); } return w; }
+const srcOf = {open:b=>b.open,high:b=>b.high,low:b=>b.low,close:b=>b.close,hl2:b=>(b.high+b.low)/2,hlc3:b=>(b.high+b.low+b.close)/3,ohlc4:b=>(b.open+b.high+b.low+b.close)/4};
+/* shown levels, sorted by value: [value, color, index] */
+const fibLv = (P,n,q='') => Array.from({length:n},(_,i)=>i).filter(i=>P['on'+q+i]).map(i=>[P['v'+q+i],P.one?P.oc:P['c'+q+i],i]).sort((a,b)=>a[0]-b[0]);
+const lerp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k], hyp=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]), PL=(p,z)=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L')+(z?'Z':'');
+const cross2=(a,b,c,d)=>{ const x=(b[0]-a[0])*(d[1]-c[1])-(b[1]-a[1])*(d[0]-c[0]); if (Math.abs(x)<1e-9) return null; return lerp(a,b,((c[0]-a[0])*(d[1]-c[1])-(c[1]-a[1])*(d[0]-c[0]))/x); };
+const dDate = (t, tf, y=true) => { const d=new Date(t*1000), s=d.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()]+(y?' '+d.getUTCFullYear():''); return /^1[DWM]$/.test(tf)?s:s+' '+d.toISOString().slice(11,16); };
+const roman=n=>['','i','ii','iii','iv','v'][n];
 
-function openFib(d){ const g=fibGroups(d.type), t=d.type; openForm(TOOLS[t].name, g, fibP(d), fibP({type:t}), v=>{ const x=dGet(d.id); if (!x) return; dPush(); x.fs=ownOf(g,v); dChanged(); }, v=>{ DT.fib=Object.assign({},DT.fib,{[t]:ownOf(g,v)}); saveDT(); }); }
+/* ---------- volume profile: smaller candles than on the chart, up to 5000, as TradingView does ---------- */
+const VPC=new Map(), VPT=[['1m','1',60],['5m','5',300],['15m','15',900],['30m','30',1800],['1h','60',3600],['4h','240',14400],['1d','D',86400]];
+async function fineBars(sym, t0, t1, iv){ /* t1 not included */
+  let o=[], from=t0*1000; const end=t1*1000-1;
+  for (let n=0; n<6 && from<=end; n++){ let k;
+    if (isBybit(sym)){ const to=Math.min(end,from+iv[2]*1000*1000-1), j=await getJSON(`https://api.bybit.eu/v5/market/kline?category=spot&symbol=${encodeURIComponent(sym.slice(6))}&interval=${iv[1]}&start=${from}&end=${to}&limit=1000`); if (j.retCode) throw new Error(j.retMsg); k=j.result.list.slice().reverse(); o=o.concat(k); from=to+1; continue; }
+    k=await binance(`/api/v3/klines?symbol=${sym}&interval=${iv[0]}&startTime=${from}&endTime=${end}&limit=1000`); o=o.concat(k); if (k.length<1000) break; from=k[k.length-1][0]+1; }
+  return o.map(r=>({open:+r[1],high:+r[2],low:+r[3],close:+r[4],volume:+r[5]}));
+}
+function vpBars(scr, i0, i1){
+  const own=scr.bars.slice(i0,i1+1); if (!isCrypto(S.sym)||!own.length) return own;
+  const t0=scr.tn[i0], t1=scr.tn[i1]+scr.tstep, iv=VPT.find(v=>(t1-t0)/v[2]<5000); if (!iv||iv[2]>=scr.tstep) return own;
+  const k=[S.sym,t0,t1,own.length].join('|'), c=VPC.get(k); if (c) return c.b||own;
+  if (!DT.busy){ clearTimeout(scr.vpT); const sym=S.sym; scr.vpT=setTimeout(()=>{ if (VPC.has(k)) return; if (VPC.size>30) VPC.delete(VPC.keys().next().value); const e={}; VPC.set(k,e); fineBars(sym,t0,t1,iv).then(b=>{ if (b.length>1){ e.b=b; if (S.sym===sym) dRender(); } }).catch(()=>{ setTimeout(()=>VPC.delete(k),60e3); }); },500); }
+  return own;
+}
+const vpM=new WeakMap();
+function vProfile(B, n, va){
+  const key=n+'|'+va, m=vpM.get(B); if (m&&m.key===key) return m;
+  let hi=-1/0, lo=1/0; for (const b of B){ if (b.high>hi) hi=b.high; if (b.low<lo) lo=b.low; } if (!(hi>lo)) return null;
+  const st=(hi-lo)/n, up=new Float64Array(n), dn=new Float64Array(n);
+  for (const b of B){ const v=b.volume||0, A=b.close>=b.open?up:dn, r=b.high-b.low, x0=Math.min(n-1,Math.floor((b.low-lo)/st)), x1=Math.min(n-1,Math.floor((b.high-lo)/st));
+    if (r<=0||x0===x1){ A[x0]+=v; continue; } for (let i=x0;i<=x1;i++) A[i]+=v*Math.max(0,Math.min(b.high,lo+(i+1)*st)-Math.max(b.low,lo+i*st))/r; }
+  const T=Array.from(up,(u,i)=>u+dn[i]), sum=T.reduce((a,b)=>a+b,0), mx=Math.max(...T), poc=T.indexOf(mx); let a=poc, b=poc, s=T[poc];
+  while (s<sum*va/100&&(a>0||b<n-1)){ const u=(T[b+1]||0)+(T[b+2]||0), d=(T[a-1]||0)+(T[a-2]||0); if (b<n-1&&(u>=d||a===0)){ s+=u; b=Math.min(n-1,b+2); } else { s+=d; a=Math.max(0,a-2); } }
+  const r={key,hi,lo,st,up,dn,T,mx,poc,a,b,sum}; vpM.set(B,r); return r;
+}
+
+/* ---------- how each tool looks. x is the drawing context made in DrawLayer.one ---------- */
+const DR={};
+{
+const trendL=x=>{ const [a,b,e]=x.P,Q=x.Q; if (!Q.tl) return; const z=stk(Q.tlc,Q.tlw,Q.tls); x.L(a,b,z); if (e&&x.d.type!=='fibwedge') x.L(b,e,z); };
+const rLine=x=>{ const [a,b]=x.P, Q=x.Q, [p,q]=x.XT(a,b,Q.el,Q.er); x.L(p,q);
+  if (!Q.el) x.end(b,a,Q.le); if (!Q.er) x.end(a,b,Q.re);
+  if (Q.mp){ const m=lerp(a,b,.5); x.O.push(`<circle cx="${m[0]}" cy="${m[1]}" r="${Q.w+2}" fill="${Q.c}"/>`); }
+  if (Q.pl) for (const i of [0,1]) x.TX(x.P[i][0]+6,x.P[i][1]-6,x.fp(x.d.pts[i].p),{c:Q.c});
+  x.stats(a,b); if (Q.txt) x.LT(a,b); };
+for (const k of ['trend','ray','info','ext','arrow']) DR[k]=rLine;
+DR.angle=x=>{ rLine(x); const [a,b]=x.P, Q=x.Q, an=Math.atan2(b[1]-a[1],b[0]-a[0]), r=50, z=stk(Q.c,1,2); x.L(a,[a[0]+r,a[1]],z,false);
+  x.PA(`M${a[0]+r} ${a[1]}A${r} ${r} 0 0 ${an<0?0:1} ${a[0]+r*Math.cos(an)} ${a[1]+r*Math.sin(an)}`,z,false); x.TX(a[0]+r+8,a[1]+4,(-an*180/Math.PI).toFixed(2)+'°',{c:Q.tc,z:Q.fz,b:Q.tb,i:Q.ti}); };
+DR.hline=x=>{ const [a]=x.P,Q=x.Q; x.L([0,a[1]],[x.W,a[1]]); if (Q.pr) x.ay(x.d.pts[0].p,Q.c); x.LT([8,a[1]],[x.W-8,a[1]]); x.hp=[[Math.min(x.W-30,Math.max(30,a[0])),a[1],0]]; };
+DR.hray=x=>{ const [a]=x.P,Q=x.Q; x.L(a,[Math.max(a[0],x.W)+10,a[1]]); if (Q.pr) x.ay(x.d.pts[0].p,Q.c); x.LT([Math.max(a[0],0)+8,a[1]],[Math.max(a[0]+60,x.W-8),a[1]]); };
+DR.vline=x=>{ const [a]=x.P,Q=x.Q; x.L([a[0],0],[a[0],x.H]); if (Q.tm) x.at(x.d.pts[0].t,Q.c); x.LT([a[0],x.H-8],[a[0],8]); x.hp=[[a[0],x.H/2,0]]; };
+DR.cross=x=>{ const [a]=x.P,Q=x.Q; x.L([0,a[1]],[x.W,a[1]]); x.L([a[0],0],[a[0],x.H]); if (Q.pr) x.ay(x.d.pts[0].p,Q.c); if (Q.tm) x.at(x.d.pts[0].t,Q.c); };
+DR.channel=x=>{ const [a,b,e]=x.P,Q=x.Q, off=e[1]-x.on(a,b,e[0]), sh=(p,k)=>[p[0],p[1]+off*k], lv=Array.from({length:7},(_,i)=>i).filter(i=>Q['on'+i]).map(i=>[Q['v'+i],i]).sort((u,v)=>u[0]-v[0]);
+  const X=x.XT(a,b,Q.el,Q.er); if (Q.bg&&lv.length>1){ const l0=lv[0][0], l1=lv[lv.length-1][0]; x.PA(PL([sh(X[0],l0),sh(X[1],l0),sh(X[1],l1),sh(X[0],l1)],1),'stroke="none"',false,fa(Q.bc,Q.bo)); }
+  lv.forEach(([v,i])=>x.L(sh(X[0],v),sh(X[1],v),stk(Q['c'+i],Q['w'+i],Q['l'+i])));
+  x.CT(a,b,sh(a,1),sh(b,1)); x.hp=[[...a,0],[...b,1],[...sh(a,1),2],[...sh(b,1),3]]; };
+DR.regression=x=>{ const r=x.dl.regr(x.d,srcOf[x.Q.src]); if (!r) return; const Q=x.Q, y=v=>x.s.ser.c.priceToCoordinate(v), x0=x.dl.lx(r.i0), x1=x.dl.lx(r.i1), ln=k=>{ const p=[x0,y(r.c0+k*r.sd)],q=[x1,y(r.c1+k*r.sd)]; return Q.er?[p,x.ext(p,q)[1]]:[p,q]; };
+  const m=ln(0), u=ln(Q.up), l=ln(Q.dn); if (Q.bg){ if (Q.uu) x.PA(PL([m[0],m[1],u[1],u[0]],1),'stroke="none"',false,fa(Q.cu,Q.bo)); if (Q.ud) x.PA(PL([m[0],m[1],l[1],l[0]],1),'stroke="none"',false,fa(Q.cb,Q.bo)); }
+  x.L(...m,stk(Q.cb,Q.wb,Q.lsb)); if (Q.uu) x.L(...u,stk(Q.cu,Q.wu,Q.lsu)); if (Q.ud) x.L(...l,stk(Q.cd,Q.wd,Q.lsd));
+  if (Q.pe) x.TX(l[0][0],l[0][1]+16,'R '+r.r.toFixed(4),{c:Q.cd,a:'middle'}); x.hp=[[...m[0],r.sw?1:0],[x1,y(r.c1),r.sw?0:1]]; };
+DR.flat=x=>{ const [a,b,e]=x.P,Q=x.Q, A2=[a[0],e[1]], B2=[b[0],e[1]]; chan(x,a,b,A2,B2); if (Q.pl){ x.TX(a[0]-6,a[1]+4,x.fp(x.d.pts[0].p),{c:Q.c,a:'end'}); x.TX(b[0]+6,b[1]+4,x.fp(x.d.pts[1].p),{c:Q.c}); x.TX(b[0]+6,e[1]+4,x.fp(x.d.pts[2].p),{c:Q.c}); } };
+DR.disjoint=x=>{ const [a,b,e]=x.P,Q=x.Q, B2=[b[0],e[1]], A2=[a[0],e[1]+b[1]-a[1]]; chan(x,a,b,A2,B2); if (Q.pl){ x.TX(a[0]-6,a[1]+4,x.fp(x.d.pts[0].p),{c:Q.c,a:'end'}); x.TX(b[0]+6,b[1]+4,x.fp(x.d.pts[1].p),{c:Q.c}); x.TX(b[0]+6,e[1]+4,x.fp(x.d.pts[2].p),{c:Q.c}); } };
+function chan(x,a,b,A2,B2){ const Q=x.Q, U=x.XT(a,b,Q.el,Q.er), V=x.XT(A2,B2,Q.el,Q.er);
+  if (Q.bg){ const f=fa(Q.bc,Q.bo), I=cross2(U[0],U[1],V[0],V[1]), t=I&&(I[0]-U[0][0])/(U[1][0]-U[0][0]||1); x.PA(I&&t>0&&t<1?PL([U[0],I,V[0]],1)+PL([U[1],I,V[1]],1):PL([U[0],U[1],V[1],V[0]],1),'stroke="none"',false,f); }
+  x.L(...U); x.L(...V); if (!Q.el){ x.end(b,a,Q.le); x.end(B2,A2,Q.le); } if (!Q.er){ x.end(a,b,Q.re); x.end(A2,B2,Q.re); }
+  x.CT(a,b,A2,B2); x.hp=[[...a,0],[...b,1],[...A2,3],[...B2,2]]; }
+DR.pitchfork=DR.schiff=DR.mschiff=DR.inside=x=>{ const [a,b,e]=x.P,Q=x.Q, M=lerp(b,e,.5), k=Q.kind, mid=lerp(a,b,.5), O=k==='o'?a:k==='s'?[a[0],mid[1]]:mid, T=k==='i'?e:M, dir=[T[0]-O[0],T[1]-O[1]], zm=stk(Q.cm,Q.wm,Q.lsm);
+  const lv=fibLv(Q,FPF.length), at=l=>[lerp(M,b,l),lerp(M,e,l)], ray=p=>{ const q=[p[0]+dir[0],p[1]+dir[1]], X=x.ext(p,q,true); return [Q.eb?X[0]:p,X[1]]; };
+  if (Q.bg){ let pv=[M,M]; for (const [l,c] of lv){ const [u,v]=at(l); for (const [p,q] of [[pv[0],u],[pv[1],v]]){ const s=ray(p), t=ray(q); x.PA(PL([s[0],s[1],t[1],t[0]],1),'stroke="none"',false,fa(c,Q.bo)); } pv=[u,v]; } }
+  for (const [l,c] of lv) for (const p of at(l)) x.L(...ray(p),stk(c,Q.w,Q.ls));
+  const mr=ray(k==='i'?M:O); x.L(...mr,zm); x.L(b,e,zm); if (k!=='o') x.L(a,b,zm); if (k==='i') x.L(mid,e,zm); };
+DR.pitchfan=x=>{ const [a,b,e]=x.P,Q=x.Q, M=lerp(b,e,.5), zm=stk(Q.cm,Q.wm,Q.lsm), far=p=>x.ext(a,p)[1]; let pv=[M,M];
+  for (const [l,c] of fibLv(Q,FPF.length)){ const n=[lerp(M,b,l),lerp(M,e,l)]; if (Q.bg) for (const i of [0,1]) x.PA(PL([a,far(pv[i]),far(n[i])],1),'stroke="none"',false,fa(c,Q.bo)); n.forEach(p=>x.L(a,far(p),stk(c,Q.w,Q.ls))); pv=n; }
+  x.L(a,far(M),zm); x.L(b,e,zm); };
+DR.fib=DR.fibext=x=>{ const {Q,d,P:[a,b,e],W}=x, p0=d.pts[0].p, p1=d.pts[1].p, isX=d.type==='fibext', p2=isX?d.pts[2].p:0, log=(x.s.cfg.logs||{}).main, lg=Q.log&&log&&p0>0&&p1>0&&(!isX||p2>0), f=lg?Math.log:v=>v, inv=lg?Math.exp:v=>v;
+  const [A,B]=Q.rev?[p1,p0]:[p0,p1], price=isX?l=>inv(f(p2)+(f(B)-f(A))*l):l=>inv(f(B)+(f(A)-f(B))*l);
+  const x0=Q.exl?0:isX?Math.min(b[0],e[0]):Math.min(a[0],b[0]), x1=Q.exr?W:isX?Math.max(b[0],e[0]):Math.max(a[0],b[0]); let prev=null;
+  for (const [l,col] of fibLv(Q,FLV.length)){ const v=price(l); if (log&&v<=0) break; const y=x.s.ser.c.priceToCoordinate(v); if (y==null||!isFinite(y)) continue;
+    if (Q.bg&&prev!=null) x.PA(`M${x0} ${prev}H${x1}V${y}H${x0}Z`,'stroke="none"',false,fa(col,Q.bo)); prev=y; x.L([x0,y],[x1,y],stk(col,Q.w,Q.ls));
+    const nm=Q.lt==='n'?'':Q.lt==='p'?+(l*100).toFixed(2)+'%':String(l), t=nm+(Q.pr?(nm?` (${x.fp(v)})`:x.fp(v)):''); if (t) x.LB(x0,x1,y,t,col); }
+  trendL(x); };
+DR.fibchan=x=>{ const {Q,P:[a,b,e]}=x, X=x.XT(a,b,Q.el,Q.er), v=[e[0]-a[0],e[1]-a[1]], sh=(p,k)=>[p[0]+v[0]*k,p[1]+v[1]*k]; let pv=null;
+  for (const [l,c] of fibLv(Q,FLV.length)){ const p=sh(X[0],l), q=sh(X[1],l); if (Q.bg&&pv) x.PA(PL([pv[0],pv[1],q,p],1),'stroke="none"',false,fa(c,Q.bo)); pv=[p,q]; x.L(p,q,stk(c,Q.w,Q.ls));
+    const L=sh(a[0]<b[0]?a:b,l), R=sh(a[0]<b[0]?b:a,l), at=Q.lp==='l'?L:Q.lp==='r'?R:lerp(L,R,.5), nm=Q.lb?(Q.pct?+(l*100).toFixed(2)+'%':String(l)):'', pr=Q.pr?x.fp(x.s.ser.c.coordinateToPrice(at[1])):'', t=nm&&pr?`${nm} (${pr})`:nm||pr;
+    if (t) x.TX(at[0]+(Q.lp==='l'?-6:Q.lp==='r'?6:0),at[1]+(Q.lp==='c'||Q.lv==='t'?-5:Q.lv==='b'?Q.fz+3:Q.fz*.35),t,{c,z:Q.fz,a:Q.lp==='l'?'end':Q.lp==='r'?'start':'middle'}); }
+  x.hp=[[...a,0],[...b,1],[...sh(a,1),2],[...sh(b,1),3]]; };
+const times=(x,l0,st,n)=>{ const Q=x.Q; let pv=null; for (const [k,c] of fibLv(Q,n)){ const X=x.dl.lx(l0+st*k); if (X==null) continue; if (Q.bg&&pv!=null) x.PA(`M${pv} 0H${X}V${x.H}H${pv}Z`,'stroke="none"',false,fa(c,Q.bo)); pv=X; x.L([X,0],[X,x.H],stk(c,Q.w,Q.ls)); if (Q.lb) x.TX(X+4,x.H-6,String(k),{c,z:Q.fz}); } trendL(x); };
+DR.fibtime=x=>{ const l0=x.dl.t2l(x.d.pts[0].t); times(x,l0,x.dl.t2l(x.d.pts[1].t)-l0,FTM.length); };
+DR.fibtrendtime=x=>{ const t=x.d.pts.map(p=>x.dl.t2l(p.t)); times(x,t[2],t[1]-t[0],FTB.length); };
+const sides=(x,pl,tl,py,tx,x0,x1,y0,y1)=>{ const Q=x.Q,m=Math.min(x0,x1),M=Math.max(x0,x1),t=Math.min(y0,y1),B=Math.max(y0,y1), z={z:Q.fz};
+  pl.forEach(([l,c])=>{ const y=py(l)+Q.fz*.35; if (Q.lbl) x.TX(m-6,y,String(l),{...z,c,a:'end'}); if (Q.lbr) x.TX(M+6,y,String(l),{...z,c}); });
+  tl.forEach(([l,c])=>{ const X=tx(l); if (Q.lbt) x.TX(X,t-6,String(l),{...z,c,a:'middle'}); if (Q.lbb) x.TX(X,B+Q.fz+4,String(l),{...z,c,a:'middle'}); }); };
+DR.fibfan=x=>{ const Q=x.Q,[O,E]=Q.rev?[x.P[1],x.P[0]]:x.P, dx=E[0]-O[0], dy=E[1]-O[1], pl=fibLv(Q,FFN.length), tl=fibLv(Q,FFN.length,'t'), py=l=>E[1]-dy*l, tx=l=>E[0]-dx*l;
+  if (Q.grid){ const z=stk(Q.gc,Q.gw,Q.gs); pl.forEach(([l])=>x.L([O[0],py(l)],[E[0],py(l)],z,false)); tl.forEach(([l])=>x.L([tx(l),O[1]],[tx(l),E[1]],z,false)); }
+  const far=p=>x.ext(O,p)[1], fan=(l,pt)=>{ let pv=null; for (const [v,c] of l){ const p=pt(v); if (p[0]===O[0]&&p[1]===O[1]) continue; const q=far(p); if (Q.bg&&pv) x.PA(PL([O,pv,q],1),'stroke="none"',false,fa(c,Q.bo)); pv=q; x.L(O,q,stk(c,Q.w,Q.ls)); } };
+  fan(pl,l=>[E[0],py(l)]); fan(tl,l=>[tx(l),E[1]]); sides(x,pl,tl,py,tx,O[0],E[0],O[1],E[1]); };
+const rings=(x,cx,cy,rx,ry,half)=>{ const Q=x.Q, lv=fibLv(Q,FCR.length).filter(l=>l[0]>0), arc=(r,s)=>half===0?`M${cx-rx*r} ${cy}A${rx*r} ${ry*r} 0 1 0 ${cx+rx*r} ${cy}A${rx*r} ${ry*r} 0 1 0 ${cx-rx*r} ${cy}Z`:s?`L${cx+rx*r} ${cy}A${rx*r} ${ry*r} 0 0 ${half>0?1:0} ${cx-rx*r} ${cy}Z`:`M${cx-rx*r} ${cy}A${rx*r} ${ry*r} 0 0 ${half>0?0:1} ${cx+rx*r} ${cy}`; let pv=0;
+  for (const [l,c] of lv){ if (Q.bg) x.O.push(`<path d="${half===0?arc(l)+(pv?arc(pv):''):arc(l)+(pv?arc(pv,1):'Z')}" stroke="none" fill="${fa(c,Q.bo)}" fill-rule="evenodd"/>`); pv=l; x.PA(arc(l),stk(c,Q.w,Q.ls)); if (Q.lb) x.TX(cx,cy+(half<0?-1:1)*ry*l+(half<0?Q.fz+2:-4),Q.pct?+(l*100).toFixed(2)+'%':String(l),{c,z:Q.fz,a:'middle'}); } };
+DR.fibcircles=x=>{ const [a,b]=x.P, m=lerp(a,b,.5); rings(x,m[0],m[1],Math.abs(b[0]-a[0])/2,Math.abs(b[1]-a[1])/2,0); trendL(x); };
+DR.fibarcs=x=>{ const [a,b]=x.P, r=hyp(a,b); rings(x,a[0],a[1],r,r,x.Q.full?0:b[1]>=a[1]?1:-1); trendL(x); };
+DR.fibspiral=x=>{ const [a,b]=x.P, r=hyp(a,b); x.L(a,x.ext(a,b)[1]); if (r<1) return; const th=Math.atan2(b[1]-a[1],b[0]-a[0]), s=x.Q.cc?-1:1, far=Math.hypot(Math.max(a[0],x.W-a[0]),Math.max(a[1],x.H-a[1]))*1.7, p=[]; for (let k=-14;k<40;k+=.08){ const R=r*Math.pow(1.618034,k); if (R<.3) continue; p.push([a[0]+R*Math.cos(th+s*k*Math.PI/2),a[1]+R*Math.sin(th+s*k*Math.PI/2)]); if (R>far) break; } x.PA(PL(p)); };
+const wedge=(x,lv,lab,fill)=>{ const {Q,P:[a,b,e]}=x, R=hyp(a,b), t0=Math.atan2(b[1]-a[1],b[0]-a[0]), t1=Math.atan2(e[1]-a[1],e[0]-a[0]); let dt=t1-t0; if (dt>Math.PI) dt-=2*Math.PI; if (dt<-Math.PI) dt+=2*Math.PI;
+  const at=(r,t)=>[a[0]+R*r*Math.cos(t),a[1]+R*r*Math.sin(t)], sw=dt>0?1:0; let pv=0;
+  for (const [l,c] of lv){ if (l<=0) continue; const u=at(l,t0), v=at(l,t0+dt), A=`A${R*l} ${R*l} 0 0 ${sw} ${v[0]} ${v[1]}`; if (Q.bg){ const u0=at(pv,t0), v0=at(pv,t0+dt); x.PA(`M${u[0]} ${u[1]}${A}L${v0[0]} ${v0[1]}${pv?`A${R*pv} ${R*pv} 0 0 ${1-sw} ${u0[0]} ${u0[1]}`:''}Z`,'stroke="none"',false,fill||fa(c,Q.bo)); } pv=l; x.PA(`M${u[0]} ${u[1]}${A}`,stk(c,Q.w,Q.ls)); if (lab){ const m=at(l,t0+dt/2); x.TX(m[0]-4,m[1]+4,String(l),{c,z:Q.fz,a:'end'}); } }
+  x.hp=[[...a,0],[...b,1],[...at(1,t0+dt),2]]; return [at(Math.max(1,pv),t0),at(Math.max(1,pv),t0+dt)]; };
+DR.fibwedge=x=>{ const Q=x.Q, z=stk(Q.tlc,Q.tlw,Q.tls), k=wedge(x,fibLv(Q,FWD.length),Q.lb); if (Q.tl){ x.L(x.P[0],k[0],z); x.L(x.P[0],k[1],z); } };
+DR.sector=x=>{ const Q=x.Q, [a,b]=x.P, R=hyp(a,b), id='g'+x.id; x.O.push(`<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${a[0]}" cy="${a[1]}" r="${R||1}"><stop offset="0" stop-color="${Q.bc}" stop-opacity="${Q.bo/100}"/><stop offset="1" stop-color="${Q.bc2}" stop-opacity="${Q.bo/100}"/></radialGradient></defs>`);
+  const k=wedge(x,[[1,Q.c]],false,`url(#${id})`); x.L(a,k[0]); x.L(a,k[1]); };
+DR.gannbox=x=>{ const Q=x.Q,[a,b]=x.P, [O,E]=Q.rev?[b,a]:[a,b], pl=fibLv(Q,FFN.length), tl=fibLv(Q,FFN.length,'t'), py=l=>O[1]+(E[1]-O[1])*l, tx=l=>O[0]+(E[0]-O[0])*l; let pv=null;
+  for (const [l,c] of pl){ if (Q.bg&&pv!=null) x.PA(`M${a[0]} ${py(pv)}H${b[0]}V${py(l)}H${a[0]}Z`,'stroke="none"',false,fa(c,Q.bo)); pv=l; } pv=null;
+  for (const [l,c] of tl){ if (Q.bgt&&pv!=null) x.PA(`M${tx(pv)} ${a[1]}V${b[1]}H${tx(l)}V${a[1]}Z`,'stroke="none"',false,fa(c,Q.bt)); pv=l; }
+  if (Q.an){ const z=stk(Q.gc,1,0); for (const p of [O,E,[O[0],E[1]],[E[0],O[1]]]){ const o=[p[0]===O[0]?E[0]:O[0],p[1]===O[1]?E[1]:O[1]]; tl.forEach(([l])=>x.L(p,[tx(l),o[1]],z,false)); pl.forEach(([l])=>x.L(p,[o[0],py(l)],z,false)); } }
+  pl.forEach(([l,c])=>x.L([a[0],py(l)],[b[0],py(l)],stk(c,Q.w,Q.ls))); tl.forEach(([l,c])=>x.L([tx(l),a[1]],[tx(l),b[1]],stk(c,Q.w,Q.ls))); sides(x,pl,tl,py,tx,a[0],b[0],a[1],b[1]); };
+DR.gannfix=DR.gannsq=x=>{ const Q=x.Q,[a,b]=x.P, fix=x.d.type==='gannfix', sx=Math.sign(b[0]-a[0])||1, sy=Math.sign(b[1]-a[1])||1, r=hyp(a,b), ux=sx*(fix?r:Math.abs(b[0]-a[0])/5), uy=sy*(fix?r:Math.abs(b[1]-a[1])/5), O=Q.rev?[a[0]+5*ux,a[1]+5*uy]:a, kx=Q.rev?-ux:ux, ky=Q.rev?-uy:uy, pt=(i,j)=>[O[0]+kx*i,O[1]+ky*j], col=c=>Q.one?Q.oc:c, cid='c'+x.id;
+  if (!ux||!uy) return; const R=GAR.map(([u,v],i)=>[Math.hypot(u,v),i]).filter(z=>Q['ao'+z[1]]); let pv=0; const q0=pt(0,0), q5=pt(5,5), sw=kx*ky>0?1:0, qa=(k,s)=>{ const p=pt(k,0), q=pt(0,k); return s?`L${q[0]} ${q[1]}A${Math.abs(kx*k)} ${Math.abs(ky*k)} 0 0 ${1-sw} ${p[0]} ${p[1]}Z`:`M${p[0]} ${p[1]}A${Math.abs(kx*k)} ${Math.abs(ky*k)} 0 0 ${sw} ${q[0]} ${q[1]}`; };
+  x.O.push(`<clipPath id="${cid}"><rect x="${Math.min(q0[0],q5[0])}" y="${Math.min(q0[1],q5[1])}" width="${Math.abs(q5[0]-q0[0])}" height="${Math.abs(q5[1]-q0[1])}"/></clipPath><g clip-path="url(#${cid})">`);
+  for (const [k,i] of R){ if (Q.bg) x.PA(qa(k)+(pv?qa(pv,1):`L${O[0]} ${O[1]}Z`),'stroke="none"',false,fa(col(Q['ac'+i]),Q.bo)); pv=k; } for (const [k,i] of R) x.PA(qa(k),stk(col(Q['ac'+i]),Q['aw'+i],0)); x.O.push('</g>');
+  GLV.forEach((_,i)=>{ if (!Q['lo'+i]) return; const z=stk(col(Q['lc'+i]),Q['lw'+i],0); x.L(pt(i,0),pt(i,5),z); x.L(pt(0,i),pt(5,i),z); });
+  GFN.forEach(([u,v],i)=>{ if (Q['fo'+i]) x.L(O,u>=v?pt(5,5*v/u):pt(5*u/v,5),stk(col(Q['fc'+i]),Q['fw'+i],0)); });
+  if (!fix&&Q.lb){ const [p,q]=x.d.pts, n=Math.round(Math.abs(x.dl.t2l(q.t)-x.dl.t2l(p.t))), dp=Math.abs(q.p-p.p), L=Math.min(a[0],b[0]), Rr=Math.max(a[0],b[0]), t=Math.min(a[1],b[1]), B=Math.max(a[1],b[1]), z={c:FC.g,z:12}; x.TX(L-6,t+4,x.fp(dp),{...z,a:'end'}); x.TX(Rr,B+16,n+' bars',{...z,a:'end'}); x.TX(Rr+6,t+4,(n?dp/n:0).toPrecision(6).replace(/\.?0+$/,''),z); }
+  if (fix) x.hp=[[...a,0],[...b,1]]; };
+DR.gannfan=x=>{ const Q=x.Q,[a,b]=x.P, dx=b[0]-a[0], dy=b[1]-a[1]; let pv=null; GANN.forEach(([u,v,_],i)=>{ if (!Q['on'+i]) return; const c=Q.one?Q.oc:Q['c'+i], q=v>=u?[a[0]+dx*u/v,b[1]]:[b[0],a[1]+dy*v/u], z=x.ext(a,q)[1]; if (Q.bg&&pv) x.PA(PL([a,pv,z],1),'stroke="none"',false,fa(c,Q.bo)); pv=z; x.L(a,z,stk(c,Q.w,Q.ls)); if (Q.lb) x.TX(q[0]+5,q[1]-3,u+'/'+v,{c,z:12}); }); };
+/* patterns */
+const tag=(x,p,t,up,bg)=>{ const Q=x.Q, h=Q.fz+8; x.BX(p[0],up==null?p[1]-h/2:up?p[1]-h-6:p[1]+6,[t],{a:'middle',c:Q.tc,bg:bg||x.Q.c,z:Q.fz,b:Q.tb,i:Q.ti,px:5,py:4}); };
+const peak=(P,i)=>{ const u=P[i-1], v=P[i+1]; return u&&v?P[i][1]<(u[1]+v[1])/2:P[i][1]<=(u||v||P[i])[1]; };
+const zig=x=>{ x.PA(PL(x.P)); }, rat=(x,i,j,k,l)=>{ const p=x.d.pts, m=Math.abs(p[k].p-p[l].p); return m?String(+(Math.abs(p[i].p-p[j].p)/m).toFixed(3)):'—'; };
+const conn=(x,i,j,t)=>{ const [p,q]=[x.P[i],x.P[j]]; if (!p||!q) return; x.L(p,q,stk(x.Q.c,1,2),false); tag(x,lerp(p,q,.5),t); };
+DR.xabcd=DR.cypher=x=>{ const P=x.P,Q=x.Q,n=P.length,cy=x.d.type==='cypher', f=fa(Q.bc,Q.bo); if (Q.bg){ if (n>2) x.PA(PL(P.slice(0,3),1),'stroke="none"',false,f); if (n>4) x.PA(PL(P.slice(2,5),1),'stroke="none"',false,f); } zig(x);
+  if (n>2) conn(x,0,2,rat(x,1,2,0,1)); if (n>3) conn(x,1,3,cy?rat(x,3,0,1,0):rat(x,2,3,1,2)); if (n>4){ conn(x,2,4,rat(x,3,4,2,3)); conn(x,0,4,cy?rat(x,4,3,3,0):rat(x,4,1,0,1)); }
+  P.forEach((p,i)=>tag(x,p,'XABCD'[i],peak(P,i))); };
+DR.abcd=x=>{ const P=x.P; zig(x); if (P.length>2) conn(x,0,2,rat(x,1,2,0,1)); if (P.length>3) conn(x,1,3,rat(x,2,3,1,2)); P.forEach((p,i)=>tag(x,p,'ABCD'[i],peak(P,i))); };
+DR.drives=x=>{ const n=x.P.length; zig(x); if (n>3) conn(x,1,3,rat(x,3,2,2,1)); if (n>5) conn(x,3,5,rat(x,5,4,4,3)); };
+DR.tripat=x=>{ const P=x.P,Q=x.Q; zig(x); if (P.length>3){ const [a,b,c,d]=P, I=cross2(a,c,b,d), lx=Math.min(a[0],b[0]), z=stk(Q.c,Q.w,2), fw=I&&I[0]>Math.max(c[0],d[0]), at=(p,q,X)=>[X,x.on(p,q,X)], far=fw?I[0]:Math.max(c[0],d[0]), u0=at(a,c,lx), u1=at(a,c,far), v0=at(b,d,lx), v1=at(b,d,far);
+    if ([u0,u1,v0,v1].every(p=>isFinite(p[1]))){ if (Q.bg) x.PA(PL([u0,u1,v1,v0],1),'stroke="none"',false,fa(Q.bc,Q.bo)); x.L(u0,u1,z); x.L(v0,v1,z); x.L(u0,v0,z,false); } } P.forEach((p,i)=>tag(x,p,'ABCD'[i],peak(P,i))); };
+DR.hns=x=>{ const P=x.P,Q=x.Q,f=fa(Q.bc,Q.bo); zig(x); if (P.length>4){ const n0=P[2], n1=P[4], L=cross2(n0,n1,P[0],P[1]), R=P[6]&&cross2(n0,n1,P[5],P[6]), okL=L&&L[0]>=P[0][0]&&L[0]<=P[1][0], okR=R&&R[0]>=P[5][0]&&R[0]<=P[6][0], s=okL?L:n0, e=okR?R:n1;
+    if (Q.bg){ if (okL) x.PA(PL([L,P[1],n0],1),'stroke="none"',false,f); x.PA(PL([n0,P[3],n1],1),'stroke="none"',false,f); if (okR) x.PA(PL([n1,P[5],R],1),'stroke="none"',false,f); } x.L(s,e,stk(Q.c,Q.w,2)); }
+  const up=P.length>3?peak(P,3):true; [[1,'Left shoulder'],[3,'Head'],[5,'Right shoulder']].forEach(([i,t])=>{ if (P[i]) tag(x,P[i],t,up); }); };
+for (const [k,l] of [['ewi','12345'],['ewc','ABC'],['ewt','ABCDE'],['ewd','WXY'],['ewx','WXYXZ']]) DR[k]=x=>{ const Q=x.Q,P=x.P,[,dg,lt,wr]=EDEG[Q.deg]; if (Q.wv||x.pend) x.PA(PL(P)); else if (x.sel) x.PA(PL(P),stk(Q.c,1,2));
+  P.forEach((p,i)=>{ if (!i) return; const ch=l[i-1], t=/\d/.test(ch)?(dg==='a'?ch:dg==='i'?roman(+ch):roman(+ch).toUpperCase()):lt==='A'?ch:ch.toLowerCase(), up=peak(P,i), z=18, y=p[1]+(up?-12:24), s=wr==='()'?`(${t})`:t; x.TX(p[0],y,s,{c:Q.c,z:wr==='o'?13:z,a:'middle',b:1,hit:1}); if (wr==='o') x.O.push(`<circle cx="${p[0]}" cy="${y-4.500}" r="11" fill="none" stroke="${Q.c}" stroke-width="1.500"/>`); }); };
+DR.cyclic=x=>{ const [a,b]=x.P, s=Math.abs(b[0]-a[0]), x0=Math.min(a[0],b[0]); if (s<1) return x.L([a[0],0],[a[0],x.H]); const k0=Math.max(0,Math.floor(-x0/s)); for (let i=k0,n=0;x0+i*s<=x.W&&n<600;i++,n++) x.L([x0+i*s,0],[x0+i*s,x.H]); if (x.sel||x.pend) x.L(a,b,stk(FC.g,1,1),false); };
+DR.cycles=x=>{ const [a,b]=x.P,Q=x.Q, s=Math.abs(b[0]-a[0]), y=a[1]; if (s<2) return; let p='',n=0; for (let X=a[0]-Math.ceil(a[0]/s)*s;X<x.W&&n<400;X+=s,n++) p+=`M${X} ${y}A${s/2} ${s/2} 0 0 1 ${X+s} ${y}`; x.PA(p,x.st,true); if (Q.bg) x.O.unshift(`<path d="${p}" fill="${fa(Q.bc,Q.bo)}"/>`); x.L([0,y],[x.W,y],stk(Q.c,1,0)); x.hp=[[...a,0],[b[0],y,1]]; };
+DR.sine=x=>{ const [a,b]=x.P, h=b[0]-a[0]; if (Math.abs(h)<1) return x.L(a,b); const p=[], st=Math.max(.5,Math.min(3,Math.abs(h)/12)); for (let X=-st;X<=x.W+st;X+=st) p.push([X,a[1]+(b[1]-a[1])*(1-Math.cos(Math.PI*(X-a[0])/h))/2]); x.PA(PL(p)); };
+/* positions */
+DR.long=DR.short=x=>{ const {Q,d,s,P:[a,b]}=x, L=d.type==='long', en=d.pts[0].p, tg=d.pts[1].p, sp=d.pts[2]?d.pts[2].p:en-(tg-en), y=v=>s.ser.c.priceToCoordinate(v), ys=y(sp), yt=b[1], x0=a[0], x1=Math.max(b[0],x0+4), sg=L?1:-1;
+  const box=(u,v,p,q,c,o)=>x.PA(`M${u} ${p}H${v}V${q}H${u}Z`,'stroke="none"',true,fa(c,o)); box(x0,x1,a[1],yt,Q.pc,Q.po); box(x0,x1,a[1],ys,Q.sc,Q.so);
+  /* what happened after the entry: the first candle that touches the stop or the target closes the trade; both in one candle count as the stop */
+  const B=s.bars, i0=Math.max(0,Math.ceil(x.dl.t2l(d.pts[0].t)-1e-6)), i1=Math.min(B.length-1,Math.floor(x.dl.t2l(d.pts[1].t)+1e-6)); let ei=-1, ex=null, xi=-1, cl=false;
+  for (let i=i0;i<=i1;i++){ const k=B[i]; if (ei<0){ if (k.low<=en&&k.high>=en) ei=i; else continue; if (i<i1) continue; } if (L?k.low<=sp:k.high>=sp){ ex=sp; xi=i; cl=true; break; } if (L?k.high>=tg:k.low<=tg){ ex=tg; xi=i; cl=true; break; } ex=k.close; xi=i; }
+  if (ei>=0&&ex!=null){ const u=[x.dl.lx(ei),a[1]], v=[x.dl.lx(xi),y(ex)], win=(ex-en)*sg>=0; box(u[0],v[0],a[1],v[1],win?Q.pc:Q.sc,win?Q.po:Q.so); x.L(u,v,stk(Q.c,1,1),false); }
+  x.L([x0,a[1]],[x1,a[1]]); const pc=v=>(Math.abs(v-en)/en*100).toFixed(2)+'%', tk=v=>Math.round(Math.abs(v-en)*10**(s.prec??2)).toLocaleString('en-US'), risk=Math.abs(en-sp), rw=Math.abs(tg-en);
+  const money=Q.rm==='p'?Q.acc*Q.rk/100:Q.rk, qty=Math.min(risk?money/risk:0,Q.lev*Q.acc/en)/(Q.lot||1), m2=v=>(+v.toFixed(2)).toLocaleString('en-US'), up=yt<a[1], cx=(x0+x1)/2, o={a:'middle',c:Q.tc,z:Q.fz,h:!Q.sa}, bh=n=>n*(Q.fz+4)+8, pnl=ex==null?0:(ex-en)*sg*qty*Q.lot, lh=bh(Q.cmp?1:2);
+  x.BX(cx,up?yt-bh(1)-3:yt+3,[Q.cmp?`${x.fp(rw)} (${pc(tg)})`:`Target: ${x.fp(rw)} (${pc(tg)}) ${tk(tg)}, Amount: ${m2(Q.acc+rw*qty*Q.lot)}`],{...o,bg:Q.pc}); x.BX(cx,up?ys+3:ys-bh(1)-3,[Q.cmp?`${x.fp(risk)} (${pc(sp)})`:`Stop: ${x.fp(risk)} (${pc(sp)}) ${tk(sp)}, Amount: ${m2(Q.acc-risk*qty*Q.lot)}`],{...o,bg:Q.sc});
+  x.BX(cx,a[1]-lh/2,Q.cmp?[`${m2(pnl)} ~ ${+qty.toPrecision(5)} ~ ${(risk?rw/risk:0).toFixed(2)}`]:[`${cl?'Closed':'Open'} P&L: ${m2(pnl)}, Qty: ${+qty.toPrecision(5)}`,`Risk/reward ratio: ${(risk?rw/risk:0).toFixed(2)}`],{...o,bg:pnl<0?Q.sc:pnl>0?Q.pc:'#666a73'});
+  if (Q.pl){ x.ay(en,Q.c); x.ay(tg,Q.pc); x.ay(sp,Q.sc); } x.hp=[[x0,a[1],0],[x0,yt,1],[x0,ys,2],[x1,a[1],3]]; };
+DR.forecast=x=>{ const {Q,d,s,P:[a,b]}=x,[p,q]=d.pts, dp=q.p-p.p, up=dp>=0; x.PA(`M${a[0]} ${a[1]}Q${b[0]} ${a[1]} ${b[0]} ${b[1]}`); x.end([b[0],b[1]+(up?10:-10)],b,'a'); x.O.push(`<circle cx="${a[0]}" cy="${a[1]}" r="3" fill="${Q.c}"/>`);
+  x.BX(a[0],up?a[1]+8:a[1]-46,[x.fp(p.p),dDate(p.t,s.cfg.tf)],{a:'middle',bg:Q.sc,c:Q.st,z:12,hit:1}); const ty=up?b[1]-48:b[1]+10, w=x.BX(b[0],ty,[`${x.fp(dp)} (${(dp/p.p*100).toFixed(2)}%) in ${fmtDur(Math.abs(q.t-p.t))}`,`${x.fp(q.p)} · ${dDate(q.t,s.cfg.tf)}`],{a:'middle',bg:Q.gc,c:Q.gt,z:12,hit:1});
+  const i0=Math.ceil(x.dl.t2l(p.t)), i1=x.dl.t2l(q.t), n=s.bars.length-1; let hitT=false; for (let i=Math.max(0,i0+1);i<=Math.min(n,i1);i++) if (up?s.bars[i].high>=q.p:s.bars[i].low<=q.p){ hitT=true; break; }
+  if (hitT||i1<=n) x.BX(b[0],up?ty-24:ty+w[1]+3,[hitT?'SUCCESS':'FAILURE'],{a:'middle',bg:hitT?Q.yc:Q.nc,c:hitT?Q.yt:Q.nt,z:12,b:1,w:w[0]}); };
+DR.bars=x=>{ const {Q,d,P:[a,b]}=x; if (!d.bp) return x.PA(`M${a[0]} 0H${b[0]}V${x.H}H${a[0]}Z`,'stroke="none"',false,fa(Q.c,15)); const B=Q.mi?d.bp.slice().reverse():d.bp, n=B.length, v0=B[0][3], v1=B[n-1][3], p0=d.pts[0].p, p1=d.pts[1].p, k=(d.sc||1)*(Q.fl?-1:1), y=v=>x.s.ser.c.priceToCoordinate(p0+(v-v0)*k), X=i=>a[0]+(b[0]-a[0])*i/(n-1), g=Math.max(1,Math.abs(b[0]-a[0])/(n-1)*.35);
+  const f={c:r=>r[3],o:r=>r[0],h:r=>r[1],l:r=>r[2],m:r=>(r[1]+r[2])/2}[Q.md]; if (f){ const l=B.map((r,i)=>[X(i),y(f(r))]).filter(p=>isFinite(p[1])); x.PA(PL(l)); } else { let s=''; B.forEach((r,i)=>{ s+=Q.md==='hl'?`M${X(i)} ${y(r[1])}V${y(r[2])}`:`M${X(i)-g} ${y(r[0])}H${X(i)}V${y(r[3])}H${X(i)+g}M${X(i)} ${y(r[1])}V${y(r[2])}`; }); x.PA(s,stk(Q.c,Q.w,0)); }
+  x.hp=[[X(0),y(v0),0],[X(n-1),y(v1),1]]; };
+DR.ghost=x=>{ const {Q,d,s}=x, B=s.bars.slice(-50), av=B.reduce((t,b)=>t+b.high-b.low,0)/(B.length||1)*Q.hl/100, y=v=>s.ser.c.priceToCoordinate(v), L=d.pts.map(p=>Math.round(x.dl.t2l(p.t))); let sd=0; for (const c of String(d.id||'p')) sd=(sd*31+c.charCodeAt(0))>>>0; const rnd=()=>{ sd=(sd*1664525+1013904223)>>>0; return sd/4294967296; };
+  const bw=Math.max(1,(x.dl.lx(1)-x.dl.lx(0))*.35), out=[]; let o=d.pts[0].p, cnt=0; for (let k=1;k<L.length;k++){ const st=Math.sign(L[k]-L[k-1])||1, n=Math.abs(L[k]-L[k-1]); for (let i=k===1?0:1;i<=n&&cnt<800;i++,cnt++){ const c=d.pts[k-1].p+(d.pts[k].p-d.pts[k-1].p)*(n?i/n:1)+(rnd()-.5)*av*Q.vr/50, h=Math.max(o,c)+rnd()*av*.4, l=Math.min(o,c)-rnd()*av*.4, X=x.dl.lx(L[k-1]+st*i), up=c>=o, bc=Q.bd?(up?Q.ub:Q.db):'none'; if (Q.wk) out.push(`<path d="M${X} ${y(h)}V${y(Math.max(o,c))}M${X} ${y(Math.min(o,c))}V${y(l)}" stroke="${Q.kc}"/>`); const t=y(Math.max(o,c)), z=y(Math.min(o,c)); out.push(`<rect x="${X-bw}" y="${t}" width="${bw*2}" height="${Math.max(1,z-t)}" fill="${up?Q.uc:Q.dc}" stroke="${bc}"/>`); o=c; } }
+  x.O.push(`<g opacity="${Q.go/100}">${out.join('')}</g>`); x.PA(PL(x.P),stk(FC.g,1,0)); };
+DR.avwap=x=>{ const {Q,s,d}=x,B=s.bars,i0=Math.max(0,Math.round(x.dl.t2l(d.pts[0].t))), f=srcOf[Q.src]; if (i0>=B.length) return x.L([x.P[0][0],0],[x.P[0][0],x.H],stk(Q.c,1,1)); let v=0,pv=0,p2=0; const M=[],SD=[],X=[]; for (let i=i0;i<B.length;i++){ const w=B[i].volume||0, p=f(B[i]); v+=w; pv+=p*w; p2+=p*p*w; const m=v?pv/v:p; M.push(m); SD.push(Q.bm==='pc'?m/100:v?Math.sqrt(Math.max(0,p2/v-m*m)):0); X.push(x.dl.lx(i)); }
+  const y=q=>s.ser.c.priceToCoordinate(q), vis=X.map((q,i)=>i).filter(i=>X[i]>-60&&X[i]<x.W+60), ln=k=>vis.map(i=>[X[i],y(M[i]+k*SD[i])]).filter(p=>p[1]!=null&&isFinite(p[1]));
+  for (const i of [3,2,1]) if (Q['b'+i]){ const u=ln(Q['m'+i]), l=ln(-Q['m'+i]); if (u.length>1&&l.length>1){ if (Q.bg) x.PA(PL(u.concat(l.reverse()),1),'stroke="none"',false,fa(Q['bc'+i],Q.bo)); x.PA(PL(u),stk(Q['bc'+i],1,0)); x.PA(PL(l),stk(Q['bc'+i],1,0)); } }
+  const m=ln(0); if (m.length>1) x.PA(PL(m)); if (Q.pr) x.ay(M[M.length-1],Q.c); x.hp=[[X[0],y(M[0]),0]]; };
+DR.frvp=DR.avp=x=>{ const {Q,s,d}=x, an=d.type==='avp', n=s.bars.length-1, t=d.pts.map(p=>Math.round(x.dl.t2l(p.t))); let i0=Math.max(0,an?t[0]:Math.min(t[0],t[1])), i1=Math.min(n,an?n:Math.max(t[0],t[1])); if (i1<i0) return x.L([x.P[0][0],0],[x.P[0][0],x.H],stk(Q.bc,1,1));
+  const V=vProfile(vpBars(s,i0,i1),Q.rows,Q.va), x0=x.dl.lx(i0), x1=Math.max(x.dl.lx(i1),x0+2); if (!V) return; const y=p=>s.ser.c.priceToCoordinate(p), top=y(V.hi), bot=y(V.lo), wm=(an?x.W:x1-x0)*Q.vw/100, R=Q.pls==='r', bl=an?0:x0, br=an?x.W:x1, gap=(bot-top)/Q.rows>4?1:0;
+  x.PA(`M${x0} ${top}H${x1}V${bot}H${x0}Z`,'stroke="none"',true,Q.bg?fa(Q.bc,Q.bo):'transparent');
+  const bar=(r,w0,w,c,o)=>{ if (w<=0) return; const a=y(V.lo+(r+1)*V.st), b=y(V.lo+r*V.st); x.O.push(`<rect x="${R?br-w0-w:bl+w0}" y="${a}" width="${w}" height="${Math.max(.5,b-a-gap)}" fill="${fa(c,o)}"/>`); };
+  const mxD=Q.vm==='d'?Math.max(...V.T.map((_,r)=>Math.abs(V.up[r]-V.dn[r]))):V.mx;
+  for (let r=0;r<Q.rows;r++){ const va=r>=V.a&&r<=V.b, uc=va?Q.uv:Q.uc, uo=va?Q.uvo:Q.uo, dc=va?Q.dv:Q.dc, od=va?Q.dvo:Q.do; if (Q.vm==='t') bar(r,0,V.T[r]/V.mx*wm,uc,uo); else if (Q.vm==='d'){ const q=V.up[r]-V.dn[r]; bar(r,0,Math.abs(q)/(mxD||1)*wm,q>=0?uc:dc,q>=0?uo:od); } else { const w=V.up[r]/V.mx*wm; bar(r,0,w,uc,uo); bar(r,w,V.dn[r]/V.mx*wm,dc,od); } }
+  const E=an||Q.er?x.W:x1, E0=an?0:x0; if (Q.poc){ const v=V.lo+(V.poc+.5)*V.st; x.L([E0,y(v)],[E,y(v)]); if (x.sel) x.ay(v,Q.c,'#000'); } if (Q.vh) for (const v of [V.lo+V.a*V.st,V.lo+(V.b+1)*V.st]) x.L([E0,y(v)],[E,y(v)],stk(Q.vc,1,0));
+  const my=(top+bot)/2; x.hp=an?[[x0,my,0]]:t[0]<=t[1]?[[x0,my,0],[x1,my,1]]:[[x1,my,0],[x0,my,1]]; };
+DR.pricerange=DR.daterange=DR.measure=x=>{ const {Q,d,s,P:[a,b]}=x, pr=d.type!=='daterange', tm=d.type!=='pricerange', [p,q]=d.pts; let x0=Math.min(a[0],b[0]), x1=Math.max(a[0],b[0]), y0=Math.min(a[1],b[1]), y1=Math.max(a[1],b[1]); const cx=(x0+x1)/2, cy=(y0+y1)/2, dp=q.p-p.p, l0=x.dl.t2l(p.t), l1=x.dl.t2l(q.t), hd=6+Q.w;
+  if (Q.el) x0=0; if (Q.er) x1=x.W; if (Q.et) y0=0; if (Q.eb) y1=x.H; x.PA(`M${x0} ${y0}H${x1}V${y1}H${x0}Z`,Q.bd?x.st:'stroke="none"',true,Q.bg?fa(Q.bc,Q.bo):'transparent');
+  if (pr){ if (!tm){ x.L([x0,a[1]],[x1,a[1]]); x.L([x0,b[1]],[x1,b[1]]); } x.L([cx,a[1]],[cx,b[1]]); const k=b[1]<a[1]?1:-1; if (Math.abs(b[1]-a[1])>hd) x.PA(`M${cx-hd} ${b[1]+k*hd}L${cx} ${b[1]}L${cx+hd} ${b[1]+k*hd}`,stk(Q.c,Q.w,0),false); }
+  if (tm){ if (!pr){ x.L([a[0],y0],[a[0],y1]); x.L([b[0],y0],[b[0],y1]); } x.L([a[0],cy],[b[0],cy]); const k=b[0]<a[0]?1:-1; if (Math.abs(b[0]-a[0])>hd) x.PA(`M${b[0]+k*hd} ${cy-hd}L${b[0]} ${cy}L${b[0]+k*hd} ${cy+hd}`,stk(Q.c,Q.w,0),false); }
+  const r=[]; if (pr){ const t=[Q.s_p&&x.fp(dp),Q.s_c&&`(${(p.p?dp/p.p*100:0).toFixed(2)}%)`,Q.s_k&&Math.round(dp*10**(s.prec??2)).toLocaleString('en-US')].filter(Boolean).join(' '); if (t) r.push(t); } if (tm){ const t=[Q.s_b&&Math.round(l1-l0)+' bars',Q.s_t&&fmtDur(Math.abs(q.t-p.t))].filter(Boolean).join(', '); if (t) r.push(t); }
+  if (Q.s_v&&isFinite(l0+l1)){ let v=0; for (let i=Math.max(0,Math.ceil(Math.min(l0,l1)));i<=Math.min(s.bars.length-1,Math.max(l0,l1));i++) v+=s.bars[i].volume||0; if (v) r.push('Vol '+fmtV(v)); }
+  const h=r.length*(Q.lz+5)+8, up=pr?b[1]<=a[1]:true; if (r.length) x.BX(cx,up?Math.min(a[1],b[1])-h-8:Math.max(a[1],b[1])+8,r,{a:'middle',c:Q.lc,z:Q.lz,bg:Q.lo?Q.lg:null,hit:1}); if (Q.txt) x.ST(x0,up?y1+4:y0-Q.txt.split('\n').length*Q.fz*1.3-6,x1,null,'c','t'); };
+/* brushes and shapes */
+const smooth=P=>{ let s=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`; for (let i=1;i<P.length-1;i++){ const m=lerp(P[i],P[i+1],.5); s+=`Q${P[i][0].toFixed(1)} ${P[i][1].toFixed(1)} ${m[0].toFixed(1)} ${m[1].toFixed(1)}`; } const l=P[P.length-1]; return s+`L${l[0].toFixed(1)} ${l[1].toFixed(1)}`; };
+DR.brush=x=>{ const P=x.P,Q=x.Q; if (P.length<2) return; const s=smooth(P); if (Q.bg) x.PA(s+'Z','stroke="none"',false,fa(Q.bc,Q.bo)); x.PA(s,stk(Q.c,Q.w,0)+' stroke-linecap="round" stroke-linejoin="round"'); x.end(P[1],P[0],Q.le); x.end(P[P.length-2],P[P.length-1],Q.re); x.hp=[[...P[0],0],[...P[P.length-1],P.length-1]]; };
+DR.hilite=x=>{ const P=x.P,Q=x.Q; if (P.length<2) return; x.PA(smooth(P),`stroke="${Q.c}" stroke-opacity="${Q.bo/100}" stroke-width="${Q.w}" fill="none" stroke-linecap="round" stroke-linejoin="round"`); x.hp=[[...P[0],0],[...P[P.length-1],P.length-1]]; };
+DR.amark=x=>{ const Q=x.Q,[a,b]=x.P, L=hyp(a,b); if (L<2) return; const u=[(b[0]-a[0])/L,(b[1]-a[1])/L], v=[-u[1],u[0]], hl=Math.min(L*.28,54), hw=hl*.62, nw=hw*.42, p=(t,w)=>[a[0]+u[0]*t+v[0]*w,a[1]+u[1]*t+v[1]*w]; x.PA(PL([a,p(L-hl*.86,nw),p(L-hl,hw),b,p(L-hl,-hw),p(L-hl*.86,-nw)],1),`stroke="${Q.c}" stroke-linejoin="round"`,true,Q.c); if (Q.txt) x.ST(a[0]-200,b[1]>a[1]?a[1]-Q.txt.split('\n').length*Q.fz*1.3-8:a[1]+6,a[0]+200,null,'c','t'); };
+DR.aup=DR.adown=x=>{ const Q=x.Q,[a]=x.P,k=x.d.type==='aup'?1:-1; x.PA(`M${a[0]} ${a[1]+k*2}l10 ${k*10}h-5v${k*10}h-10v${-k*10}h-5z`,'stroke="none"',true,Q.c); if (Q.txt) x.ST(a[0]-200,k>0?a[1]+25:a[1]-25-Q.txt.split('\n').length*Q.fz*1.3,a[0]+200,null,'c','t'); };
+DR.rect=x=>{ const Q=x.Q,[a,b]=x.P; let x0=Math.min(a[0],b[0]), x1=Math.max(a[0],b[0]); const y0=Math.min(a[1],b[1]), y1=Math.max(a[1],b[1]); if (Q.el) x0=-20; if (Q.er) x1=x.W+20; x.PA(`M${x0} ${y0}H${x1}V${y1}H${x0}Z`,x.st,true,Q.bg?fa(Q.bc,Q.bo):'transparent'); if (Q.ml) x.L([x0,(y0+y1)/2],[x1,(y0+y1)/2],stk(Q.mc,Q.mw,Q.ms),false); if (Q.txt) x.ST(Math.max(x0,-0)+4,y0+2,Math.min(x1,x.W)-4,y1-2,Q.ha,Q.va);
+  const mx=(a[0]+b[0])/2, my=(a[1]+b[1])/2; x.hp=[[...a,0],[...b,1],[a[0],b[1],2],[b[0],a[1],3],[a[0],my,4],[b[0],my,5],[mx,a[1],6],[mx,b[1],7]]; };
+DR.rrect=x=>{ const {Q,P:[a,b,e]}=x, L=hyp(a,b)||1, v=[-(b[1]-a[1])/L,(b[0]-a[0])/L], h=e?(e[0]-a[0])*v[0]+(e[1]-a[1])*v[1]:0, o=(p,k)=>[p[0]+v[0]*h*k,p[1]+v[1]*h*k]; x.PA(PL([o(a,1),o(b,1),o(b,-1),o(a,-1)],1),x.st,true,Q.bg?fa(Q.bc,Q.bo):'transparent'); const m=lerp(a,b,.5); x.hp=[[...a,0],[...b,1],[...o(m,1),2]]; };
+DR.circle=x=>{ const {Q,P:[a,b]}=x, r=hyp(a,b); x.PA(`M${a[0]-r} ${a[1]}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0Z`,x.st,true,Q.bg?fa(Q.bc,Q.bo):'transparent'); if (Q.txt) x.ST(a[0]-r,a[1]-r,a[0]+r,a[1]+r,'c','m'); };
+DR.ellipse=x=>{ const {Q,P:[a,b,e]}=x, f=Q.bg?fa(Q.bc,Q.bo):'transparent', m=lerp(a,b,.5); if (!e){ if (x.pend) return x.L(a,b); const rx=Math.abs(b[0]-a[0])/2, ry=Math.abs(b[1]-a[1])/2; x.PA(`M${m[0]-rx} ${m[1]}a${rx} ${ry} 0 1 0 ${2*rx} 0a${rx} ${ry} 0 1 0 ${-2*rx} 0Z`,x.st,true,f); }
+  else { const L=hyp(a,b)||1, v=[-(b[1]-a[1])/L,(b[0]-a[0])/L], h=Math.abs((e[0]-a[0])*v[0]+(e[1]-a[1])*v[1]), an=Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI; x.PA(`M${a[0]} ${a[1]}A${L/2} ${h} ${an} 1 0 ${b[0]} ${b[1]}A${L/2} ${h} ${an} 1 0 ${a[0]} ${a[1]}Z`,x.st,true,f); x.hp=[[...a,0],[...b,1],[m[0]+v[0]*h,m[1]+v[1]*h,2]]; } if (Q.txt) x.ST(m[0]-200,m[1]-100,m[0]+200,m[1]+100,'c','m'); };
+DR.triangle=x=>x.PA(PL(x.P,1),x.st+' stroke-linejoin="round"',true,x.Q.bg?fa(x.Q.bc,x.Q.bo):'transparent');
+DR.poly=x=>{ const Q=x.Q; x.PA(PL(x.P,Q.cl),x.st+' stroke-linejoin="round"',true,Q.bg&&x.P.length>2?fa(Q.bc,Q.bo):null); };
+DR.path=x=>{ const P=x.P,Q=x.Q; x.PA(PL(P),x.st+' stroke-linejoin="round"'); x.end(P[1],P[0],Q.le); x.end(P[P.length-2],P[P.length-1],Q.re); };
+DR.arc=x=>{ const {Q,P:[a,b,e]}=x, L=hyp(a,b)||1, m=lerp(a,b,.5), v=[-(b[1]-a[1])/L,(b[0]-a[0])/L], h=e?(e[0]-a[0])*v[0]+(e[1]-a[1])*v[1]:0; x.PA(`M${a[0]} ${a[1]}Q${m[0]+v[0]*h*2} ${m[1]+v[1]*h*2} ${b[0]} ${b[1]}`,x.st,true,Q.bg?fa(Q.bc,Q.bo):null); x.hp=[[...a,0],[...b,1],[m[0]+v[0]*h,m[1]+v[1]*h,2]]; };
+DR.curve=DR.dcurve=x=>{ const {Q,P}=x,[a,b,m,n]=P, f=Q.bg?fa(Q.bc,Q.bo):null; if (!m) return x.L(a,b); let c0,c1,s; if (!n){ c0=c1=[2*m[0]-(a[0]+b[0])/2,2*m[1]-(a[1]+b[1])/2]; s=`Q${c0[0]} ${c0[1]} ${b[0]} ${b[1]}`; }
+  else { const g=k=>{ const u=(27*m[k]-8*a[k]-b[k])/6, v=(27*n[k]-a[k]-8*b[k])/6; return [(2*u-v)/3,(2*v-u)/3]; }, X=g(0), Y=g(1); c0=[X[0],Y[0]]; c1=[X[1],Y[1]]; s=`C${c0[0]} ${c0[1]} ${c1[0]} ${c1[1]} ${b[0]} ${b[1]}`; }
+  x.PA(`M${a[0]} ${a[1]}${s}`,x.st,true,f); if (Q.el) x.L(a,x.ext(c0,a)[1]); else x.end(c0,a,Q.le); if (Q.er) x.L(b,x.ext(c1,b)[1]); else x.end(c1,b,Q.re); };
+/* text and notes */
+const plate=(x,o={})=>{ const Q=x.Q; return {bg:Q.bg?Q.bc:null,bo:Q.bo,bd:Q.bd?Q.bdc:null,c:Q.tc,z:Q.fz,b:Q.tb,i:Q.ti,hit:1,...o}; }, say=(x,t)=>(x.Q.txt||t||'Text').split('\n');
+DR.text=x=>{ const [a]=x.P; x.BX(a[0],a[1],say(x),plate(x,{px:x.Q.bg||x.Q.bd?8:2,py:x.Q.bg||x.Q.bd?6:2})); };
+DR.note=x=>{ const {Q,P:[a,b]}=x; x.L(a,b,stk(Q.c,1.5,0)); x.O.push(`<circle cx="${a[0]}" cy="${a[1]}" r="2.500" fill="${Q.c}"/>`); const l=say(x), h=l.length*Q.fz*1.3+12, r=b[0]>=a[0]; x.BX(b[0],b[1]-h/2,l,plate(x,{a:r?'start':'end'})); };
+DR.pnote=x=>{ const {Q,P:[a,b]}=x, r=b[0]>=a[0]; x.L(a,b,stk(Q.c,1.5,0)); x.O.push(`<circle cx="${a[0]}" cy="${a[1]}" r="2.500" fill="${Q.c}"/>`); if (Q.txt) x.LT(a,b); x.BX(b[0],b[1]-(Q.pz*1.3+12)/2,[x.fp(x.d.pts[0].p)],{a:r?'start':'end',bg:Q.bc,c:Q.pc,z:Q.pz,hit:1}); };
+DR.pin=x=>{ const Q=x.Q,[a]=x.P; x.PA(`M${a[0]} ${a[1]}c-3 -5 -11 -10 -11 -18a11 11 0 0 1 22 0c0 8 -8 13 -11 18z`,'stroke="none"',true,Q.c); x.O.push(`<circle cx="${a[0]}" cy="${a[1]-18}" r="4.500" fill="var(--bg)"/>`); const l=say(x,'Add text'), h=l.length*Q.fz*1.3+12; x.BX(a[0],a[1]-h-34,l,plate(x,{a:'middle',h:!Q.sa})); };
+DR.table=x=>{ const {Q,d,P:[a]}=x, rh=d.cells.map(r=>Math.max(1,...r.map(t=>t.split('\n').length))*Q.fz*1.3+13), W=d.cw.reduce((s,v)=>s+v,0), H=rh.reduce((s,v)=>s+v,0), z=stk(Q.c,1,0); x.O.push(`<rect x="${a[0]}" y="${a[1]}" width="${W}" height="${H}" fill="${fa(Q.bc,Q.bo)}" stroke="${Q.c}"/>`); let y=a[1]; x.hp=[[...a,0]];
+  d.cells.forEach((r,i)=>{ let X=a[0]; r.forEach((t,j)=>{ x.hit.push(`<rect class="hitf" data-cell="${i},${j}" x="${X}" y="${y}" width="${d.cw[j]}" height="${rh[i]}"/>`); const ax=Q.ha==='c'?X+d.cw[j]/2:Q.ha==='r'?X+d.cw[j]-8:X+8; t.split('\n').forEach((s,k)=>{ if (s) x.TX(ax,y+7+Q.fz+k*Q.fz*1.3,s,{c:Q.tc,z:Q.fz,a:Q.ha==='c'?'middle':Q.ha==='r'?'end':'start',nh:1}); }); X+=d.cw[j]; if (!i) x.hp.push([X,a[1],'c'+j]); if (!i&&j<r.length-1) x.L([X,a[1]],[X,a[1]+H],z,false); }); y+=rh[i]; if (i<rh.length-1) x.L([a[0],y],[a[0]+W,y],z,false); }); };
+DR.callout=x=>{ const {Q,P:[a,b]}=x, l=say(x), w=Math.max(...l.map(t=>tw(t,Q.fz,Q.tb,Q.ti)))+20, h=l.length*Q.fz*1.3+16, X=b[0], Y=b[1]-h, r=6, B=[X,Y,X+w,Y+h], side=a[1]>B[3]?'b':a[1]<B[1]?'t':a[0]<X?'l':a[0]>X+w?'r':'', cl=(v,p,q)=>Math.max(p,Math.min(q,v)), g=8;
+  const mx=cl(a[0],X+r+g,X+w-r-g), my=cl(a[1],Y+r+Math.min(g,h/4),Y+h-r-Math.min(g,h/4)), gy=Math.min(g,h/4), A=`L${a[0]} ${a[1]}`; x.PA(`M${X+r} ${Y}${side==='t'?`H${mx-g}${A}L${mx+g} ${Y}`:''}H${X+w-r}q${r} 0 ${r} ${r}${side==='r'?`V${my-gy}${A}L${X+w} ${my+gy}`:''}V${Y+h-r}q0 ${r} ${-r} ${r}${side==='b'?`H${mx+g}${A}L${mx-g} ${Y+h}`:''}H${X+r}q${-r} 0 ${-r} ${-r}${side==='l'?`V${my+gy}${A}L${X} ${my-gy}`:''}V${Y+r}q0 ${-r} ${r} ${-r}Z`,Q.bd?`stroke="${Q.bdc}" stroke-width="2" stroke-linejoin="round"`:'stroke="none"',true,Q.bg?fa(Q.bc,Q.bo):'transparent');
+  l.forEach((t,i)=>x.TX(X+10,Y+8+Q.fz+i*Q.fz*1.3,t,{c:Q.tc,z:Q.fz,b:Q.tb,i:Q.ti,nh:1})); };
+DR.comment=x=>{ const {Q,P:[a]}=x, l=say(x), w=Math.max(...l.map(t=>tw(t,Q.fz,Q.tb,Q.ti)))+24, h=l.length*Q.fz*1.3+18, r=Math.min(16,h/2), X=a[0], Y=a[1]-h; x.PA(`M${X} ${a[1]}V${Y+r}q0 ${-r} ${r} ${-r}H${X+w-r}q${r} 0 ${r} ${r}V${a[1]-r}q0 ${r} ${-r} ${r}Z`,Q.bd?`stroke="${Q.bdc}"`:'stroke="none"',true,Q.bg?fa(Q.bc,Q.bo):'transparent'); l.forEach((t,i)=>x.TX(X+12,Y+9+Q.fz+i*Q.fz*1.3,t,{c:Q.tc,z:Q.fz,b:Q.tb,i:Q.ti,nh:1})); };
+DR.plabel=x=>{ const {Q,P:[a]}=x, t=x.fp(x.d.pts[0].p), w=tw(t,Q.fz,Q.tb,Q.ti)+18, h=Q.fz*1.3+8, X=a[0]+8, Y=a[1]-h-14; x.PA(`M${a[0]} ${a[1]}L${X} ${Y+h-4}V${Y+3}q0 -3 3 -3H${X+w-3}q3 0 3 3V${Y+h-3}q0 3 -3 3H${X+14}Z`,Q.bd?`stroke="${Q.bdc}"`:'stroke="none"',true,Q.bg?fa(Q.bc,Q.bo):'transparent'); x.TX(X+9,Y+3+Q.fz,t,{c:Q.tc,z:Q.fz,b:Q.tb,i:Q.ti,nh:1}); };
+DR.signpost=x=>{ const {Q,P:[a,b]}=x, up=b[1]<=a[1], l=say(x), h=l.length*Q.fz*1.3+12; x.L(a,[a[0],b[1]],stk('#787b86',1,0)); x.BX(a[0],up?b[1]-h:b[1],l,{a:'middle',bg:'#131722',bd:'#434651',c:Q.tc,z:Q.fz,b:Q.tb,i:Q.ti,hit:1}); if (Q.em){ x.O.push(`<circle cx="${a[0]}" cy="${a[1]}" r="13" fill="${Q.c}"/>`); x.TX(a[0],a[1]+5,Q.ej,{z:15,a:'middle',c:'#fff',nh:1}); x.hit.push(`<circle class="hitf" cx="${a[0]}" cy="${a[1]}" r="13"/>`); } x.hp=[[...a,0],[a[0],b[1],1]]; };
+DR.flag=x=>{ const [a]=x.P; x.L(a,[a[0],a[1]-22],stk('#787b86',1.5,0)); x.PA(`M${a[0]} ${a[1]-22}h18l-4 5.500l4 5.500h-18z`,'stroke="none"',true,x.Q.c); };
+DR.icon=x=>{ const {Q,P:[a]}=x, r=Q.fz/2; x.TX(a[0],a[1]+Q.fz*.35,Q.ej,{z:Q.fz,a:'middle',c:'#fff',nh:1}); x.hit.push(`<rect class="hitf" x="${a[0]-r}" y="${a[1]-r}" width="${Q.fz}" height="${Q.fz}"/>`); x.hp=[[a[0]+r+4,a[1]+r+4,'z']]; };
+}
+/* ---------- the settings dialog of a drawing: Style, Text, Coordinates, Visibility ---------- */
+const TXTY = d => TOOLS[d.type].tx, hasTxt = d => !!fldOf(d.type).txt;
+function openDraw(d){
+  const s=act(), tf=s?s.cfg.tf:'1D', g=gOf(d.type), day=/^1[DWM]$/.test(tf), few=d.pts.length<=12&&d.type!=='bars', noP=['vline','frvp','avp','avwap','regression'].includes(d.type), noT=d.type==='hline', nm=(d.type==='long'||d.type==='short')?['Entry','Target','Stop']:null;
+  const co=few?d.pts.map((p,i)=>[nm?nm[i]:d.pts.length>1?'Point '+(i+1):'Point',[fRow('',...(noP?[]:[['zp'+i,'Price',+p.p.toPrecision(12),-1e15,1e15,0]]),...(noT||(nm&&i===2)?[]:[['zt'+i,(nm&&i===1)?'End':'Date',day?p.t-((p.t%86400)+86400)%86400:Math.round(p.t/60)*60,day?'day':'min']]))],'Coordinates']):[];
+  const vi=[['Show on timeframes',TFN.map(t=>['zv'+t,TF_NAME[t],!(d.vis||[]).includes(t)]),'Visibility']];
+  const G=[...g,...co.filter(x=>x[1][0].f.length),...vi], cur=Object.assign({},dP(d),Object.fromEntries(flds(co).map(f=>[f[0],f[2]])),Object.fromEntries(vi[0][1].map(f=>[f[0],f[2]]))), def=Object.assign({},cur,dP({type:d.type}),hasTxt(d)?{txt:dP(d).txt}:{},Object.fromEntries(TFN.map(t=>['zv'+t,true])));
+  openForm(TOOLS[d.type].name, G, cur, def, v=>{ const x=dGet(d.id); if (!x) return; dPush(); dSet(x,v);
+    if (few) x.pts=x.pts.map((p,i)=>({t:'zt'+i in v&&isFinite(v['zt'+i])&&v['zt'+i]!==cur['zt'+i]?v['zt'+i]:p.t, p:'zp'+i in v&&String(v['zp'+i]).trim()!==''&&isFinite(v['zp'+i])&&+v['zp'+i]!==cur['zp'+i]?+v['zp'+i]:p.p}));
+    const h=TFN.filter(t=>!v['zv'+t]); if (h.length) x.vis=h; else delete x.vis; dChanged(); },
+    v=>{ const o=ownOf(g,v); delete o.txt; DT.def=Object.assign({},DT.def,{[d.type]:o}); saveDT(); });
+}
+/* colors of the quick palette: grays, ten hues, their tints and shades */
+const PALC=(()=>{ const H=['#f23645','#ff9800','#ffeb3b','#4caf50','#089981','#00bcd4','#2962ff','#673ab7','#9c27b0','#e91e63'], mix=(c,w,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(c.slice(i,i+2),16)*(1-k)+w*k).toString(16).padStart(2,'0')).join(''); return [...['#ffffff','#dbdbdb','#b8b8b8','#9c9c9c','#808080','#636363','#4a4a4a','#2e2e2e','#0f0f0f','#000000'],...H,...H.map(c=>mix(c,255,.75)),...H.map(c=>mix(c,255,.5)),...H.map(c=>mix(c,255,.25)),...H.map(c=>mix(c,0,.25)),...H.map(c=>mix(c,0,.55))]; })();
+
 class DrawLayer {
   constructor(scr){
-    this.s=scr; this.pend=null; this.sig=''; this.raf=0;
-    const svg=this.svg=document.createElementNS('http://www.w3.org/2000/svg','svg'); svg.setAttribute('class','dl');
-    scr.el.insertBefore(svg, scr.q('.legend'));
-    const bar=this.bar=document.createElement('div'); bar.className='dsel'; bar.hidden=true; scr.el.appendChild(bar);
+    this.s=scr; this.pend=null; this.sig=''; this.raf=0; this.ruler=null; this.box=null;
+    const mk=c=>{ const v=document.createElementNS('http://www.w3.org/2000/svg','svg'); v.setAttribute('class',c); return v; };
+    const svg=this.svg=mk('dl'), ax=this.axs=mk('dlx'); scr.el.insertBefore(svg, scr.q('.legend')); scr.el.insertBefore(ax, scr.q('.legend'));
+    const div=c=>{ const v=document.createElement('div'); v.className=c; v.hidden=true; v.addEventListener('pointerdown', e=>e.stopPropagation()); scr.el.appendChild(v); return v; };
+    this.bar=div('dsel'); this.pop=div('dpop'); this.hint=div('dhint');
     svg.addEventListener('pointerdown', e=>this.down(e));
-    svg.addEventListener('dblclick', e=>{ const g=e.target.closest('g[data-id]'), d=g&&dGet(g.dataset.id); if (d&&FTYPES[d.type]) openFib(d); });
+    svg.addEventListener('dblclick', e=>{ const g=e.target.closest('g[data-id]'), d=g&&dGet(g.dataset.id); if (!d||DT.tool!=='cursor') return; e.preventDefault(); if (d.type==='table') this.cell(d,e.target.dataset.cell); else if (TXTY(d)) this.edit(d); else openDraw(d); });
     svg.addEventListener('pointermove', e=>this.move(e));
     svg.addEventListener('pointerup', e=>this.up(e));
-    bar.addEventListener('pointerdown', e=>e.stopPropagation());
-    bar.addEventListener('click', e=>this.barClick(e));
+    svg.addEventListener('pointercancel', ()=>{ this.drag=false; });
+    this.bar.addEventListener('click', e=>this.barClick(e)); this.pop.addEventListener('click', e=>this.popClick(e)); this.pop.addEventListener('input', e=>this.popInput(e));
+    this.hint.addEventListener('click', e=>{ const b=e.target.closest('button'); if (!b) return; if (b.dataset.h==='done') this.done(); else setTool('cursor'); });
+    scr.el.addEventListener('pointerdown', e=>{ if (e.shiftKey&&DT.tool==='cursor'&&e.button===0&&e.target.closest('.chart')&&this.ok()){ const [x,y]=this.pos(e); if (x<this.W&&y<this.H){ setTool('ruler'); this.down(e); } } else if (this.ruler&&!this.pend){ this.ruler=null; this.render(); } }, true);
     const loop=()=>{ this.raf=requestAnimationFrame(loop); this.check(); }; loop();
   }
-  destroy(){ cancelAnimationFrame(this.raf); }
+  destroy(){ cancelAnimationFrame(this.raf); clearTimeout(this.s.vpT); }
   ok(){ const s=this.s; return s.chart && s.ser.c && s.bars.length && s.tn; }
   dims(){ const s=this.s; let w=0,h=0; try{ w=s.chart.timeScale().width(); const p=s.chart.panes()[0]; h=p.getHeight?p.getHeight():p.getHTMLElement().clientHeight; }catch(e){} return {w,h}; }
   check(){
-    if (!this.ok()) { if(this.sig){ this.sig=''; this.svg.innerHTML=''; this.bar.hidden=true; } return; }
+    if (!this.ok()) { if(this.sig){ this.sig=''; this.svg.innerHTML=this.axs.innerHTML=''; this.bar.hidden=this.pop.hidden=true; } return; }
+    if (this.s.curC!==this.s.chart) syncCur();
     const s=this.s, b=s.bars, ref=b[b.length-1].close, {w,h}=this.dims(); let vr=null; try{ vr=s.chart.timeScale().getVisibleLogicalRange(); }catch(e){}
-    const sig=[S.sym,b.length,vr&&vr.from.toFixed(3),vr&&vr.to.toFixed(3),s.ser.c.priceToCoordinate(ref),s.ser.c.priceToCoordinate(ref*1.2),w,h].join('|');
+    const sig=[S.sym,b.length,ref,vr&&vr.from.toFixed(3),vr&&vr.to.toFixed(3),s.ser.c.priceToCoordinate(ref),s.ser.c.priceToCoordinate(ref*1.2),w,h].join('|');
     if (sig!==this.sig){ this.sig=sig; this.render(); }
   }
   /* time <-> logical index */
@@ -2023,266 +2444,307 @@ class DrawLayer {
   l2t(l){ const a=this.s.tn, n=a.length, st=this.s.tstep; if(l<=0) return Math.round(a[0]+l*st); if(l>=n-1) return Math.round(a[n-1]+(l-n+1)*st);
     const i=Math.floor(l); return Math.round(a[i]+(l-i)*(a[i+1]-a[i])); }
   xy(pt){ const s=this.s; const x=this.lx(this.t2l(pt.t)); const y=s.ser.c.priceToCoordinate(pt.p); return [x==null?NaN:x, y==null?NaN:y]; }
-  fromXY(x,y,mag){ const s=this.s; let l=s.chart.timeScale().coordinateToLogical(x); if(l==null) l=0; l=Math.round(l);
-    let p=s.ser.c.coordinateToPrice(y);
-    if ((mag ?? DT.magnet) && s.bars[l]){ const b=s.bars[l]; let best=null, bd=1e9; for(const v of [b.open,b.high,b.low,b.close]){ const d=Math.abs(s.ser.c.priceToCoordinate(v)-y); if(d<bd){ bd=d; best=v; } } if(bd<60) p=best; }
+  /* the point under the pointer: whole bars; the magnet takes open, high, low, close */
+  fromXY(x,y,e){ const s=this.s; let l=s.chart.timeScale().coordinateToLogical(x); if(l==null) l=0; l=Math.round(l);
+    let p=s.ser.c.coordinateToPrice(y), m=DT.mag; if (e&&(e.ctrlKey||e.metaKey)) m=m?0:2;
+    if (m && s.bars[l]){ const b=s.bars[l]; let best=null, bd=1e9; for(const v of [b.open,b.high,b.low,b.close]){ const d=Math.abs(s.ser.c.priceToCoordinate(v)-y); if(d<bd){ bd=d; best=v; } } if(m===2||bd<30) p=best; }
     return {t:this.l2t(l), p:+p}; }
+  raw(x,y){ const l=this.xl(x); return {t:this.l2t(l), p:+this.s.ser.c.coordinateToPrice(y)}; }
+  xl(x){ const ts=this.s.chart.timeScale(), a=ts.logicalToCoordinate(0), b=ts.logicalToCoordinate(1); return (x-a)/((b-a)||1); }
   lx(l){ /* logicalToCoordinate only handles whole bars */ const ts=this.s.chart.timeScale(), f=Math.floor(l), a=ts.logicalToCoordinate(f); if (a==null || l===f) return a; const b=ts.logicalToCoordinate(f+1); return b==null ? a : a+(b-a)*(l-f); }
   pos(e){ const r=this.svg.getBoundingClientRect(); return [e.clientX-r.left, e.clientY-r.top]; }
   fp(p){ const k=this.s.prec??2; return (+p).toFixed(k); }
 
   /* ---------- rendering ---------- */
   render(){
-    if (!this.ok() || DT.hide){ this.svg.innerHTML=''; this.bar.hidden=true; return; }
-    const {w,h}=this.dims(); this.W=w; this.H=h;
+    if (!this.ok()){ this.svg.innerHTML=this.axs.innerHTML=''; this.bar.hidden=this.pop.hidden=true; return; }
+    const {w,h}=this.dims(), tf=this.s.cfg.tf; this.W=w; this.H=h; this.ay=[]; this.at=[];
     this.svg.setAttribute('width',w); this.svg.setAttribute('height',h); this.svg.style.width=w+'px'; this.svg.style.height=h+'px';
-    const items=dlist().slice(); if (this.pend) items.push(this.pend);
-    let out=''; for (const d of items){ try{ out+=this.one(d); }catch(e){} }
-    this.svg.innerHTML=out;
+    const items=DT.hide?[]:dlist().filter(d=>!d.off&&!(d.vis&&d.vis.includes(tf))); if (this.pend){ const P=this.pend.pts, a=P[P.length-1], b=P[P.length-2]; /* the next point is not drawn until the pointer moves (a finger never does) */ items.push(P.length>2&&a.t===b.t&&a.p===b.p?{...this.pend,pts:P.slice(0,-1)}:this.pend); } if (this.ruler) items.push(this.ruler);
+    let out=''; for (const d of items){ try{ out+=this.one(d); }catch(e){ if (!this.warned){ this.warned=true; console.warn('drawing',d.type,e); } } }
+    if (this.box){ const [a,b]=this.box; out+=`<rect x="${Math.min(a[0],b[0])}" y="${Math.min(a[1],b[1])}" width="${Math.abs(b[0]-a[0])}" height="${Math.abs(b[1]-a[1])}" fill="#2962ff22" stroke="#2962ff"/>`; }
+    this.svg.innerHTML=out; this.axis();
     this.svg.classList.toggle('drawing', DT.tool!=='cursor');
-    this.showBar();
+    this.showBar(); this.showHint();
+  }
+  /* labels on the price and time scales */
+  axis(){
+    let o='', psw=0, tsh=0; const s=this.s, W=this.W, H=this.H, EH=s.el.clientHeight; try{ psw=s.chart.priceScale('right').width(); tsh=s.chart.timeScale().height(); }catch(e){}
+    const seen=new Set(), ink=c=>{ const v=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)); return v[0]*.3+v[1]*.59+v[2]*.11>165?'#000':'#fff'; };
+    for (const [p,c,t] of this.ay){ const y=s.ser.c.priceToCoordinate(p); if (y==null||y<0||y>H||!psw) continue; const k=Math.round(y)+c; if (seen.has(k)) continue; seen.add(k); o+=`<rect x="${W+1}" y="${y-9}" width="${psw-2}" height="18" rx="2" fill="${c}"/><text x="${W+6}" y="${y+4}" fill="${t||ink(c)}" font-size="12">${this.fp(p)}</text>`; }
+    for (const [t,c] of this.at){ const x=this.lx(this.t2l(t)); if (x==null||x<0||x>W||!tsh) continue; const k='t'+Math.round(x); if (seen.has(k)) continue; seen.add(k); const l=dDate(t,s.cfg.tf), w=tw(l,12)+12, X=Math.max(0,Math.min(W-w,x-w/2)); o+=`<rect x="${X}" y="${EH-tsh+2}" width="${w}" height="20" rx="2" fill="${c}"/><text x="${X+w/2}" y="${EH-tsh+16}" fill="${ink(c)}" font-size="12" text-anchor="middle">${l}</text>`; }
+    this.axs.innerHTML=o;
   }
   one(d){
     const P=d.pts.map(p=>this.xy(p)); if (P.some(p=>isNaN(p[0])||isNaN(p[1]))) return '';
-    const c=d.c||DCOL[0], w=d.w||1, st=`stroke="${c}" stroke-width="${w}"${d.d?' stroke-dasharray="6 4"':''} fill="none"`;
-    const W=this.W, H=this.H, T=TOOLS[d.type]||{}, sel=DT.sel===d.id, o=[], hit=[];
-    const L=(x1,y1,x2,y2,s=st,h=true)=>{ o.push(`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${s}/>`); if(h) hit.push(`<line class="hit" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`); };
-    const PA=(dd,s=st,h=true,fill)=>{ o.push(`<path d="${dd}" ${s}${fill?` style="fill:${fill}"`:''}/>`); if(h) hit.push(`<path class="${fill?'hitf':'hit'}" d="${dd}"/>`); };
-    const TX=(x,y,t,col=c,anc='start',sz=11,bg=true)=>{ o.push(`<text x="${x}" y="${y}" fill="${col}" font-size="${sz}" text-anchor="${anc}"${bg?' class="lbl"':''}>${esc(t)}</text>`); };
-    const ext=(a,b,back)=>{ const dx=b[0]-a[0], dy=b[1]-a[1], n=Math.hypot(dx,dy)||1, k=(W+H)*3/n; return [back?[a[0]-dx*k,a[1]-dy*k]:a, [b[0]+dx*k,b[1]+dy*k]]; };
-    const [a,b,e]=P, pend=!!d.pend, want=T.n||0;
-    if (pend && want>2 && P.length<want){ PA('M'+P.map(p=>p.join(' ')).join('L'), st+' stroke-dasharray="4 4"', false); }
-    else switch(d.type){
-      case 'trend': L(...a,...b); break;
-      case 'ray': { const [p,q]=ext(a,b); L(...p,...q); break; }
-      case 'ext': { const [p,q]=ext(a,b,true); L(...p,...q); break; }
-      case 'arrow': { L(...a,...b); const an=Math.atan2(b[1]-a[1],b[0]-a[0]), s=8+w*2; PA(`M${b[0]-s*Math.cos(an-.45)} ${b[1]-s*Math.sin(an-.45)}L${b[0]} ${b[1]}L${b[0]-s*Math.cos(an+.45)} ${b[1]-s*Math.sin(an+.45)}`, st, false); break; }
-      case 'hline': L(0,a[1],W,a[1]); TX(W-4,a[1]-4,this.fp(d.pts[0].p),c,'end'); break;
-      case 'hray': L(a[0],a[1],W*4,a[1]); TX(a[0]+4,a[1]-4,this.fp(d.pts[0].p)); break;
-      case 'vline': L(a[0],0,a[0],H); break;
-      case 'cross': L(0,a[1],W,a[1]); L(a[0],0,a[0],H); TX(W-4,a[1]-4,this.fp(d.pts[0].p),c,'end'); break;
-      case 'channel': { const k=(b[0]-a[0])?(b[1]-a[1])/(b[0]-a[0]):0, off=e[1]-(a[1]+k*(e[0]-a[0]));
-        PA(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}L${b[0]} ${b[1]+off}L${a[0]} ${a[1]+off}Z`, 'stroke="none"', false, fa(c,'18'));
-        L(...a,...b); L(a[0],a[1]+off,b[0],b[1]+off); L(a[0],a[1]+off/2,b[0],b[1]+off/2,`stroke="${c}" stroke-width="1" stroke-dasharray="4 4" opacity=".7"`,false); P[2]=[e[0],a[1]+k*(e[0]-a[0])+off]; break; }
-      case 'regression': { const r=this.regr(d); if(!r) break; const ts=this.s.chart.timeScale(), x0=this.lx(r.i0), x1=this.lx(r.i1), y=v=>this.s.ser.c.priceToCoordinate(v);
-        const yc0=y(r.c0), yc1=y(r.c1), yu0=y(r.c0+2*r.sd), yu1=y(r.c1+2*r.sd), yl0=y(r.c0-2*r.sd), yl1=y(r.c1-2*r.sd);
-        PA(`M${x0} ${yu0}L${x1} ${yu1}L${x1} ${yl1}L${x0} ${yl0}Z`, 'stroke="none"', false, fa(c,'14'));
-        L(x0,yc0,x1,yc1,`stroke="${c}" stroke-width="${w}" stroke-dasharray="6 4"`); L(x0,yu0,x1,yu1); L(x0,yl0,x1,yl1);
-        P[0]=[x0,yc0]; P[1]=[x1,yc1]; break; }
-      case 'pitchfork': { const m=[(b[0]+e[0])/2,(b[1]+e[1])/2], dx=m[0]-a[0], dy=m[1]-a[1], n=Math.hypot(dx,dy)||1, k=(W+H)*3/n;
-        L(...a,m[0]+dx*k,m[1]+dy*k); L(...b,b[0]+dx*k,b[1]+dy*k); L(...e,e[0]+dx*k,e[1]+dy*k); L(...b,...e);
-        PA(`M${b[0]} ${b[1]}L${b[0]+dx*k} ${b[1]+dy*k}L${e[0]+dx*k} ${e[1]+dy*k}L${e[0]} ${e[1]}Z`,'stroke="none"',false,fa(c,'12')); break; }
-      case 'fib': case 'fibext': {
-        const Q=fibP(d), p0=d.pts[0].p, p1=d.pts[1].p, isX=d.type==='fibext', p2=isX?d.pts[2].p:0, lg=Q.log&&(this.s.cfg.logs||{}).main&&p0>0&&p1>0&&(!isX||p2>0), f=lg?Math.log:x=>x, inv=lg?Math.exp:x=>x;
-        const [A,B]=Q.rev?[p1,p0]:[p0,p1], price = isX ? l=>inv(f(p2)+(f(B)-f(A))*l) : l=>inv(f(B)+(f(A)-f(B))*l), log=(this.s.cfg.logs||{}).main;
-        const x0 = Q.exl ? 0 : isX ? Math.min(b[0],e[0]) : Math.min(a[0],b[0]), x1 = Q.exr ? W : isX ? Math.max(b[0],e[0]) : Math.max(a[0],b[0]);
-        let prev=null;
-        for (const [l,col] of fibLv(Q,FLV.length)){ const v=price(l); if (log&&v<=0) break; const yy=this.s.ser.c.priceToCoordinate(v); if (yy==null||!isFinite(yy)) continue;
-          if (Q.bg&&prev!=null) PA(`M${x0} ${prev}L${x1} ${prev}L${x1} ${yy}L${x0} ${yy}Z`,'stroke="none"',false,fa(col,Math.round(Q.bo*2.55).toString(16).padStart(2,'0')));
-          L(x0,yy,x1,yy,`stroke="${col}" stroke-width="${w}"${d.d?' stroke-dasharray="6 4"':''}`); prev=yy;
-          const nm=Q.lt==='n'?'':Q.lt==='p'?+(l*100).toFixed(2)+'%':String(l), t=nm+(Q.pr?(nm?` (${this.fp(v)})`:this.fp(v)):''); if (!t) continue;
-          /* labels stay on the screen when the drawing starts outside of it */
-          const vl=Math.max(0,x0), vr=Math.min(W,x1); if (vr<0||vl>W) continue;
-          if (Q.lp==='c') TX((vl+vr)/2,yy-4,t,col,'middle'); else if (Q.lp==='r') vr>W-110?TX(vr-4,yy-4,t,col,'end'):TX(vr+4,yy+4,t,col); else vl<110?TX(vl+4,yy-4,t,col):TX(vl-4,yy+4,t,col,'end'); }
-        if (Q.tl){ const z=`stroke="${Q.tc}" stroke-width="1" stroke-dasharray="6 6"`; L(...a,...b,z,false); if (isX) L(...b,...e,z,false); hit.push(`<line class="hit" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`); }
-        break; }
-      case 'fibtime': { const Q=fibP(d), l0=this.t2l(d.pts[0].t), l1=this.t2l(d.pts[1].t);
-        fibLv(Q,FTM.length).forEach(([k,col])=>{ const x=this.lx(l0+(l1-l0)*k); if(x==null) return; L(x,0,x,H,`stroke="${col}" stroke-width="${w}"`); if (Q.lb) TX(x+3,H-6,String(k),col); });
-        if (Q.tl) L(...a,...b,`stroke="${Q.tc}" stroke-width="1" stroke-dasharray="6 6"`); break; }
-      case 'fibfan': { const Q=fibP(d), [O,E]=Q.rev?[b,a]:[a,b], dx=E[0]-O[0], dy=E[1]-O[1], rays=[];
-        const pl=fibLv(Q,FFN.length), tl=fibLv(Q,FFN.length,'t');
-        pl.forEach(([l,col])=>rays.push([[E[0],O[1]+dy*l],col,l,0])); tl.forEach(([l,col])=>rays.push([[O[0]+dx*l,E[1]],col,l,1]));
-        if (Q.grid){ const z='stroke="#787b86" stroke-width="1" opacity=".5"'; pl.forEach(([l])=>L(O[0],O[1]+dy*l,E[0],O[1]+dy*l,z,false)); tl.forEach(([l])=>L(O[0]+dx*l,O[1],O[0]+dx*l,E[1],z,false)); }
-        if (Q.bg) for (const k of [0,1]){ const g=rays.filter(y=>y[3]===k); for(let i=1;i<g.length;i++){ const u=ext(O,g[i-1][0])[1], v=ext(O,g[i][0])[1]; PA(`M${O[0]} ${O[1]}L${u[0]} ${u[1]}L${v[0]} ${v[1]}Z`,'stroke="none"',false,fa(g[i][1],Math.round(Q.bo*2.55).toString(16).padStart(2,'0'))); } }
-        rays.forEach(([q,col,l,k])=>{ if (q[0]===O[0]&&q[1]===O[1]) return; L(...O,...ext(O,q)[1],`stroke="${col}" stroke-width="${w}"`); if (Q.lb) k?TX(q[0],O[1]+(dy<0?14:-6),String(l),col,'middle'):TX(O[0]+(dx<0?6:-6),q[1]+4,String(l),col,dx<0?'start':'end'); });
-        if (Q.tl) L(...a,...b,`stroke="${Q.tc}" stroke-width="1" stroke-dasharray="6 6"`); break; }
-      case 'gannfan': { const dx=b[0]-a[0], dy=b[1]-a[1];
-        GANN.forEach(([r,t],i)=>{ const q=r>=1?[a[0]+dx/r,a[1]+dy]:[a[0]+dx,a[1]+dy*r]; const [,z]=ext(a,q); const col=r===1?c:[FC.o,FC.t,FC.e,FC.c,c,FC.b,FC.p,FC.k,FC.r][i]; L(...a,...z,`stroke="${col}" stroke-width="${w}"`); TX(q[0]+4,q[1]-3,t,col); }); break; }
-      case 'rect': PA(`M${a[0]} ${a[1]}H${b[0]}V${b[1]}H${a[0]}Z`, st, true, fa(c)); break;
-      case 'ellipse': { const cx=(a[0]+b[0])/2, cy=(a[1]+b[1])/2, rx=Math.abs(b[0]-a[0])/2, ry=Math.abs(b[1]-a[1])/2;
-        o.push(`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" ${st} style="fill:${fa(c)}"/>`); hit.push(`<ellipse class="hitf" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`); break; }
-      case 'triangle': PA(`M${a[0]} ${a[1]}L${b[0]} ${b[1]}L${e[0]} ${e[1]}Z`, st, true, fa(c)); break;
-      case 'brush': if (P.length>1) PA('M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'), st+' stroke-linecap="round" stroke-linejoin="round"'); break;
-      case 'text': { const sz=[0,14,18,24][w]||14, lines=String(d.txt||'Text').split('\n');
-        lines.forEach((t,i)=>TX(a[0],a[1]+i*sz*1.25,t,c,'start',sz));
-        const tw=Math.max(...lines.map(t=>t.length))*sz*.6+6; hit.push(`<rect class="hitf" x="${a[0]-3}" y="${a[1]-sz}" width="${tw}" height="${lines.length*sz*1.25+4}"/>`); break; }
-      case 'plabel': { const t=this.fp(d.pts[0].p), tw=t.length*7+14, x=a[0]+10, y=a[1]-30;
-        L(...a,x,y+10,st,false); PA(`M${x} ${y}h${tw}v20h${-tw}z`, `stroke="${c}" stroke-width="1"`, true, c); TX(x+7,y+14,t,'#fff','start',12,false); break; }
-      case 'pricerange': case 'daterange': case 'measure': {
-        const p0=d.pts[0].p, p1=d.pts[1].p, dp=p1-p0, pc=p0?dp/p0*100:0, up=dp>=0;
-        const col = d.type==='measure' ? (up?'#26a69a':'#ef5350') : c, l0=this.t2l(d.pts[0].t), l1=this.t2l(d.pts[1].t), nb=Math.round(l1-l0);
-        const x0=Math.min(a[0],b[0]), x1=Math.max(a[0],b[0]), y0=Math.min(a[1],b[1]), y1=Math.max(a[1],b[1]), cx=(x0+x1)/2, cy=(y0+y1)/2;
-        PA(`M${x0} ${y0}H${x1}V${y1}H${x0}Z`, 'stroke="none"', true, fa(col,'26'));
-        const s1=`stroke="${col}" stroke-width="${w}"`, hd=7, lab=[];
-        if (d.type!=='daterange'){ L(cx,a[1],cx,b[1],s1,false); const dir=b[1]<a[1]?1:-1; PA(`M${cx-hd} ${b[1]+dir*hd}L${cx} ${b[1]}L${cx+hd} ${b[1]+dir*hd}`, s1, false);
-          lab.push(`${dp>=0?'+':''}${this.fp(dp)} (${pc>=0?'+':''}${pc.toFixed(2)}%)`); }
-        if (d.type!=='pricerange'){ L(a[0],cy,b[0],cy,s1,false); const dir=b[0]<a[0]?1:-1; PA(`M${b[0]+dir*hd} ${cy-hd}L${b[0]} ${cy}L${b[0]+dir*hd} ${cy+hd}`, s1, false);
-          lab.push(`${nb} bars, ${fmtDur(Math.abs(d.pts[1].t-d.pts[0].t))}`); }
-        const ly = d.type==='daterange' ? y1+16 : (b[1]<a[1] ? y0-8-(lab.length-1)*14 : y1+16);
-        lab.forEach((t,i)=>TX(cx,ly+i*14,t,'#fff','middle',11)); break; }
-      case 'long': case 'short': {
-        const en=d.pts[0].p, tg=d.pts[1].p, sp=d.pts[2]?d.pts[2].p:en-(tg-en)/2, ys=this.s.ser.c.priceToCoordinate(sp);
-        const x0=a[0], x1=Math.max(b[0],a[0]+20), pct=v=>((v-en)/en*100);
-        PA(`M${x0} ${a[1]}H${x1}V${b[1]}H${x0}Z`, 'stroke="none"', true, '#26a69a33');
-        PA(`M${x0} ${a[1]}H${x1}V${ys}H${x0}Z`, 'stroke="none"', true, '#ef535033');
-        L(x0,a[1],x1,a[1],`stroke="#9aa4b1" stroke-width="1"`,false);
-        const rr=Math.abs(tg-en)/(Math.abs(en-sp)||1), cx=(x0+x1)/2, tUp=b[1]<a[1];
-        TX(cx,b[1]+(tUp?-6:14),`Target ${this.fp(tg)} (${pct(tg)>=0?'+':''}${pct(tg).toFixed(2)}%)`,'#26a69a','middle');
-        TX(cx,ys+(ys>a[1]?14:-6),`Stop ${this.fp(sp)} (${pct(sp)>=0?'+':''}${pct(sp).toFixed(2)}%)`,'#ef5350','middle');
-        TX(cx,a[1]+(tUp?14:-6),`${d.type==='long'?'Long':'Short'} ${this.fp(en)} · R/R ${rr.toFixed(2)}`,'#d7dde4','middle');
-        P[2]=[b[0],ys]; break; }
-    }
-    let hs='';
-    if (sel && !pend){ const hp = d.type==='brush' ? [P[0],P[P.length-1]] : d.type==='hline'||d.type==='cross' ? [[d.type==='hline'?Math.min(W-30,Math.max(30,a[0])):a[0],a[1]]] : d.type==='vline' ? [[a[0],H/2]] : P;
-      hs = hp.map((p,i)=>`<circle class="hd" data-h="${d.type==='brush'&&i?P.length-1:i}" cx="${p[0]}" cy="${p[1]}" r="5" stroke="${c}"/>`).join(''); }
-    return `<g data-id="${esc(d.id||'p')}"${sel?' class="sel"':''}>${o.join('')}${pend?'':hit.join('')}${hs}</g>`;
+    const T=TOOLS[d.type], Q=dP(d), W=this.W, H=this.H, O=[], hit=[], sel=DT.sel===d.id&&!d.pend, st=Q.c?stk(Q.c,Q.w||1,Q.ls||0):'', far=2*(W+H), dl=this;
+    const n1=v=>+(+v).toFixed(2);
+    const x={d,P,Q,W,H,O,hit,sel,st,dl,s:this.s,pend:!!d.pend,id:(d.id||'p')+this.s.i,hp:null,fp:p=>this.fp(p),
+      ay:(p,c,t)=>this.ay.push([p,c,t]), at:(t,c)=>this.at.push([t,c]),
+      /* y of the line a-b at X */
+      on:(a,b,X)=>b[0]===a[0]?a[1]:a[1]+(b[1]-a[1])*(X-a[0])/(b[0]-a[0]),
+      ext(a,b,back){ const dx=b[0]-a[0], dy=b[1]-a[1], n=Math.hypot(dx,dy); if (!n) return [a,b]; const k=(Math.abs(a[0])+Math.abs(a[1])+Math.abs(b[0])+Math.abs(b[1])+far)/n; return [back?[a[0]-dx*k,a[1]-dy*k]:a,[b[0]+dx*k,b[1]+dy*k]]; },
+      XT(a,b,l,r){ return [l?x.ext(b,a)[1]:a, r?x.ext(a,b)[1]:b]; },
+      L(a,b,s=st,h=true){ const v=`x1="${n1(a[0])}" y1="${n1(a[1])}" x2="${n1(b[0])}" y2="${n1(b[1])}"`; O.push(`<line ${v} ${s}/>`); if (h) hit.push(`<line class="hit" ${v}/>`); },
+      PA(p,s=st,h=true,f){ O.push(`<path d="${p}" ${s}${f?` style="fill:${f}"`:''}/>`); if (h) hit.push(`<path class="${f?'hitf':'hit'}" d="${p}"/>`); },
+      TX(X,y,t,o={}){ const z=o.z||12; O.push(`<text x="${n1(X)}" y="${n1(y)}" fill="${o.c||Q.c||'#fff'}" font-size="${z}" text-anchor="${o.a||'start'}"${o.b?' font-weight="600"':''}${o.i?' font-style="italic"':''}>${esc(t)}</text>`); if (o.hit){ const w=tw(t,z,o.b,o.i), X0=o.a==='middle'?X-w/2:o.a==='end'?X-w:X; hit.push(`<rect class="hitf" x="${X0}" y="${y-z}" width="${w}" height="${z*1.3}"/>`); } },
+      /* a label beside a level line; stays on the screen when the drawing starts outside of it */
+      LB(x0,x1,y,t,c){ const l=Math.max(0,x0), r=Math.min(W,x1), z=Q.fz, w=tw(t,z)+10, dy=Q.lv==='t'?-5:Q.lv==='b'?z+3:z*.35; if (r<0||l>W) return; if (Q.lp==='c') x.TX((l+r)/2,y+(Q.lv==='b'?z+3:-5),t,{c,z,a:'middle'}); else if (Q.lp==='r') r+w>W?x.TX(r-4,y+(Q.lv==='b'?z+3:-5),t,{c,z,a:'end'}):x.TX(r+6,y+dy,t,{c,z}); else l-w<0?x.TX(l+4,y+(Q.lv==='b'?z+3:-5),t,{c,z}):x.TX(l-6,y+dy,t,{c,z,a:'end'}); },
+      /* a box with lines of text; h: only when the drawing is selected or under the pointer */
+      BX(X,y,l,o={}){ const z=o.z||12, lh=Math.round(z*1.3), px=o.px??8, py=o.py??6, w=o.w||Math.max(...l.map(t=>tw(t,z,o.b,o.i)))+px*2, h=l.length*lh+py*2-2, x0=o.a==='middle'?X-w/2:o.a==='end'?X-w:X, tx=o.a==='middle'?x0+w/2:x0+px, g=[];
+        if (o.bg||o.bd) g.push(`<rect x="${n1(x0)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}" rx="4" fill="${o.bg?fa(o.bg,o.bo??100):'none'}"${o.bd?` stroke="${o.bd}"`:''}/>`);
+        l.forEach((t,i)=>g.push(`<text x="${n1(tx)}" y="${n1(y+py+z*.95+i*lh)}" fill="${o.c||'#fff'}" font-size="${z}"${o.a==='middle'?' text-anchor="middle"':''}${o.b?' font-weight="600"':''}${o.i?' font-style="italic"':''}>${esc(t)}</text>`));
+        O.push(o.h?`<g class="onh">${g.join('')}</g>`:g.join('')); if (o.hit) hit.push(`<rect class="hitf" x="${n1(x0)}" y="${n1(y)}" width="${n1(w)}" height="${n1(h)}"/>`); return [w,h]; },
+      /* text along a line */
+      LT(a,b){ if (!Q.txt) return; let [p,q]=b[0]<a[0]?[b,a]:[a,b]; const an=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI, l=Q.txt.split('\n'), lh=Q.fz*1.3, at=Q.ha==='l'?p:Q.ha==='r'?q:lerp(p,q,.5), an2=Q.ha==='l'?'start':Q.ha==='r'?'end':'middle', y0=Q.va==='t'?-6-(Q.w||1)/2-(l.length-1)*lh:Q.va==='b'?Q.fz+4:Q.fz*.35-(l.length-1)*lh/2;
+        O.push(`<g transform="translate(${n1(at[0])} ${n1(at[1])}) rotate(${n1(an)})">`+l.map((t,i)=>`<text y="${n1(y0+i*lh)}" fill="${Q.tc}" font-size="${Q.fz}" text-anchor="${an2}"${Q.tb?' font-weight="600"':''}${Q.ti?' font-style="italic"':''}${Q.va==='m'?' class="lbl"':''}>${esc(t)}</text>`).join('')+'</g>'); },
+      /* text inside a box */
+      ST(x0,y0,x1,y1,ha,va){ const l=Q.txt.split('\n'), lh=Q.fz*1.3, h=l.length*lh, X=ha==='l'?x0+4:ha==='r'?x1-4:(x0+x1)/2, y=va==='t'||y1==null?y0:va==='b'?y1-h:(y0+y1-h)/2; l.forEach((t,i)=>x.TX(X,y+Q.fz+i*lh,t,{c:Q.tc,z:Q.fz,b:Q.tb,i:Q.ti,a:ha==='l'?'start':ha==='r'?'end':'middle',hit:1})); },
+      /* text of a channel: above the upper or under the lower line */
+      CT(a,b,A2,B2){ if (!Q.txt) return; const up=(a[1]+b[1])<(A2[1]+B2[1]); if (Q.va==='m') x.LT(lerp(a,A2,.5),lerp(b,B2,.5)); else (Q.va==='t')===up?x.LT(a,b):x.LT(A2,B2); },
+      end(a,b,k){ if (!k||k==='n'||!a||!b) return; const w=Q.w||1; if (k==='o'){ O.push(`<circle cx="${b[0]}" cy="${b[1]}" r="${w+2}" fill="${Q.c}"/>`); return; } const an=Math.atan2(b[1]-a[1],b[0]-a[0]), s=8+w*2.5, p=t=>[b[0]-s*Math.cos(an+t),b[1]-s*Math.sin(an+t)]; if (hyp(a,b)>1) x.PA(PL([p(.55),b,p(-.55)]),stk(Q.c,w,0)+' stroke-linejoin="round" stroke-linecap="round"',false); },
+      stats(a,b){ const [p,q]=d.pts, dp=q.p-p.p, r=[], j=(...t)=>{ const v=t.filter(Boolean).join(' '); if (v) r.push(v); }, k=10**(dl.s.prec??2);
+        j(Q.s_p&&dl.fp(dp),Q.s_c&&`(${(p.p?dp/p.p*100:0).toFixed(2)}%)`,Q.s_k&&Math.round(dp*k).toLocaleString('en-US')); j(Q.s_b&&Math.round(dl.t2l(q.t)-dl.t2l(p.t))+' bars',Q.s_t&&`(${fmtDur(Math.abs(q.t-p.t))})`,Q.s_d&&'distance: '+Math.round(hyp(a,b))+' px'); if (Q.s_a) r.push('∠ '+(-Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI).toFixed(2)+'°');
+        if (!r.length) return; const at=Q.sp==='l'?a:Q.sp==='r'?b:lerp(a,b,.5); x.BX(at[0]+12,at[1]+12,r,{bg:'#363a45',bo:88,h:!Q.sa,hit:Q.sa}); }
+    };
+    if (x.pend && T.n>2 && P.length<T.n && !['xabcd','cypher','hns','abcd','tripat','drives','ewi','ewc','ewt','ewd','ewx','ellipse','rrect'].includes(d.type)) x.PA(PL(P), stk(Q.c||Q.cm||FC.g,Q.w||1,1), false);
+    else DR[d.type](x);
+    let hs=''; const col=FC.b, lk=d.lk||DT.lock;
+    if (!x.pend && d.id){ const hp=x.hp||P.map((p,i)=>[p[0],p[1],i]);
+      if (sel){ const hu=[...new Set(d.pts.slice(0,8).map(p=>p.p))], tu=[...new Set(d.pts.slice(0,8).map(p=>p.t))]; if (!['avp','frvp','vline','avwap','regression'].includes(d.type)) hu.forEach(p=>this.ay.push([p,'#434651'])); if (d.type!=='hline') tu.forEach(t=>this.at.push([t,'#434651'])); }
+      hs=hp.map(p=>`<circle class="hd${lk?' lk':''}" data-h="${p[2]}" cx="${n1(p[0])}" cy="${n1(p[1])}" r="${lk?3.5:5}" stroke="${lk?'#808080':col}"/>`).join(''); }
+    return `<g data-id="${esc(d.id||'p')}" class="${sel?'sel':''}${lk?' lkd':''}"${Q.op<100?` opacity="${Q.op/100}"`:''}>${O.join('')}${x.pend||!d.id?'':hit.join('')}<g class="hds">${hs}</g></g>`;
   }
-  regr(d){ const n=this.s.bars.length; let i0=Math.round(this.t2l(d.pts[0].t)), i1=Math.round(this.t2l(d.pts[1].t)); if(i0>i1) [i0,i1]=[i1,i0];
+  regr(d, f){ const n=this.s.bars.length; let i0=Math.round(this.t2l(d.pts[0].t)), i1=Math.round(this.t2l(d.pts[1].t)), sw=false; if(i0>i1){ [i0,i1]=[i1,i0]; sw=true; }
     i0=Math.max(0,i0); i1=Math.min(n-1,i1); if(i1-i0<2) return null;
-    let sx=0,sy=0,sxy=0,sxx=0,k=0; for(let i=i0;i<=i1;i++){ const v=this.s.bars[i].close; sx+=i; sy+=v; sxy+=i*v; sxx+=i*i; k++; }
-    const bb=(k*sxy-sx*sy)/(k*sxx-sx*sx||1), aa=(sy-bb*sx)/k; let ss=0; for(let i=i0;i<=i1;i++){ const r=this.s.bars[i].close-(aa+bb*i); ss+=r*r; }
-    return {i0,i1,c0:aa+bb*i0,c1:aa+bb*i1,sd:Math.sqrt(ss/k)}; }
+    let sx=0,sy=0,sxy=0,sxx=0,syy=0,k=0; for(let i=i0;i<=i1;i++){ const v=f(this.s.bars[i]), q=i-i0; sx+=q; sy+=v; sxy+=q*v; sxx+=q*q; syy+=v*v; k++; }
+    const bb=(k*sxy-sx*sy)/(k*sxx-sx*sx||1), aa=(sy-bb*sx)/k; let ss=0; for(let i=i0;i<=i1;i++){ const r=f(this.s.bars[i])-(aa+bb*(i-i0)); ss+=r*r; }
+    return {i0,i1,sw,c0:aa,c1:aa+bb*(i1-i0),sd:Math.sqrt(ss/k),r:(k*sxy-sx*sy)/(Math.sqrt((k*sxx-sx*sx)*(k*syy-sy*sy))||1)}; }
 
-  /* ---------- selection toolbar ---------- */
+  /* ---------- toolbar of the selected drawing ---------- */
   showBar(){
-    const d=DT.sel&&dGet(DT.sel); if(!d || !this.s.el.classList.contains('act') || DT.hide){ this.bar.hidden=true; return; }
-    const multi=['fib','fibext','fibfan','gannfan','long','short','measure'].includes(d.type);
-    this.bar.innerHTML = (multi?'':DCOL.map(c=>`<button data-c="${c}" class="sw${(d.c||DCOL[0])===c?' on':''}" style="background:${c}" title="Color"></button>`).join('')+'<i></i>')
-      + [1,2,3].map(k=>`<button data-w="${k}" class="${(d.w||1)===k?'on':''}" title="${d.type==='text'?'Size':'Width'} ${k}">${d.type==='text'?['','S','M','L'][k]:`<svg width="18" height="12"><line x1="2" y1="6" x2="16" y2="6" stroke="currentColor" stroke-width="${k}"/></svg>`}</button>`).join('')
-      + (d.type==='text'?'':`<button data-dash="1" class="${d.d?'on':''}" title="Dashed"><svg width="18" height="12"><line x1="1" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3"/></svg></button>`)
-      + (d.type==='text'?'<button data-edit="1" title="Edit text">✎</button>':'')+(FTYPES[d.type]?'<button data-fs="1" title="Settings" aria-label="Settings">⚙</button>':'')
-      + '<i></i><button data-del="1" title="Delete (Del)">'+ic('M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11')+'</button>';
-    this.bar.hidden=false;
-    this.bar.style.top=Math.max(8,(this.H||200)-48)+'px';
+    const d=DT.sel&&dGet(DT.sel); if(!d || !this.s.el.classList.contains('act') || DT.hide || this.ed){ this.bar.hidden=true; this.pop.hidden=true; this.popK=null; return; }
+    const m=fldOf(d.type), Q=dP(d), key=[d.id,d.type,d.lk,JSON.stringify(d.fs||0)].join('|');
+    if (this.barK!==key){ this.barK=key;
+      const sw=(k,t,g)=>m[k]?`<button data-p="${k}" title="${t}" aria-label="${t}"><span class="swb">${g}<i class="swc" style="background:${Q[k]}"></i></span></button>`:'', ck=m.c?'c':m.cm?'cm':m.cu?'cu':null, wk=m.w?'w':m.wu?'wu':null, sk=m.ls?'ls':m.lsu?'lsu':null, b=(a,t,g)=>`<button ${a} title="${t}" aria-label="${t}">${g}</button>`;
+      this.bar.innerHTML=(ck?sw(ck,'Line color',ic('M4 14l8-9 3 3-8 9-4 1z')):'')+(m.bc?sw('bc','Background color',ic('M4 11l6-6 6 6-5 5a1.500 1.500 0 0 1-2 0zM8 3l2 2')):'')+(m.tc?sw('tc','Text color',ic('M5 5h10M10 5v10')):'')
+        +(wk?`<button data-p="${wk}" title="Width" aria-label="Width">${Q[wk]}px</button>`:'')+(sk?b(`data-p="${sk}"`,'Line style',`<svg width="20" height="12"><line x1="1" y1="6" x2="19" y2="6" stroke="currentColor" stroke-width="2"${dashA(Q[sk],1.5)}/></svg>`):'')+(m.fz&&(TXTY(d)||d.type==='table'||d.type==='icon')?b('data-p="fz"','Size',Q.fz+''):'')+(m.ej?b('data-p="ej"','Emoji',esc(Q.ej)):'')
+        +(hasTxt(d)?b('data-a="txt"',Q.txt?'Edit text':'Add text',ic('M4 5h12M10 5v11')):'')+(d.type==='table'?b('data-a="row"','Add a row',ic('M3 4h14v7H3zM10 14v5M7.500 16.500h5'))+b('data-a="col"','Add a column',ic('M3 3h7v14H3zM14 7v6M11 10h6'))+b('data-a="row-"','Delete the last row',ic('M3 4h14v7H3zM7.500 16h5'))+b('data-a="col-"','Delete the last column',ic('M3 3h7v14H3zM12 10h5')):'')
+        +'<i></i>'+b('data-a="set"','Settings',ic('M10 3v2M10 15v2M3 10h2M15 10h2M5 5l1.500 1.500M13.500 13.500L15 15M15 5l-1.500 1.500M6.500 13.500L5 15',`<circle cx="10" cy="10" r="3"/>`))+b(`data-a="lk" class="${d.lk?'on':''}"`,d.lk?'Unlock':'Lock',ic(d.lk?'M5 9h10v8H5zM7 9V6a3 3 0 0 1 6 0v3':'M5 9h10v8H5zM7 9V6a3 3 0 0 1 5.500-1.500'))+b('data-a="del"','Delete (Del)',ic('M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11'))+b('data-p="more"','More',ic('',dots([4,10],[10,10],[16,10])));
+    }
+    this.bar.hidden=false; this.bar.style.top=Math.max(8,(this.H||200)-48)+'px'; if (!this.pop.hidden) this.placePop();
   }
+  placePop(){ const p=this.pop, b=this.bar; p.style.top=Math.max(6,b.offsetTop-p.offsetHeight-6)+'px'; }
+  openPop(k){
+    const d=dGet(DT.sel); if (!d) return; if (this.popK===k&&!this.pop.hidden){ this.pop.hidden=true; this.popK=null; return; } this.popK=k; const Q=dP(d), m=fldOf(d.type), f=m[k]; let h='';
+    if (k==='more') h=[['clone','Clone'],['copy','Copy','Ctrl+C'],['front','Bring to front'],['back','Send to back'],['hide','Hide'],['reset','Reset to defaults']].map(a=>`<button class="mi" data-a="${a[0]}"><span>${a[1]}</span>${a[2]?`<span class="hint">${a[2]}</span>`:''}</button>`).join('');
+    else if (typeof f[2]==='string'&&f[2][0]==='#'){ const o=k==='bc'&&m.bo?'bo':m.bo&&d.type==='hilite'?'bo':'op'; h='<div class="pal">'+PALC.map(c=>`<button data-v="${c}" class="${c===Q[k].toLowerCase()?'on':''}" style="background:${c}" title="${c}" aria-label="${c}"></button>`).join('')+`</div><label>Custom<input type="color" data-k="${k}" value="${Q[k]}"></label><label>Opacity<input type="range" min="${o==='op'?5:0}" max="100" data-k="${o}" value="${Q[o]}"></label>`; }
+    else if (k==='ej') h='<div class="emo">'+EMOJI.map(e=>`<button data-v="${e}">${e}</button>`).join('')+'</div>';
+    else if (k==='fz') h=(d.type==='icon'?[16,24,36,48,64,96,128]:[8,10,11,12,14,16,20,24,28,32,40]).map(v=>`<button class="mi${v===Q[k]?' on':''}" data-v="${v}"><span>${v}</span></button>`).join('');
+    else if (Array.isArray(f[3])) h=f[3].map(([v,t])=>`<button class="mi${v===Q[k]?' on':''}" data-v="${v}"><svg width="60" height="12"><line x1="1" y1="6" x2="59" y2="6" stroke="currentColor" stroke-width="2"${dashA(v,2)}/></svg><span>${t}</span></button>`).join('');
+    else h=(d.type==='hilite'?[5,10,20,30,40]:[1,2,3,4,6]).map(v=>`<button class="mi${v===Q[k]?' on':''}" data-v="${v}"><svg width="60" height="${Math.max(12,v)}"><line x1="1" y1="${Math.max(12,v)/2}" x2="59" y2="${Math.max(12,v)/2}" stroke="currentColor" stroke-width="${v}"/></svg><span>${v}px</span></button>`).join('');
+    this.pop.innerHTML=h; this.pop.hidden=false; this.placePop();
+  }
+  put(k,v,quiet){ const d=dGet(DT.sel); if (!d) return; if (!quiet) dPush(); const Q=dP(d), o={[k]:v}; if (k==='c'&&fldOf(d.type).tc&&Q.tc===Q.c) o.tc=v; if (k==='wu') o.wd=v; if (k==='lsu') o.lsd=v; if (k==='cu') o.cd=v; if (k==='bc'&&fldOf(d.type).bg) o.bg=true; dSet(d,o); dChanged(); }
+  popClick(e){ const b=e.target.closest('button'); if (!b) return; if (b.dataset.a) return this.barClick(e); const k=this.popK, f=fldOf(dGet(DT.sel).type)[k]; let v=b.dataset.v; if (typeof f[2]==='number') v=+v; this.put(k,v); this.pop.hidden=true; this.popK=null; }
+  popInput(e){ const t=e.target; if (!t.dataset.k) return; const q=t.type==='range'?+t.value:t.value; this.put(t.dataset.k,q,this.popIn===t); this.popIn=t; }
   barClick(e){
-    const btn=e.target.closest('button'); const d=DT.sel&&dGet(DT.sel); if(!btn||!d) return;
-    if (btn.dataset.del){ dDel(d.id); return; }
-    if (btn.dataset.fs){ openFib(d); return; }
-    dPush();
-    if (btn.dataset.c) d.c=btn.dataset.c;
-    if (btn.dataset.w) d.w=+btn.dataset.w;
-    if (btn.dataset.dash) d.d=!d.d;
-    if (btn.dataset.edit){ const t=prompt('Text', d.txt||''); if(t==null||!t.trim()){ undoSt[S.sym].pop(); return; } d.txt=t; }
+    const btn=e.target.closest('button'); const d=DT.sel&&dGet(DT.sel); if(!btn||!d) return; this.popIn=null;
+    if (btn.dataset.p) return this.openPop(btn.dataset.p); this.pop.hidden=true; this.popK=null;
+    const a=btn.dataset.a, L=dlist(), i=L.indexOf(d);
+    if (a==='del') return dDel(d.id); if (a==='set') return openDraw(d); if (a==='txt') return this.edit(d); if (a==='copy'){ DT.clip=JSON.stringify(d); return; }
+    if (a==='clone'){ DT.clip=JSON.stringify(d); return this.paste(); }
+    dPush(); if (a==='lk'){ if (d.lk) delete d.lk; else d.lk=true; } if (a==='front'){ L.splice(i,1); L.push(d); } if (a==='back'){ L.splice(i,1); L.unshift(d); } if (a==='hide'){ d.off=true; DT.sel=null; } if (a==='reset'){ const t=dP(d).txt; delete d.fs; if (t) dSet(d,{txt:t}); }
+    if (a==='row') d.cells.push(d.cw.map(()=>'')); if (a==='row-'&&d.cells.length>1) d.cells.pop(); if (a==='col'&&d.cw.length<20){ d.cw.push(120); d.cells.forEach(r=>r.push('')); } if (a==='col-'&&d.cw.length>1){ d.cw.pop(); d.cells.forEach(r=>r.pop()); }
     dChanged();
   }
+  paste(){ let d; try{ d=dClean(JSON.parse(DT.clip),0); }catch(e){} if (!d) return; d.id=dNewId(); delete d.lk; delete d.off; const o=d.pts.map(p=>this.xy(p)); d.pts=d.pts.map((p,i)=>({t:this.l2t(this.t2l(p.t)+Math.max(1,Math.round(this.xl(20)-this.xl(0)))), p:+(this.s.ser.c.coordinateToPrice(o[i][1]+20)??p.p)})); dPush(); dlist().push(d); DT.sel=d.id; dChanged(); }
+  /* arrow keys: one bar, one pixel (ten with Shift) */
+  nudge(dx,dy){ const d=dGet(DT.sel); if (!d||d.lk||DT.lock) return; dPush(); d.pts.forEach(p=>{ const y=this.xy(p)[1]; if (dx) p.t=this.l2t(this.t2l(p.t)+dx); if (dy){ const v=this.s.ser.c.coordinateToPrice(y+dy); if (v!=null) p.p=+v; } }); dChanged(); }
+
+  /* ---------- typing on the chart ---------- */
+  edit(d, isNew){ const p=this.xy(d.pts[d.pts.length>1&&d.type!=='amark'?1:0]); this.typing(p[0],p[1],dP(d).txt,t=>{ const x=dGet(d.id); if (!x) return; if (t===dP(x).txt&&!(isNew&&!t)) return; if (isNew&&!t&&x.type==='text'){ D[S.sym]=dlist().filter(y=>y!==x); DT.sel=null; (undoSt[S.sym]||[]).pop(); } else { if (!isNew) dPush(); dSet(x,{txt:t}); } dChanged(); }); }
+  cell(d, c){ if (!c) return; const [i,j]=c.split(',').map(Number), el=this.svg.querySelector(`[data-id="${d.id}"] [data-cell="${c}"]`); if (!el) return; this.typing(+el.getAttribute('x'),+el.getAttribute('y'),d.cells[i][j],t=>{ const x=dGet(d.id); if (!x||!x.cells[i]||x.cells[i][j]===t) return; dPush(); x.cells[i][j]=t.slice(0,300); dChanged(); },Math.max(80,d.cw[j])); }
+  typing(x,y,v,done,w){ if (this.ed) this.ed.blur(); const a=this.ed=document.createElement('textarea'); a.className='dted'; a.value=v||''; a.maxLength=2000; a.placeholder='Text'; a.rows=1; a.style.left=Math.max(4,Math.min(x,this.W-190))+'px'; a.style.top=Math.max(4,Math.min(y,this.H-60))+'px'; if (w) a.style.width=w+'px';
+    const fit=()=>{ a.style.height='auto'; a.style.height=a.scrollHeight+2+'px'; }; let esc0=false; a.addEventListener('input',fit); a.addEventListener('pointerdown',e=>e.stopPropagation()); a.addEventListener('keydown',e=>{ e.stopPropagation(); if (e.key==='Escape'){ esc0=true; a.blur(); } if (e.key==='Enter'&&(e.ctrlKey||e.metaKey)) a.blur(); });
+    a.addEventListener('blur',()=>{ if (this.ed!==a) return; this.ed=null; const t=esc0?v||'':a.value.replace(/\s+$/,''); a.remove(); done(t); this.render(); }); this.s.el.appendChild(a); fit(); a.focus(); a.select(); this.bar.hidden=true; }
 
   /* ---------- pointer ---------- */
+  /* Shift: lines go by 45°, boxes become squares */
+  shift(e,type,a,x,y){ if (!e.shiftKey||!a) return [x,y]; const dx=x-a[0], dy=y-a[1]; if (['rect','ellipse','measure','gannbox','gannsq','fibcircles'].includes(type)){ const m=Math.max(Math.abs(dx),Math.abs(dy)); return [a[0]+m*(Math.sign(dx)||1),a[1]+m*(Math.sign(dy)||1)]; } const r=Math.hypot(dx,dy), t=Math.round(Math.atan2(dy,dx)/(Math.PI/4))*Math.PI/4; return [a[0]+r*Math.cos(t),a[1]+r*Math.sin(t)]; }
+  pt(e,type,a){ const [x0,y0]=this.pos(e), [x,y]=this.shift(e,type,a,x0,y0); return e.shiftKey&&a?this.raw(x,y):this.fromXY(x,y,e); }
   down(e){
     if (e.button>0) return;
-    const [x,y]=this.pos(e);
-    if (DT.tool==='cursor'){
-      const g=e.target.closest('g[data-id]'); if(!g) return;
-      e.preventDefault(); e.stopPropagation();
-      const d=dGet(g.dataset.id); if(!d) return;
-      DT.sel=d.id; screens.forEach(s=>s.dl.render());
-      const h=e.target.dataset.h, ts=this.s.chart.timeScale(), orig=d.pts.map(p=>({l:this.t2l(p.t), y:this.xy(p)[1], p:p.p}));
-      const l0=ts.coordinateToLogical(x); let moved=false, pushed=false;
-      const mv=ev=>{ const [mx,my]=this.pos(ev); if(!moved && Math.hypot(mx-x,my-y)<3) return; moved=true; if(!pushed){ dPush(); pushed=true; }
-        if (h!=null){ const i=+h, q=this.fromXY(mx,my);
-          if (d.type==='regression'){ d.pts[i].t=q.t; }
-          else if ((d.type==='long'||d.type==='short') && i===2){ d.pts[2].p=q.p; }
-          else if (d.type==='hline'){ d.pts[0].p=q.p; }
-          else if (d.type==='vline'){ d.pts[0].t=q.t; }
-          else { d.pts[i]=q; if((d.type==='long'||d.type==='short') && i===1 && d.pts[2]) d.pts[2].t=q.t; }
-        } else { const dl=Math.round((ts.coordinateToLogical(mx)??l0)-l0), dy=my-y;
-          d.pts.forEach((p,i)=>{ p.t=this.l2t(orig[i].l+dl); const np=this.s.ser.c.coordinateToPrice(orig[i].y+dy); if(np!=null) p.p=+np; }); }
-        screens.forEach(s=>s.dl.render()); };
-      const up=()=>{ removeEventListener('pointermove',mv); removeEventListener('pointerup',up); removeEventListener('pointercancel',up); if(moved) dChanged(); };
+    if (this.ed){ this.ed.blur(); if (e.cancelable) e.preventDefault(); return; }
+    const [x,y]=this.pos(e), tool=DT.tool;
+    if (tool==='erase'||tool==='cursor'){
+      const g=e.target.closest('g[data-id]'); if(!g||!dGet(g.dataset.id)) { if (tool==='erase') e.stopPropagation(); return; }
+      e.preventDefault(); e.stopPropagation(); setActive(this.s.i);
+      const d=dGet(g.dataset.id);
+      if (tool==='erase'){ if (!d.lk&&!DT.lock) dDel(d.id); return; }
+      const was=DT.sel===d.id; if (!was){ DT.sel=d.id; dRender(); } if (d.lk||DT.lock) return;
+      const h=e.target.dataset.h, cellAt=e.target.dataset.cell, ts=this.s.chart.timeScale(), orig=d.pts.map(p=>({l:this.t2l(p.t), y:this.xy(p)[1], x:this.xy(p)[0], p:p.p, t:p.t}));
+      const keep=d.type==='channel'&&(h==='0'||h==='1'), on=(a,b,X)=>b.x===a.x?a.y:a.y+(b.y-a.y)*(X-a.x)/(b.x-a.x), off=keep?orig[2].y-on(orig[0],orig[1],orig[2].x):0, z0=d.type==='icon'?dP(d).fz:0, c0=d.type==='table'?d.cw.slice():0;
+      const l0=ts.coordinateToLogical(x); let moved=false; DT.busy=true;
+      const mv=ev=>{ const [mx,my]=this.pos(ev); if(!moved && Math.hypot(mx-x,my-y)<3) return; if(!moved){ dPush(); moved=true; document.body.classList.add('dmoving'); }
+        if (h!=null) this.grab(d,h,ev,orig,{x,y,mx,my,off,keep,z0,c0});
+        else { const dl=Math.round((ts.coordinateToLogical(mx)??l0)-l0), dy=my-y;
+          d.pts.forEach((p,i)=>{ if (d.type!=='hline') p.t=this.l2t(orig[i].l+dl); if (d.type==='vline') return; const np=this.s.ser.c.coordinateToPrice(orig[i].y+dy); if(np!=null) p.p=+np; }); }
+        dRender(); };
+      const up=()=>{ removeEventListener('pointermove',mv); removeEventListener('pointerup',up); removeEventListener('pointercancel',up); DT.busy=false; document.body.classList.remove('dmoving'); if (moved) dChanged(); else if (was&&h==null){ if (d.type==='table') this.cell(d,cellAt); else if (TXTY(d)===2) this.edit(d); } };
       addEventListener('pointermove',mv); addEventListener('pointerup',up); addEventListener('pointercancel',up);
       return;
     }
     e.preventDefault(); e.stopPropagation();
     try{ this.svg.setPointerCapture(e.pointerId); }catch(_){}
-    const T=TOOLS[DT.tool], q=this.fromXY(x,y);
-    this.downAt=[x,y];
-    if (!this.pend){
-      if (T.n===1){ this.finish({type:DT.tool, pts:[q]}); return; }
-      this.pend={type:DT.tool, pts: T.n===0?[q]:[q,{...q}], pend:true, c:DT.tool==='brush'?'#f5c542':undefined, w:DT.tool==='brush'?2:1};
-      this.drag=true; this.render(); return;
-    }
-    const p=this.pend; p.pts[p.pts.length-1]=q;
-    if (p.pts.length>=T.n) this.finish(p); else { p.pts.push({...q}); this.render(); }
+    setActive(this.s.i); this.downAt=[x,y];
+    if (tool==='zoom'){ this.box=[[x,y],[x,y]]; return; }
+    if (tool==='ruler'){ if (this.pend){ this.endRuler(e); return; } const q=this.fromXY(x,y,e); this.ruler=null; this.pend={type:'measure',pts:[q,{...q}],pend:true,ruler:true}; this.render(); return; }
+    const T=TOOLS[tool], p=this.pend, now=Date.now();
+    if (!p){ const q=this.fromXY(x,y,T.n===0?null:e), o={type:tool, pts:[q]}; if (DT.def[tool]) o.fs=ownOf(gOf(tool),DT.def[tool]); if (tool==='icon'&&DT.emo) dSet(o,{ej:DT.emo});
+      if (T.n===1){ this.finish(o); return; }
+      if (T.n===0) o.pts=[this.raw(x,y)]; else o.pts.push({...q}); o.pend=true; this.pend=o; this.drag=true; this.lastT=now; this.render(); return; }
+    const last=this.xy(p.pts[p.pts.length-2]), near=Math.hypot(x-last[0],y-last[1])<10;
+    if (T.n<0){ const f=this.xy(p.pts[0]); if (near&&now-this.lastT<450){ this.done(); return; } if (tool==='poly'&&p.pts.length>3&&Math.hypot(x-f[0],y-f[1])<12){ dSet(p,{cl:true}); this.done(); return; } }
+    this.lastT=now; p.pts[p.pts.length-1]=this.pt(e,tool,last);
+    if (T.n>0&&p.pts.length>=T.n) this.finish(p); else if (p.pts.length>=300) this.finish(p); else { p.pts.push({...p.pts[p.pts.length-1]}); this.drag=true; this.render(); }
+  }
+  /* a handle is dragged */
+  grab(d,h,ev,o,c){
+    const {mx,my}=c, k=+h, two=o.length===2&&TOOLS[d.type].n===2, q=this.pt(ev,d.type,two&&k<2?[o[1-k].x,o[1-k].y]:null), P=d.pts, T=d.type;
+    if (h==='z'){ dSet(d,{fz:Math.max(8,Math.min(300,Math.round(c.z0+(mx-c.x+my-c.y))))}); return; }
+    if (h[0]==='c'){ const i=+h.slice(1); d.cw[i]=Math.max(24,Math.min(600,Math.round(c.c0[i]+mx-c.x))); return; }
+    if (T==='long'||T==='short'){ if (k===3) P[1].t=q.t; else if (k===0){ P[0].p=q.p; P[0].t=Math.min(q.t,P[1].t-this.s.tstep); } else { const up=(T==='long')===(k===1), e=P[0].p; P[k].p=up?Math.max(q.p,e):Math.min(q.p,e); } return; }
+    if (T==='regression'||T==='frvp'||T==='avp'||T==='vline'){ P[k].t=q.t; return; }
+    if (T==='avwap'){ P[0]={t:q.t,p:P[0].p}; return; }
+    if (T==='hline'){ P[0].p=q.p; return; }
+    if (T==='cycles'&&k===1){ P[1].t=q.t; return; }
+    if (T==='signpost'){ if (k===0){ P[0]=q; P[1].t=q.t; } else P[1].p=+this.s.ser.c.coordinateToPrice(my); return; }
+    if (T==='rect'&&k>1){ if (k===2){ P[0].t=q.t; P[1].p=q.p; } if (k===3){ P[1].t=q.t; P[0].p=q.p; } if (k===4) P[0].t=q.t; if (k===5) P[1].t=q.t; if (k===6) P[0].p=q.p; if (k===7) P[1].p=q.p; return; }
+    if (T==='fibchan'&&k===3){ P[2]=this.raw(mx-(o[1].x-o[0].x),my-(o[1].y-o[0].y)); return; }
+    if (T==='channel'){ const y=i=>this.xy(P[i])[1], X=i=>this.xy(P[i])[0]; if (k<2){ P[k]=q; const a={x:X(0),y:y(0)}, b={x:X(1),y:y(1)}; P[2]=this.raw(a.x,a.y+c.off); } else { const i=k-2; P[2]=this.raw(X(0),y(0)+my-y(i)); } return; }
+    if (T==='flat'&&k>=2){ P[2].p=q.p; return; }
+    if (T==='disjoint'&&k>=2){ P[2].p=k===2?q.p:this.raw(mx,my-(o[1].y-o[0].y)).p; return; }
+    if (T==='ellipse'&&P.length===2||k<2&&!['curve','dcurve','arc','ellipse','rrect'].includes(T)||!['curve','dcurve','arc','ellipse','rrect'].includes(T)){ P[k]=q; return; }
+    if (k>=2){ P[k]=this.raw(mx,my); return; }
+    /* moving an end of a curved shape turns and stretches the rest with it */
+    const a0=[o[0].x,o[0].y], b0=[o[1].x,o[1].y]; P[k]=q; const a1=this.xy(P[0]), b1=this.xy(P[1]), u0=[b0[0]-a0[0],b0[1]-a0[1]], u1=[b1[0]-a1[0],b1[1]-a1[1]], n=u0[0]**2+u0[1]**2||1, m=Math.hypot(...u1)/Math.sqrt(n), kn=T==='rrect'||T==='ellipse'?1/(m||1):1;
+    for (let i=2;i<P.length;i++){ const v=[o[i].x-a0[0],o[i].y-a0[1]], s=(v[0]*u0[0]+v[1]*u0[1])/n, t=(v[1]*u0[0]-v[0]*u0[1])/n*kn; P[i]=this.raw(a1[0]+u1[0]*s-u1[1]*t,a1[1]+u1[1]*s+u1[0]*t); }
   }
   move(e){
+    if (this.box){ this.box[1]=this.pos(e); this.render(); return; }
     if (DT.tool==='cursor' || !this.pend) return;
     const [x,y]=this.pos(e), p=this.pend;
-    if (p.type==='brush'){ if(!this.drag) return; const last=this.xy(p.pts[p.pts.length-1]); const s=this.s, l=s.chart.timeScale().coordinateToLogical(x), pr=s.ser.c.coordinateToPrice(y);
-      if (Math.hypot(x-last[0],y-last[1])>3 && l!=null && pr!=null) p.pts.push({t:this.l2t(l), p:+pr}); }
-    else p.pts[p.pts.length-1]=this.fromXY(x,y);
+    if (TOOLS[p.type].n===0){ if(!this.drag) return; const last=this.xy(p.pts[p.pts.length-1]); if (Math.hypot(x-last[0],y-last[1])>3 && p.pts.length<4000){ const q=this.raw(x,y); if (isFinite(q.p)&&isFinite(q.t)) p.pts.push(q); } }
+    else p.pts[p.pts.length-1]=this.pt(e,p.type,this.xy(p.pts[p.pts.length-2]));
     this.render();
   }
   up(e){
+    if (this.box){ const [a,b]=this.box; this.box=null; if (Math.abs(b[0]-a[0])>8){ const x0=this.xl(Math.min(a[0],b[0])), x1=this.xl(Math.max(a[0],b[0])); this.s.chart.timeScale().setVisibleLogicalRange({from:x0,to:x1}); } setTool('cursor'); return; }
     if (DT.tool==='cursor' || !this.pend) return;
-    this.drag=false; const p=this.pend;
-    if (p.type==='brush'){ if(p.pts.length>1) this.finish(p); else { this.pend=null; this.render(); } return; }
+    this.drag=false; const p=this.pend, n=TOOLS[p.type].n;
+    if (n===0){ if(p.pts.length>1) this.finish(p); else { this.pend=null; this.render(); } return; }
     const [x,y]=this.pos(e), dd=this.downAt?Math.hypot(x-this.downAt[0],y-this.downAt[1]):0;
-    if (dd>8 && p.pts.length===2 && TOOLS[p.type].n===2) { p.pts[1]=this.fromXY(x,y); this.finish(p); }
-    else if (dd>8 && TOOLS[p.type].n===3 && p.pts.length===2){ p.pts[1]=this.fromXY(x,y); p.pts.push({...p.pts[1]}); this.render(); }
+    if (p.ruler){ if (dd>8) this.endRuler(e); return; }
+    if (dd>8 && p.pts.length===2){ p.pts[1]=this.pt(e,p.type,this.xy(p.pts[0])); if (n===2) this.finish(p); else { p.pts.push({...p.pts[1]}); this.render(); } }
   }
+  endRuler(e){ const p=this.pend; this.pend=null; p.pts[1]=this.pt(e,'measure',this.xy(p.pts[0])); const up=p.pts[1].p>=p.pts[0].p; delete p.pend; p.fs=up?{}:{c:FC.r,bc:FC.r}; this.ruler=p; setTool('cursor',true); }
+  /* double click, Enter or the Finish button for lines with any number of points */
+  done(){ const p=this.pend; if (!p||TOOLS[p.type].n>=0) return; p.pts.pop(); if (p.pts.length<2){ this.cancel(); return; } this.finish(p); }
   finish(p){
-    this.pend=null; delete p.pend;
-    if (p.type==='text'){ const t=prompt('Text',''); if(t==null||!t.trim()){ setTool('cursor'); return; } p.txt=t; }
-    if (p.type==='long'||p.type==='short'){ const en=p.pts[0].p, tg=p.pts[1].p; p.pts[2]={t:p.pts[1].t, p:en-(tg-en)/2}; }
-    p.id=Math.random().toString(36).slice(2,9); p.c=p.c||DCOL[0]; p.w=p.w||1; if (DT.fib&&DT.fib[p.type]) p.fs=Object.assign({},DT.fib[p.type]);
-    dPush(); dlist().push(p); DT.sel=p.id; setTool('cursor'); dChanged();
+    this.pend=null; delete p.pend; const s=this.s, T=TOOLS[p.type], W=this.W, H=this.H;
+    if (p.type==='long'||p.type==='short'){ const [x,y]=this.xy(p.pts[0]), h=Math.min(H*.17,Math.max(40,Math.min(y,H-y)-10)), k=p.type==='long'?-1:1, a=this.raw(x,y+k*h).p; p.pts.push({t:this.l2t(Math.round(this.xl(x+W*.15))),p:a},{t:p.pts[0].t,p:2*p.pts[0].p-a}); }
+    if (p.type==='curve'){ const [a,b]=p.pts.map(q=>this.xy(q)), m=lerp(a,b,.5), v=[-(b[1]-a[1]),b[0]-a[0]], f=v[1]>0?-.22:.22; p.pts.push(this.raw(m[0]+v[0]*f,m[1]+v[1]*f)); }
+    if (p.type==='dcurve'){ const [a,b]=p.pts.map(q=>this.xy(q)), v=[-(b[1]-a[1])*.2,(b[0]-a[0])*.2], m=lerp(a,b,1/3), n=lerp(a,b,2/3); p.pts.push(this.raw(m[0]+v[0],m[1]+v[1]),this.raw(n[0]-v[0],n[1]-v[1])); }
+    if (p.type==='signpost') p.pts[1].t=p.pts[0].t;
+    if (p.type==='table'){ p.cells=[0,1,2].map(()=>['','','']); p.cw=[120,120,120]; }
+    if (p.type==='bars'){ let i0=Math.round(this.t2l(p.pts[0].t)), i1=Math.round(this.t2l(p.pts[1].t)); if (i0>i1) [i0,i1]=[i1,i0]; i0=Math.max(0,i0); i1=Math.min(s.bars.length-1,i1,i0+999); if (i1-i0<1){ this.render(); return; } p.bp=s.bars.slice(i0,i1+1).map(b=>[b.open,b.high,b.low,b.close]); p.pts=[{t:s.tn[i0],p:p.bp[0][3]},{t:s.tn[i1],p:p.bp[p.bp.length-1][3]}]; }
+    p.id=dNewId(); if (p.fs&&!Object.keys(p.fs).length) delete p.fs;
+    dPush(); dlist().push(p); const ed=T.tx&&p.type!=='amark'&&p.type!=='aup'&&p.type!=='adown'; if (DT.keep&&!ed) DT.sel=null; else { DT.sel=p.id; setTool('cursor',true); } dChanged();
+    /* after the pointer is up, so that the field keeps the focus */
+    if (ed) setTimeout(()=>{ const d=dGet(p.id); if (d) this.edit(d,true); },60);
   }
-  cancel(){ if(this.pend){ this.pend=null; this.render(); } }
+  showHint(){ const p=this.pend, T=p&&TOOLS[p.type], on=p&&!p.ruler&&(T.n>2||T.n<0); this.hint.hidden=!on; if (!on){ this.hK=null; return; } const k=p.type+p.pts.length; if (this.hK===k) return; this.hK=k; this.hint.innerHTML=`<span>${T.n>0?`${T.sh||T.name}: point ${p.pts.length} of ${T.n}`:`${T.name}: double click to finish`}</span>${T.n<0?'<button data-h="done">Finish</button>':''}<button data-h="no">Cancel</button>`; }
+  cancel(){ this.box=null; if(this.pend){ this.pend=null; this.render(); } }
 }
 function fmtDur(s){ const d=s/86400; if (d>=60) return Math.round(d/30.44)+'mo'; if (d>=2) return Math.round(d)+'d'; const h=s/3600; if (h>=1) return (Math.round(h*10)/10)+'h'; return Math.round(s/60)+'m'; }
 
 /* ---------- drawing toolbar ---------- */
-function setTool(t){ DT.tool=t; if(t!=='cursor') DT.sel=null; screens.forEach(s=>{ s.dl.cancel(); s.dl.render(); }); syncDT(); }
+function setTool(t, keepSel){ if (CURS[t]&&t!=='cursor'){ DT.cur=t; t=t==='c_erase'?'erase':'cursor'; } else if (t==='cursor'&&!keepSel) DT.cur=DT.cur==='c_erase'||!DT.cur?'cursor':DT.cur; DT.tool=t; if(t!=='cursor') DT.sel=null; screens.forEach(s=>{ s.dl.cancel(); s.dl.render(); }); syncCur(); syncDT(); }
+/* cursor kinds: the crosshair lines stay only with the cross */
+function syncCur(){ const c=DT.cur||'cursor', on=c==='cursor'||c==='c_erase'; document.body.dataset.cur=c; screens.forEach(s=>{ if (s.chart&&(s.curK!==c||s.curC!==s.chart)){ s.curK=c; s.curC=s.chart; try{ s.chart.applyOptions({crosshair:{vertLine:{visible:on},horzLine:{visible:on}}}); }catch(e){} } }); }
+const ICE={erase:CURS.c_erase[1]};
 function syncDT(){
-  const tb=$('dtb'); if(!tb) return;
-  tb.querySelectorAll('.tg').forEach(g=>{ const grp=TGROUPS.find(x=>x[0]===g.dataset.g); const cur=DT.last[grp[0]]||grp[2][0];
-    const b=g.querySelector('.tb'); b.innerHTML=TOOLS[cur].ic; b.dataset.tool=cur; b.title=TOOLS[cur].name; g.classList.toggle('on', grp[2].includes(DT.tool)); });
-  tb.querySelector('[data-tool="cursor"]').classList.toggle('on', DT.tool==='cursor');
-  $('dMag').classList.toggle('on', !!DT.magnet); $('dHide').classList.toggle('on', !!DT.hide);
-  $('dHide').innerHTML = DT.hide ? ic('M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5zM3 17L17 3') : ic('M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z','<circle cx="10" cy="10" r="2.2"/>');
-  const n=(D[S.sym]||[]).length; $('dClr').disabled=!n; $('dUndo').disabled=!(undoSt[S.sym]||[]).length;
-  document.body.classList.toggle('drawmode', DT.tool!=='cursor');
+  const tb=$('dtb'); if(!tb || !tb.firstChild) return;
+  tb.querySelectorAll('.tg').forEach(g=>{ const grp=TGROUPS.find(x=>x[0]===g.dataset.g), all=grp[2].flatMap(x=>x[1]), b=g.querySelector('.tb');
+    if (grp[0]==='cur'){ const c=DT.tool==='erase'?'c_erase':DT.cur&&DT.cur!=='c_erase'?DT.cur:'cursor'; b.innerHTML=CURS[c][1]; b.dataset.tool=c; b.title=CURS[c][0]+' (Esc)'; g.classList.toggle('on',DT.tool==='cursor'||DT.tool==='erase'); return; }
+    const cur=all.includes(DT.last[grp[0]])?DT.last[grp[0]]:all[0]; b.innerHTML=TOOLS[cur].ic; b.dataset.tool=cur; b.title=TOOLS[cur].name+(TKEYS[cur]?' ('+TKEYS[cur]+')':''); g.classList.toggle('on', all.includes(DT.tool)); });
+  const on=(id,v)=>$(id).classList.toggle('on',!!v), L=D[S.sym]||[]; on('dRul',DT.tool==='ruler'); on('dZoom',DT.tool==='zoom'); on('dMag',DT.mag); on('dKeep',DT.keep); on('dLock',DT.lock); on('dHide',DT.hide);
+  $('dMag').title='Magnet: '+['off','weak, near prices','strong, always'][DT.mag]+' (open, high, low, close)';
+  $('dHide').innerHTML = DT.hide ? ic('M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5zM3 17L17 3') : ic('M2 10s3-5 8-5 8 5 8 5-3 5-8 5-8-5-8-5z','<circle cx="10" cy="10" r="2.2"/>'); $('dHide').title=DT.hide?'Show the drawings':'Hide all drawings';
+  $('dClr').disabled=$('dList').disabled=!L.length; $('dUndo').disabled=!(undoSt[S.sym]||[]).length; $('dRedo').disabled=!(redoSt[S.sym]||[]).length;
+  document.body.classList.toggle('drawmode', DT.tool!=='cursor'); document.body.classList.toggle('erasing', DT.tool==='erase');
+  if ($('dMenu').classList.contains('open')&&$('dMenu').dataset.g==='list') listMenu();
 }
+/* all drawings of the ticker, the top one first */
+function listMenu(){ const L=dlist().slice().reverse(), tf=act()&&act().cfg.tf; if (!L.length){ $('dMenu').classList.remove('open'); return; }
+  $('dMenu').innerHTML=`<h4>Drawings on ${esc(S.sym.replace('BYBIT:',''))}: ${L.length}</h4>`+L.map(d=>`<div class="vr${d.off||(d.vis&&d.vis.includes(tf))?' dim':''}"><button class="mi${d.id===DT.sel?' on':''}" type="button" data-ds="${d.id}"><span class="tic">${TOOLS[d.type].ic}</span><span class="nm">${esc((hasTxt(d)&&dP(d).txt.split('\n')[0].slice(0,30))||TOOLS[d.type].sh||TOOLS[d.type].name)}</span></button><button class="va" data-dh="${d.id}" title="${d.off?'Show':'Hide'}" aria-label="${d.off?'Show':'Hide'}">${d.off?'◌':'◉'}</button><button class="va${d.lk?' on':''}" data-dl="${d.id}" title="${d.lk?'Unlock':'Lock'}" aria-label="${d.lk?'Unlock':'Lock'}">${d.lk?'🔒':'🔓'}</button><button class="va" data-dx="${d.id}" title="Delete" aria-label="Delete">✕</button></div>`).join(''); }
 function buildDTB(){
-  const tb=$('dtb');
-  tb.innerHTML = `<button class="tb" data-tool="cursor" title="Cursor (Esc)">${TOOLS.cursor.ic}</button><hr>`
-    + TGROUPS.map(([g,name])=>`<div class="tg" data-g="${g}"><button class="tb" title=""></button><button class="tc" data-menu="${g}" title="${name}"></button></div>`).join('')
-    + `<hr><button class="tb" id="dMag" title="Magnet: snap to open, high, low, close">${ic('M5 3v7a5 5 0 0 0 10 0V3h-3v7a2 2 0 0 1-4 0V3zM5 6h3M12 6h3')}</button>`
-    + `<button class="tb" id="dHide" title="Hide all drawings"></button>`
-    + `<button class="tb" id="dUndo" title="Undo (Ctrl+Z)">${ic('M7 4L3 8l4 4M3 8h9a5 5 0 0 1 0 10H8')}</button>`
-    + `<button class="tb" id="dClr" title="Delete all drawings on this ticker">${ic('M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11')}</button>`
+  const tb=$('dtb'), B=(id,t,g)=>`<button class="tb" id="${id}" title="${t}" aria-label="${t}">${g}</button>`, grp=([g,name])=>`<div class="tg" data-g="${g}"><button class="tb" title=""></button><button class="tc" data-menu="${g}" title="${name}" aria-label="${name}"></button></div>`;
+  tb.innerHTML = grp(TGROUPS[0])+'<hr>'+TGROUPS.slice(1).map(grp).join('')+'<hr>'
+    + B('dRul','Measure (Shift + click)',ic('M2 14L14 2l4 4L6 18zM6 10l2 2M9 7l2 2M12 4l2 2'))+B('dZoom','Zoom in: drag over a part of the chart',ic('M13 13l5 5M6 9h6M9 6v6','<circle cx="9" cy="9" r="6"/>'))
+    + `<div class="tg2">${B('dMag','Magnet',ic('M5 3v7a5 5 0 0 0 10 0V3h-3v7a2 2 0 0 1-4 0V3zM5 6h3M12 6h3'))}<button class="tc" data-menu="mag" title="Magnet strength" aria-label="Magnet strength"></button></div>`
+    + B('dKeep','Stay in drawing mode',ic('M3 17l2-6 8-8 4 4-8 8zM12 17h6'))+B('dLock','Lock all drawings',ic('M4 9h12v8H4zM7 9V6a3 3 0 0 1 6 0v3'))+B('dHide','Hide all drawings','')+B('dList','List of drawings',ic('M7 5h10M7 10h10M7 15h10',dots([3.500,5],[3.500,10],[3.500,15])))
+    + '<hr>'+B('dUndo','Undo (Ctrl+Z)',ic('M7 4L3 8l4 4M3 8h9a5 5 0 0 1 0 10H8'))+B('dRedo','Redo (Ctrl+Y)',ic('M13 4l4 4-4 4M17 8H8a5 5 0 0 0 0 10h4'))+B('dClr','Delete all drawings on this ticker',ic('M4 6h12M8 6V4h4v2M6 6l1 11h6l1-11'))
     + `<div class="menu tmenu" id="dMenu"></div>`;
-  let lp=null, lpFired=false;
-  const openMenu=(g, anchor)=>{ const grp=TGROUPS.find(x=>x[0]===g), m=$('dMenu');
-    m.innerHTML=`<h4>${grp[1]}</h4>`+grp[2].map(t=>`<button class="mi${DT.tool===t?' on':''}" type="button" data-pick="${t}"><span class="tic">${TOOLS[t].ic}</span><span>${TOOLS[t].name}</span></button>`).join('');
-    const r=anchor.getBoundingClientRect(), mob=matchMedia('(max-width:760px)').matches;
-    m.style.left = mob ? '12px' : (r.right+6)+'px'; m.style.right = mob ? '12px' : 'auto'; m.style.top = (mob ? r.bottom+6 : Math.min(r.top, innerHeight-m.scrollHeight-20)) + 'px';
-    m.classList.add('open'); m.dataset.g=g; };
-  const closeMenu=()=>$('dMenu').classList.remove('open');
+  let lp=null, lpFired=false; const M=$('dMenu'), touch=matchMedia('(hover:none) and (pointer:coarse)').matches;
+  const openMenu=(g, anchor)=>{ M.dataset.g=g;
+    if (g==='list') listMenu(); else if (g==='mag') M.innerHTML='<h4>Magnet</h4>'+[[0,'Off'],[1,'Weak: near prices only'],[2,'Strong: always']].map(([v,t])=>`<button class="mi${DT.mag===v?' on':''}" type="button" data-mg="${v}"><span class="ck">${DT.mag===v?'✓':''}</span><span>${t}</span></button>`).join('')+'<div class="no">Ctrl turns it on or off while you draw.</div>';
+    else if (g==='icons') M.innerHTML='<h4>Icons</h4><div class="emo">'+EMOJI.map(e=>`<button type="button" data-em="${e}">${e}</button>`).join('')+'</div>';
+    else M.innerHTML=TGROUPS.find(x=>x[0]===g)[2].map(([h,l])=>`<h4>${h}</h4>`+l.map(t=>{ const c=CURS[t], on=c?(t==='c_erase'?DT.tool==='erase':DT.tool!=='erase'&&(DT.cur||'cursor')===t):DT.tool===t; return `<button class="mi${on?' on':''}" type="button" data-pick="${t}"><span class="tic">${c?c[1]:TOOLS[t].ic}</span><span>${TNAME(t)}</span>${TKEYS[t]?`<span class="hint">${TKEYS[t].replace('Shift+','⇧')}</span>`:''}</button>`; }).join('')).join('');
+    const r=anchor.getBoundingClientRect(), mob=matchMedia('(max-width:760px)').matches; M.classList.add('open'); M.scrollTop=0;
+    M.style.left = mob ? '12px' : (r.right+6)+'px'; M.style.right = mob ? '12px' : 'auto'; M.style.top = (mob ? r.bottom+6 : Math.max(8,Math.min(r.top, innerHeight-M.offsetHeight-12))) + 'px'; M.style.maxHeight = mob ? Math.max(200,innerHeight-r.bottom-24)+'px' : (innerHeight-20)+'px';
+    if (!mob) M.style.top=Math.max(8,Math.min(r.top, innerHeight-M.offsetHeight-12))+'px'; };
+  const closeMenu=()=>M.classList.remove('open'), toggle=(g,a)=>{ if (M.classList.contains('open')&&M.dataset.g===g) closeMenu(); else openMenu(g,a); };
   tb.addEventListener('pointerdown', e=>{ const b=e.target.closest('.tg .tb'); if(!b) return; lpFired=false; clearTimeout(lp); lp=setTimeout(()=>{ lpFired=true; openMenu(b.parentNode.dataset.g, b.parentNode); }, 450); });
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>tb.addEventListener(ev, ()=>clearTimeout(lp)));
   tb.addEventListener('contextmenu', e=>{ if(e.target.closest('.tg')) e.preventDefault(); });
   tb.addEventListener('click', e=>{
-    const pick=e.target.closest('[data-pick]'); if(pick){ const t=pick.dataset.pick; DT.last[$('dMenu').dataset.g]=t; saveDT(); closeMenu(); setTool(t); return; }
-    const mn=e.target.closest('[data-menu]'); if(mn){ const m=$('dMenu'); if(m.classList.contains('open') && m.dataset.g===mn.dataset.menu) closeMenu(); else openMenu(mn.dataset.menu, mn.parentNode); return; }
-    const b=e.target.closest('.tb'); if(!b) return; closeMenu();
-    if (lpFired){ lpFired=false; return; }
-    if (b.dataset.tool){ const t=b.dataset.tool; setTool(DT.tool===t && t!=='cursor' ? 'cursor' : t); return; }
-    if (b.id==='dMag'){ DT.magnet=!DT.magnet; saveDT(); syncDT(); }
+    const c=k=>e.target.closest('['+k+']'); let x;
+    if (x=c('data-pick')){ const t=x.dataset.pick; if (!CURS[t]) DT.last[M.dataset.g]=t; else DT.cur=t; closeMenu(); setTool(t); saveDT(); return; }
+    if (x=c('data-em')){ DT.emo=x.dataset.em; closeMenu(); setTool('icon'); return; }
+    if (x=c('data-mg')){ DT.mag=+x.dataset.mg; saveDT(); closeMenu(); syncDT(); return; }
+    if (x=c('data-ds')){ const d=dGet(x.dataset.ds), s=act(); if (!d) return; DT.sel=d.id; dRender(); if (s&&s.dl.ok()&&d.type!=='hline'){ const l=s.dl.t2l(d.pts[0].t), v=s.chart.timeScale().getVisibleLogicalRange(); if (v&&(l<v.from||l>v.to)){ const w=(v.to-v.from)/2; s.chart.timeScale().setVisibleLogicalRange({from:l-w,to:l+w}); } } syncDT(); return; }
+    for (const [k,f] of [['dh',d=>{ if (d.off) delete d.off; else d.off=true; }],['dl',d=>{ if (d.lk) delete d.lk; else d.lk=true; }]]) if (x=c('data-'+k)){ const d=dGet(x.dataset[k]); if (d){ dPush(); f(d); dChanged(); } return; }
+    if (x=c('data-dx')){ dDel(x.dataset.dx); return; }
+    if (x=c('data-menu')){ toggle(x.dataset.menu,x.parentNode); return; }
+    const b=e.target.closest('.tb'); if(!b) return;
+    if (b.id==='dList'){ toggle('list',b); return; } const was=M.classList.contains('open')&&M.dataset.g; closeMenu();
+    if (lpFired){ lpFired=false; openMenu(b.parentNode.dataset.g,b.parentNode); return; }
+    if (b.dataset.tool){ const t=b.dataset.tool; /* a finger cannot hit the small corner: the whole button opens the list */ if (touch){ if (was!==b.parentNode.dataset.g) openMenu(b.parentNode.dataset.g,b.parentNode); return; } if (t==='icon'&&DT.tool!=='icon'){ openMenu('icons',b.parentNode); return; } setTool(CURS[t]?(DT.tool==='erase'||t!=='c_erase'?(DT.tool==='erase'?'cursor':t):t):DT.tool===t ? 'cursor' : t); return; }
+    if (b.id==='dRul') setTool(DT.tool==='ruler'?'cursor':'ruler');
+    if (b.id==='dZoom') setTool(DT.tool==='zoom'?'cursor':'zoom');
+    if (b.id==='dMag'){ DT.mag=DT.mag?0:(DT.magL||1); saveDT(); syncDT(); }
+    if (b.id==='dKeep'){ DT.keep=!DT.keep; saveDT(); syncDT(); }
+    if (b.id==='dLock'){ DT.lock=!DT.lock; saveDT(); dRender(); syncDT(); }
     if (b.id==='dHide'){ DT.hide=!DT.hide; DT.sel=null; saveDT(); dChanged(); }
-    if (b.id==='dUndo') dUndo();
+    if (b.id==='dUndo') dUndo(); if (b.id==='dRedo') dUndo(true);
     if (b.id==='dClr'){ if(b.dataset.armed!=='1'){ b.dataset.armed='1'; b.classList.add('armed'); b.title='Click again to delete all drawings'; setTimeout(()=>{ b.dataset.armed=''; b.classList.remove('armed'); b.title='Delete all drawings on this ticker'; }, 3000); return; }
       b.dataset.armed=''; b.classList.remove('armed'); dPush(); D[S.sym]=[]; DT.sel=null; dChanged(); }
   });
   document.addEventListener('pointerdown', e=>{ if(!e.target.closest('#dtb')) closeMenu();
-    if (DT.sel && !e.target.closest('.dl g[data-id], .dsel, #dtb')){ DT.sel=null; screens.forEach(s=>s.dl.render()); } }, true);
-  document.addEventListener('keydown', e=>{ if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.querySelector('dialog[open]')) return;
-    if (e.key==='Escape'){ closeMenu(); if (DT.tool!=='cursor') setTool('cursor'); else if (DT.sel){ DT.sel=null; screens.forEach(s=>s.dl.render()); } }
-    else if ((e.key==='Delete'||e.key==='Backspace') && DT.sel){ e.preventDefault(); dDel(DT.sel); }
-    else if ((e.ctrlKey||e.metaKey) && !e.shiftKey && e.key.toLowerCase()==='z'){ e.preventDefault(); dUndo(); }
-    else if (e.altKey && !e.ctrlKey && !e.metaKey){ const k={KeyT:'trend',KeyH:'hline',KeyV:'vline',KeyF:'fib',KeyC:'cross'}[e.code]; if(k){ e.preventDefault(); setTool(k); } }
+    if (DT.sel && !e.target.closest('.dl g[data-id], .dsel, .dpop, .dted, #dtb, dialog')){ DT.sel=null; dRender(); syncDT(); } }, true);
+  document.addEventListener('keydown', e=>{ if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.querySelector('dialog[open]')) return; const s=act(), k=e.key.toLowerCase(), C=e.ctrlKey||e.metaKey, pend=screens.find(x=>x.dl.pend), ar={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+    if (e.key==='Escape'){ closeMenu(); if (DT.tool!=='cursor') setTool('cursor'); else if (DT.sel){ DT.sel=null; dRender(); syncDT(); } }
+    else if (e.key==='Enter'&&pend){ e.preventDefault(); pend.dl.done(); }
+    else if ((e.key==='Delete'||e.key==='Backspace') && DT.sel){ e.preventDefault(); const d=dGet(DT.sel); if (d&&!d.lk) dDel(DT.sel); }
+    else if (ar&&DT.sel&&s){ e.preventDefault(); const m=e.shiftKey?10:1; s.dl.nudge(ar[0]*m,ar[1]*m); }
+    else if (C && !e.altKey && (k==='z'||k==='y'||e.code==='KeyZ'||e.code==='KeyY')){ e.preventDefault(); dUndo(e.shiftKey||k==='y'||e.code==='KeyY'); }
+    else if (C && e.code==='KeyC' && DT.sel && !String(getSelection())){ DT.clip=JSON.stringify(dGet(DT.sel)); }
+    else if (C && e.code==='KeyV' && DT.clip && s && s.dl.ok()){ e.preventDefault(); s.dl.paste(); }
+    else if (e.altKey && !C){ const t=e.shiftKey?{KeyR:'rect'}[e.code]:{KeyT:'trend',KeyH:'hline',KeyJ:'hray',KeyV:'vline',KeyF:'fib',KeyC:'cross'}[e.code]; if(t){ e.preventDefault(); setTool(t); } }
   });
-  syncDT();
+  if (DT.cur==='c_erase') DT.cur='cursor'; syncCur(); syncDT();
 }
 
 if (!LW){ $('screens').innerHTML='<div class="scr"><div class="msg"><div class="box">The chart library did not load. This page needs an internet connection.</div></div></div>'; }

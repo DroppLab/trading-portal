@@ -28,7 +28,10 @@ A personal, noise-free charting page: candles, chosen indicators, a local watchl
 - Layouts menu: save the screens, timeframes, indicators with their settings and sizes under a name and switch between them. The ticker, watchlist and drawings stay as they are when you switch. A yellow dot means unsaved changes; "Back to the previous view" returns what was on the screen before the last switch.
 - Export to file / Import from file (in Layouts) moves everything to another browser or phone, or keeps a backup. The Twelve Data key is not in the file.
 - Watchlist saved locally.
-- Drawing tools on the left toolbar (a row on phones): trend line, ray, extended line, arrow, horizontal and vertical lines, parallel channel, regression trend, pitchfork, Fib retracement, trend-based Fib extension, Fib time zones, Fib speed fan, Gann fan, rectangle, ellipse, triangle, brush, text, price label, price/date ranges, long and short positions. Click the small corner arrow (or long-press) to pick a tool in a group. Click to place points or drag; select a drawing to move it, drag its handles, change color, width, dash or delete it. Magnet snaps to open/high/low/close; Ctrl+Z undoes, Del deletes. Drawings are saved per ticker and show on every timeframe and screen.
+- Drawing tools on the left toolbar (a row on phones): the 84 tools of TradingView's menus with its names, order, default colors, levels and settings, plus icons. Lines and channels, pitchforks, Fibonacci and Gann, chart patterns, Elliott waves, cycles, positions and forecasts, volume profiles, anchored VWAP, measuring, brushes, arrows, shapes, text and notes, table.
+- Every drawing has settings (double click or ⚙): style, text, coordinates, and the timeframes it shows on; "Save as default" keeps them for new ones. A small bar at the selected drawing changes color, width and line style, locks, copies, moves it to the front or back, or deletes it.
+- Toolbar: cursor types and eraser, ruler (Shift + click), zoom, weak or strong magnet (Ctrl switches it while drawing), stay in drawing mode, lock all, hide all, list of drawings, undo and redo. Keys: Alt+T trend line, Alt+H, Alt+J and Alt+V horizontal line, ray and vertical line, Alt+C cross line, Alt+F Fib retracement, Alt+Shift+R rectangle, Ctrl+Z / Ctrl+Y, Ctrl+C / Ctrl+V, arrows move the drawing, Shift keeps 45° or a square.
+- Drawings are saved per ticker and show on every timeframe and screen. Volume profiles are counted from smaller candles, so they can differ a little from TradingView. Not included: images and X posts, and drawing on indicator panes.
 
 ## BTC signals in Telegram
 `signals/` is a separate indicator for BTC/USDC. GitHub Actions runs it after the closes at 00:00, 08:00 and 16:00 UTC; it messages only on a change of position, plus a Monday summary and a report after the last day of each month (`report.py`: result of all accounts together, trades, delays, and a repeat of the month by the rules from a saved snapshot to check that nothing went wrong). A pinned legend in the chat lists the settings of each account. It keeps paper accounts on the `bot-state` branch and has no exchange keys. Statistics on history, not trading advice.
@@ -52,3 +55,5 @@ Single static file (`index.html`) using [Lightweight Charts](https://github.com/
 ![desktop](docs/screenshot-desktop.png)
 
 ![drawing tools](docs/drawing-tools.png)
+
+![drawing menus](docs/drawing-menus.png)
