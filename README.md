@@ -6,11 +6,13 @@ A personal, noise-free charting page: candles, chosen indicators, a local watchl
 
 ## Data
 - Crypto: Binance public API (Bybit as a fallback), no key needed. Tickers like `BTCUSDT` or just `BTC`.
+- Bybit EU: put `BYBIT:` in front, for example `BYBIT:BTCUSDC`. No key needed. The history of this pair there starts in June 2025; plain `BTCUSDC` comes from Binance and is longer.
 - US stocks: [Twelve Data](https://twelvedata.com/register) free key (800 requests a day), pasted into ⚙ Settings. The key stays in your browser's localStorage.
 
 ## Features
 - Timeframes 15m, 1H, 4H, 1D, 1W, 1M.
-- Indicators: volume, SMA (2), EMA, Bollinger Bands, RSI, Stochastic, MACD; periods in ⚙.
+- 95 indicators from TradingView's built-in list, with the same names, defaults and formulas: search them in the ƒx menu. The same indicator can be added several times; every one has its own lengths, source, levels, lines and colors (⚙ next to its name). 70 of them were compared with TradingView's own chart on BTCUSDT 1D on 2026-12-29 and agree within 0.2%. Totals that add up from the first candle (OBV, Accumulation/Distribution, PVT, NVI, PVI) have the same shape but another level, because less history is loaded.
+- Not included, because the free data does not have it or it needs other symbols: on-chain and fundamental data, open interest, funding, advance/decline, correlation, volume delta. Also not included: Technical Ratings, auto fib and auto trend lines.
 - Custom indicators (ƒx): JavaScript scripts that draw lines, histograms and buy/sell arrows, with signal statistics compared to any bar. Statistics on history, not trading advice.
 - 1 to 5 screens of the same ticker, each with its own timeframe, indicators and scale (triple-screen style). Click a screen to select it; the toolbar edits the selected screen.
 - Strategies on the chart (ƒx menu): the rules of the Telegram bot with a green/red background, LONG/SHORT labels and a table with the current state and the result on the loaded history after fees. A label with "?" means the candle has not closed yet. On the chart: the eye hides and shows the strategy, the gear opens the settings (every length, filter, stop, position size, cost and color), the cross removes it. Settings are kept per screen in the browser; "Bot settings" brings the defaults back. They never change the Telegram bot.
@@ -19,11 +21,17 @@ A personal, noise-free charting page: candles, chosen indicators, a local watchl
 - Indicator panes move up and down with the ▲▼ buttons on each pane.
 - Timeframe, indicators and number of screens are picked from dropdown menus.
 - Drag the line between screens, between the charts and the watchlist, or between panes to resize them. Double-click a line between screens or at the watchlist to reset it. Sizes are saved in the browser, separately for each number of screens.
+- Fib retracement, extension, time zones and speed fan have TradingView's levels and colors. Their ⚙ (or a double click) sets every level, its color, the background, reverse, extended lines, labels and levels by the log scale; "Save as default" keeps the set for new drawings.
 - RSI and Stochastic: a fixed 0 to 100 scale, shaded zones 0-30 and 70-100 and a dashed line at 50. The ⚙ on the pane changes the limits, colors and strength.
 - MACD histogram in four colors: green growing, light green shrinking, red falling, light red recovering.
 - Arithmetic or logarithmic scale of the price: the `log` button at the bottom right of the price chart.
+- Layouts menu: save the screens, timeframes, indicators with their settings and sizes under a name and switch between them. The ticker, watchlist and drawings stay as they are when you switch. A yellow dot means unsaved changes; "Back to the previous view" returns what was on the screen before the last switch.
+- Export to file / Import from file (in Layouts) moves everything to another browser or phone, or keeps a backup. The Twelve Data key is not in the file.
 - Watchlist saved locally.
-- Drawing tools on the left toolbar (a row on phones): trend line, ray, extended line, arrow, horizontal and vertical lines, parallel channel, regression trend, pitchfork, Fib retracement, trend-based Fib extension, Fib time zones, Fib speed fan, Gann fan, rectangle, ellipse, triangle, brush, text, price label, price/date ranges, long and short positions. Click the small corner arrow (or long-press) to pick a tool in a group. Click to place points or drag; select a drawing to move it, drag its handles, change color, width, dash or delete it. Magnet snaps to open/high/low/close; Ctrl+Z undoes, Del deletes. Drawings are saved per ticker and show on every timeframe and screen.
+- Drawing tools on the left toolbar (a row on phones): the 84 tools of TradingView's menus with its names, order, default colors, levels and settings, plus icons. Lines and channels, pitchforks, Fibonacci and Gann, chart patterns, Elliott waves, cycles, positions and forecasts, volume profiles, anchored VWAP, measuring, brushes, arrows, shapes, text and notes, table.
+- Every drawing has settings (double click or ⚙): style, text, coordinates, and the timeframes it shows on; "Save as default" keeps them for new ones. A small bar at the selected drawing changes color, width and line style, locks, copies, moves it to the front or back, or deletes it.
+- Toolbar: cursor types and eraser, ruler (Shift + click), zoom, weak or strong magnet (Ctrl switches it while drawing), stay in drawing mode, lock all, hide all, list of drawings, undo and redo. Keys: Alt+T trend line, Alt+H, Alt+J and Alt+V horizontal line, ray and vertical line, Alt+C cross line, Alt+F Fib retracement, Alt+Shift+R rectangle, Ctrl+Z / Ctrl+Y, Ctrl+C / Ctrl+V, arrows move the drawing, Shift keeps 45° or a square.
+- Drawings are saved per ticker and show on every timeframe and screen. Volume profiles are counted from smaller candles, so they can differ a little from TradingView. Not included: images and X posts, and drawing on indicator panes.
 
 ## BTC signals in Telegram
 `signals/` is a separate indicator for BTC/USDC. GitHub Actions runs it after the closes at 00:00, 08:00 and 16:00 UTC; it messages only on a change of position, plus a Monday summary and a report after the last day of each month (`report.py`: result of all accounts together, trades, delays, and a repeat of the month by the rules from a saved snapshot to check that nothing went wrong). A pinned legend in the chat lists the settings of each account. It keeps paper accounts on the `bot-state` branch and has no exchange keys. Statistics on history, not trading advice.
@@ -47,3 +55,5 @@ Single static file (`index.html`) using [Lightweight Charts](https://github.com/
 ![desktop](docs/screenshot-desktop.png)
 
 ![drawing tools](docs/drawing-tools.png)
+
+![drawing menus](docs/drawing-menus.png)
