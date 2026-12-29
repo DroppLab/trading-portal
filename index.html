@@ -1100,7 +1100,7 @@ def(BT,'ckstop','Chande Kroll Stop','Chande Kroll',0,[I('p','ATR length',10),F('
 def(BT,'chexit','Chandelier Exit','Chandelier',0,[I('n','Length',22),I('an','ATR length',22),F('k','ATR multiplier',3,0,50)],[['Long exit',BLU],['Short exit',ORG]],(X,s)=>{ const a=atrN(X,s.an); return [m2(hiN(X.high,s.n),a,(x,y)=>x-s.k*y),m2(loN(X.low,s.n),a,(x,y)=>x+s.k*y)]; });
 def(BT,'vstop','Volatility Stop','VStop',0,[len(20),src(),F('k','Multiplier',2,0.1,50)],[['Up trend','#009688',{t:'dots',w:2}],['Down trend','#f44336',{t:'dots',w:2}]],(X,s)=>{ const v=X[s.src], at=atrN(X,s.n), u=[],d=[]; let mx=v[0],mn=v[0],up=true,st=0; v.forEach((x,i)=>{ const a=at[i]!=null?at[i]*s.k:X.tr[i]; mx=Math.max(mx,x); mn=Math.min(mn,x); st=up?Math.max(st,mx-a):Math.min(st,mn+a); const w=x-st>=0; if (w!==up){ mx=mn=x; st=w?mx-a:mn+a; } up=w; u.push(up?st:null); d.push(up?null:st); }); return [u,d]; });
 def(BT,'alli','Williams Alligator','Alligator',0,[I('a','Jaw length',13),I('b','Teeth length',8),I('c','Lips length',5),I('oa','Jaw offset',8,-100,500),I('ob','Teeth offset',5,-100,500),I('oc','Lips offset',3,-100,500)],[['Jaw',BLU,{sh:'oa'}],['Teeth','#e91e63',{sh:'ob'}],['Lips','#66bb6a',{sh:'oc'}]],(X,s)=>[rmaN(X.hl2,s.a),rmaN(X.hl2,s.b),rmaN(X.hl2,s.c)],{lg:['a','b','c']});
-def(BT,'linreg','Linear Regression Channel','LinReg',0,[I('n','Length',100,2),F('u','Upper deviation',2,0,50),F('d','Lower deviation',2,0,50),src()],[['Base','#f23645'],['Upper',BLU],['Lower',BLU]],(X,s)=>{ const v=X[s.src], n=Math.min(s.n,X.n), a=X.n-n, nul=()=>new Array(X.n).fill(null), o=[nul(),nul(),nul()]; let sx=0,sy=0,sxy=0,sxx=0; for(let i=0;i<n;i++){ sx+=i; sy+=v[a+i]; sxy+=i*v[a+i]; sxx+=i*i; } const k=(n*sxy-sx*sy)/(n*sxx-sx*sx||1), q=(sy-k*sx)/n; let e=0; for(let i=0;i<n;i++) e+=(v[a+i]-q-k*i)**2; e=Math.sqrt(e/n); for(let i=0;i<n;i++){ const y=q+k*i; o[0][a+i]=y; o[1][a+i]=y+e*s.u; o[2][a+i]=y-e*s.d; } return o; },{fill:[[1,0,BLU,15],[0,2,'#f23645',15]],lg:['n']});
+def(BT,'linreg','Linear Regression Channel','LinReg',0,[I('n','Length',100,2),F('u','Upper deviation',2,0,50),F('d','Lower deviation',2,0,50),src(),['el','Extend lines to the right',true],['pe',"Show Pearson's R",true]],[['Base','#f23645',{t:'ray'}],['Upper',BLU,{t:'ray'}],['Lower',BLU,{t:'ray'}]],(X,s)=>{ const v=X[s.src], n=Math.min(s.n,X.n), a=X.n-n, nul=()=>new Array(X.n).fill(null), o=[nul(),nul(),nul()]; let sx=0,sy=0,sxy=0,sxx=0,syy=0; for(let i=0;i<n;i++){ sx+=i; sy+=v[a+i]; sxy+=i*v[a+i]; sxx+=i*i; syy+=v[a+i]**2; } const k=(n*sxy-sx*sy)/(n*sxx-sx*sx||1), q=(sy-k*sx)/n, R=(n*sxy-sx*sy)/(Math.sqrt((n*sxx-sx*sx)*(n*syy-sy*sy))||1); let e=0; for(let i=0;i<n;i++) e+=(v[a+i]-q-k*i)**2; e=Math.sqrt(e/n); for(let i=0;i<n;i++){ const y=q+k*i; o[0][a+i]=y; o[1][a+i]=y+e*s.u; o[2][a+i]=y-e*s.d; } if (s.pe) o.txt={i:a,v:o[2][a],t:Math.abs(R).toFixed(4)}; return o; },{fill:[[1,0,BLU,15],[0,2,'#f23645',15]],lg:['n']});
 /* levels and patterns */
 def(LP,'pivots','Pivot Points Standard','Pivots',0,[['ty','Type','Traditional',['Traditional','Fibonacci','Woodie','Classic','DM','Camarilla'].map(x=>[x,x])],['an','Pivots timeframe','Auto',[['Auto','Auto'],['D','Daily'],['W','Weekly'],['M','Monthly'],['Q','Quarterly'],['Y','Yearly']]],I('bk','Number of pivots back',15,1,200)],['P','R1','S1','R2','S2','R3','S3','R4','S4','R5','S5'].map(x=>[x,'#fb8c00',{t:'step'}]),(X,s)=>{
     const per=s.an!=='Auto'?s.an:/^15m$/.test(X.tf)?'D':/H$/.test(X.tf)?'W':X.tf==='1D'?'M':'Y', G=[]; X.t.forEach((t,i)=>{ const k=periodKey(t,per); let g=G[G.length-1]; if (!g||g.k!==k){ g={k,a:i,o:X.open[i],h:-Infinity,l:Infinity}; G.push(g); } g.h=Math.max(g.h,X.high[i]); g.l=Math.min(g.l,X.low[i]); g.c=X.close[i]; g.b=i; });
@@ -1231,10 +1231,15 @@ class IxLayer {
   attached(p){ this.p=p; } detached(){ this.p=null; } paneViews(){ return this.v; } updateAllViews(){}
   set(d){ this.d=d; if (this.p) this.p.requestUpdate(); }
   range(n){ const r=this.p.chart.timeScale().getVisibleLogicalRange(); return r?[Math.max(0,Math.floor(r.from)-1),Math.min(n-1,Math.ceil(r.to)+1)]:[0,-1]; }
+  /* a line set by its two ends is straight on the screen on any price scale, as in TradingView */
+  ray(a,el,W){ const ts=this.p.chart.timeScale(), y=v=>this.p.series.priceToCoordinate(v), i0=a.findIndex(v=>v!=null); if (i0<0) return null; let i1=a.length-1; while(a[i1]==null) i1--; if (i1<=i0) return null;
+    const p=[ts.logicalToCoordinate(i0),y(a[i0])], q=[ts.logicalToCoordinate(i1),y(a[i1])]; if ([...p,...q].some(v=>v==null||!isFinite(v))||q[0]<=p[0]) return null; return [p,el&&q[0]<W?[W,q[1]+(q[1]-p[1])*(W-q[0])/(q[0]-p[0])]:q]; }
+  autoscaleInfo(a,b){ let lo=Infinity,hi=-Infinity; for (const l of this.d?this.d.lines:[]) if (l.t==='ray') for (let i=Math.max(0,Math.floor(a));i<=b&&i<l.a.length;i++) if (l.a[i]!=null){ lo=Math.min(lo,l.a[i]); hi=Math.max(hi,l.a[i]); } return hi>=lo?{priceRange:{minValue:lo,maxValue:hi}}:null; }
   fills(c,size){
     if (!this.d||!this.p) return; const ts=this.p.chart.timeScale(), x=i=>ts.logicalToCoordinate(i), y=v=>this.p.series.priceToCoordinate(v);
     for (const b of this.d.bands){ const t=y(Math.max(b.a,b.b)), q=y(Math.min(b.a,b.b)); if (t==null||q==null) continue; c.fillStyle=b.c; c.fillRect(0,t,size.width,q-t); }
-    for (const f of this.d.fills){ const n=Math.max(f.a.length,f.b.length), [i0,i1]=this.range(n+Math.max(0,f.sh)); let P=null;
+    for (const f of this.d.fills){ if (f.ray){ const A=this.ray(f.a,f.el,size.width), B=this.ray(f.b,f.el,size.width); if (A&&B){ c.fillStyle=f.c; c.beginPath(); c.moveTo(...A[0]); c.lineTo(...A[1]); c.lineTo(...B[1]); c.lineTo(...B[0]); c.fill(); } continue; }
+      const n=Math.max(f.a.length,f.b.length), [i0,i1]=this.range(n+Math.max(0,f.sh)); let P=null;
       const flush=()=>{ if (P&&P.up.length>1){ c.fillStyle=P.c; c.beginPath(); P.up.forEach((p,k)=>k?c.lineTo(...p):c.moveTo(...p)); P.dn.reverse().forEach(p=>c.lineTo(...p)); c.fill(); } P=null; };
       for(let i=i0;i<=i1;i++){ const a=f.a[i-f.sh], b=f.b[i-f.sh]; if (a==null||b==null){ flush(); continue; }
         const X=x(i), ya=y(a), yb=y(b); if (X==null||ya==null||yb==null){ flush(); continue; } const col=f.c2&&a<b?f.c2:f.c;
@@ -1244,6 +1249,7 @@ class IxLayer {
   lines(c,size){
     if (!this.d||!this.p) return; const ts=this.p.chart.timeScale(), x=i=>ts.logicalToCoordinate(i), y=v=>this.p.series.priceToCoordinate(v), half=(ts.options().barSpacing||6)/2;
     for (const l of this.d.lines){ const [i0,i1]=this.range(l.a.length); c.strokeStyle=c.fillStyle=l.c; c.lineWidth=l.w; let on=false; c.beginPath();
+      if (l.t==='ray'){ const R=this.ray(l.a,l.el,size.width); if (R){ c.moveTo(...R[0]); c.lineTo(...R[1]); c.stroke(); if (l.txt){ c.font='12px system-ui,sans-serif'; c.textAlign='center'; c.fillText(l.txt.t,R[0][0],R[0][1]+16); c.textAlign='start'; } } continue; }
       for(let i=i0;i<=i1;i++){ const v=l.a[i]; if (v==null){ on=false; continue; } const X=x(i), Y=y(v); if (X==null||Y==null){ on=false; continue; }
         if (l.t==='dots'){ c.moveTo(X+l.w*.6+.5,Y); c.arc(X,Y,l.w*.6+.5,0,7); }
         else if (l.t==='step'){ const st=!on||l.a[i-1]!==v; if (st) c.moveTo(X-half,Y); c.lineTo(X+half,Y); if (st&&l.name&&(i===0||l.a[i-1]!==v)){ c.font='11px system-ui,sans-serif'; c.fillText(l.name,X-half+3,Y-3); } on=true; }
@@ -1303,7 +1309,7 @@ class Screen {
     for (const it of this.cfg.ix){
       const d=LIB[it.k], s=ixParams(it.k,it.s), pane=d.pane?chart.panes().length:0, x={it,d,s,ser:[],host:null,res:null}; this.xs.push(x);
       d.pl.forEach(([t,c,o={}],i)=>{ const on=s['v'+i], base={priceLineVisible:false, lastValueVisible:!!d.pane&&i===(d.pl.length>1&&o.t==='hist'?-1:0)&&on, visible:on};
-        if (/^(gap|step|dots|none)$/.test(o.t)) return x.ser.push(null);
+        if (/^(gap|step|dots|none|ray)$/.test(o.t)) return x.ser.push(null);
         const vol=/^vol/.test(o.t), h=o.t==='hist'||o.t==='vol', z=vol?{priceScaleId:'vol', priceFormat:{type:'volume'}}:{};
         const q=h ? chart.addSeries(LW.HistogramSeries, Object.assign(base,{color:s['c'+i]||c},z), pane)
           : chart.addSeries(LW.LineSeries, Object.assign(base,{color:s['c'+i], lineWidth:s['w'+i], crosshairMarkerVisible:false},z), pane);
@@ -1337,13 +1343,13 @@ class Screen {
       let mx=0; r.forEach((a,i)=>{ if (x.ser[i]) for(let j=Math.max(0,n-100);j<n;j++) if (a[j]!=null) mx=Math.max(mx,Math.abs(a[j])); });
       const pf=d.fmt==='vol'?{type:'volume'}:{type:'price',precision:mx<.01?6:mx<2?4:2,minMove:mx<.01?1e-6:mx<2?1e-4:.01};
       r.forEach((a,i)=>{ const [t,,o={}]=d.pl[i], q=x.ser[i], sh=shs[i], col=r.col&&r.col[i];
-        if (!q){ if (o.t!=='none'&&s['v'+i]) lines.push({t:o.t,a,c:s['c'+i],w:s['w'+i],name:d.names?t:''}); return; }
+        if (!q){ if (o.t!=='none'&&s['v'+i]) lines.push({t:o.t,a,c:s['c'+i],w:s['w'+i],name:d.names?t:'',el:s.el,txt:i===2&&r.txt}); return; }
         if (d.pane) q.applyOptions({priceFormat:pf});
         const out=[]; for(let j=0;j<a.length;j++){ const k=j+sh; if (a[j]==null||k<0) continue; const z={time:T(k),value:a[j]}; if (col&&col[j]) z.color=col[j]; out.push(z); }
         if (s['v'+i]&&sh>0&&a.length) this.shift=Math.max(this.shift,sh); q.setData(out); });
       const al=v=>Math.round(v*2.55).toString(16).padStart(2,'0'), bg=s.bg, bands=[], fills=[];
       if (bg&&d.band) bands.push({a:s['ll'+d.band[0]],b:s['ll'+d.band[1]],c:s.bc0+al(s.bo)});
-      if (bg&&d.fill) (Array.isArray(d.fill[0])?d.fill:[d.fill]).forEach((f,i)=>fills.push({a:r[f[0]],b:r[f[1]],sh:shs[f[0]],c:s['bc'+i]+al(s.bo),c2:f[4]?s['bd'+i]+al(s.bo):null}));
+      if (bg&&d.fill) (Array.isArray(d.fill[0])?d.fill:[d.fill]).forEach((f,i)=>fills.push({a:r[f[0]],b:r[f[1]],sh:shs[f[0]],ray:(d.pl[f[0]][2]||{}).t==='ray',el:s.el,c:s['bc'+i]+al(s.bo),c2:f[4]?s['bd'+i]+al(s.bo):null}));
       x.layer.set({lines,fills,bands});
       const mark=([i,side,shape,color,text])=>({time:bars[i].time,position:side>0?'aboveBar':'belowBar',shape,color,text:text||'',size:shape==='circle'?.4:1});
       (r.marks||[]).forEach(m=>{ if (d.pl.some((_,i)=>s['c'+i]===m[3]&&s['v'+i])) this.xmarks.push(mark(m)); });
@@ -2005,7 +2011,7 @@ const sLine=(el,er,re='n',info=false)=>()=>[['Style',[fLine(FC.b),...fExt(el,er)
 const sAxis=(v,time,price)=>()=>[['Style',[fLine(FC.b),...(price?[['pr','Price label',true]]:[]),...(time?[['tm','Time label',true]]:[])]],...(v?[fTxt(FC.b,time?14:12,{h:'c',v})]:[])];
 const sChan=c=>()=>[['Style',[fLine(c),...fExt(),fRow('Line ends',['le','Left end','n',ENDS],['re','Right end','n',ENDS]),['pl','Prices',false],fBg(c)]],fTxt(c,14,{h:'l',v:'b'})];
 const sFork=k=>()=>[['Style',[['kind','Kind',k,[['o','Original'],['s','Schiff'],['m','Modified Schiff'],['i','Inside']]],['eb','Extend lines back',false],fLine(FC.r,2,0,'m','Median')]],['Levels',[fRow('Levels',['w','Width',2,1,20,1],['ls','Style',0,LSO]),...fLv(FPF)]],['Colors',[fOne,fShade()]]];
-const sFib=ext=>()=>[['Levels',[fRow('Levels line',['w','Width',2,1,20,1],['ls','Style',0,LSO]),...fLv(FLV)]],['Lines',[fTrend(),fOne,['exl','Extend lines left',false],['exr','Extend lines right',false],['rev','Reverse',false],['log','Fib levels based on log scale',false],fShade()]],
+const sFib=ext=>()=>[['Levels',[fRow('Levels line',['w','Width',2,1,20,1],['ls','Style',0,LSO]),...fLv(FLV)]],['Lines',[fTrend(),fOne,['exl','Extend lines left',false],['exr','Extend lines right',false],['rev','Reverse',false],['log','Fib levels follow the log scale',true],fShade()]],
   ['Labels',[['pr','Prices',true],['lt','Levels','v',[['v','Values'],['p','Percents'],['n','None']]],['lp','Labels','l',HA],['lv','Label height','m',VA],['fz','Font size',12,6,60,1]]]];
 const sLev=(l,o={})=>()=>[['Levels',[fRow('Levels line',['w','Width',2,1,20,1],['ls','Style',0,LSO]),...fLv(l)]],['Lines',[...(o.tl===false?[]:[fTrend(true,o.tls??1)]),fOne,...(o.x||[]),o.bg===false?fRow('Background',['bg','Background',false],['bo','Background opacity, %',20,0,100,1]):fShade()]],['Labels',[['lb','Levels',true],...(o.lb||[]),['fz','Font size',12,6,60,1]]]];
 const SIDES=[['lbl','Left labels',true],['lbr','Right labels',true],['lbt','Top labels',true],['lbb','Bottom labels',true]];
@@ -2269,7 +2275,9 @@ DR.fibtrendtime=x=>{ const t=x.d.pts.map(p=>x.dl.t2l(p.t)); times(x,t[2],t[1]-t[
 const sides=(x,pl,tl,py,tx,x0,x1,y0,y1)=>{ const Q=x.Q,m=Math.min(x0,x1),M=Math.max(x0,x1),t=Math.min(y0,y1),B=Math.max(y0,y1), z={z:Q.fz};
   pl.forEach(([l,c])=>{ const y=py(l)+Q.fz*.35; if (Q.lbl) x.TX(m-6,y,String(l),{...z,c,a:'end'}); if (Q.lbr) x.TX(M+6,y,String(l),{...z,c}); });
   tl.forEach(([l,c])=>{ const X=tx(l); if (Q.lbt) x.TX(X,t-6,String(l),{...z,c,a:'middle'}); if (Q.lbb) x.TX(X,B+Q.fz+4,String(l),{...z,c,a:'middle'}); }); };
-DR.fibfan=x=>{ const Q=x.Q,[O,E]=Q.rev?[x.P[1],x.P[0]]:x.P, dx=E[0]-O[0], dy=E[1]-O[1], pl=fibLv(Q,FFN.length), tl=fibLv(Q,FFN.length,'t'), py=l=>E[1]-dy*l, tx=l=>E[0]-dx*l;
+/* TradingView takes the levels of these two tools as parts of the price (also on the log scale) and of whole bars */
+const part=(x,i,j)=>{ if (x.Q.rev) [i,j]=[j,i]; const p=x.d.pts, a=p[i], b=p[j], l0=x.dl.t2l(a.t), l1=x.dl.t2l(b.t); return {py:l=>{ const y=x.s.ser.c.priceToCoordinate(a.p+(b.p-a.p)*l); return y==null||!isFinite(y)?x.P[i][1]:y; }, tx:l=>x.dl.lx(Math.round(l0+(l1-l0)*l))}; };
+DR.fibfan=x=>{ const Q=x.Q,[O,E]=Q.rev?[x.P[1],x.P[0]]:x.P, dx=E[0]-O[0], dy=E[1]-O[1], pl=fibLv(Q,FFN.length), tl=fibLv(Q,FFN.length,'t'), {py,tx}=part(x,1,0);
   if (Q.grid){ const z=stk(Q.gc,Q.gw,Q.gs); pl.forEach(([l])=>x.L([O[0],py(l)],[E[0],py(l)],z,false)); tl.forEach(([l])=>x.L([tx(l),O[1]],[tx(l),E[1]],z,false)); }
   const far=p=>x.ext(O,p)[1], fan=(l,pt)=>{ let pv=null; for (const [v,c] of l){ const p=pt(v); if (p[0]===O[0]&&p[1]===O[1]) continue; const q=far(p); if (Q.bg&&pv) x.PA(PL([O,pv,q],1),'stroke="none"',false,fa(c,Q.bo)); pv=q; x.L(O,q,stk(c,Q.w,Q.ls)); } };
   fan(pl,l=>[E[0],py(l)]); fan(tl,l=>[tx(l),E[1]]); sides(x,pl,tl,py,tx,O[0],E[0],O[1],E[1]); };
@@ -2285,7 +2293,7 @@ const wedge=(x,lv,lab,fill)=>{ const {Q,P:[a,b,e]}=x, R=hyp(a,b), t0=Math.atan2(
 DR.fibwedge=x=>{ const Q=x.Q, z=stk(Q.tlc,Q.tlw,Q.tls), k=wedge(x,fibLv(Q,FWD.length),Q.lb); if (Q.tl){ x.L(x.P[0],k[0],z); x.L(x.P[0],k[1],z); } };
 DR.sector=x=>{ const Q=x.Q, [a,b]=x.P, R=hyp(a,b), id='g'+x.id; x.O.push(`<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${a[0]}" cy="${a[1]}" r="${R||1}"><stop offset="0" stop-color="${Q.bc}" stop-opacity="${Q.bo/100}"/><stop offset="1" stop-color="${Q.bc2}" stop-opacity="${Q.bo/100}"/></radialGradient></defs>`);
   const k=wedge(x,[[1,Q.c]],false,`url(#${id})`); x.L(a,k[0]); x.L(a,k[1]); };
-DR.gannbox=x=>{ const Q=x.Q,[a,b]=x.P, [O,E]=Q.rev?[b,a]:[a,b], pl=fibLv(Q,FFN.length), tl=fibLv(Q,FFN.length,'t'), py=l=>O[1]+(E[1]-O[1])*l, tx=l=>O[0]+(E[0]-O[0])*l; let pv=null;
+DR.gannbox=x=>{ const Q=x.Q,[a,b]=x.P, [O,E]=Q.rev?[b,a]:[a,b], pl=fibLv(Q,FFN.length), tl=fibLv(Q,FFN.length,'t'), {py,tx}=part(x,0,1); let pv=null;
   for (const [l,c] of pl){ if (Q.bg&&pv!=null) x.PA(`M${a[0]} ${py(pv)}H${b[0]}V${py(l)}H${a[0]}Z`,'stroke="none"',false,fa(c,Q.bo)); pv=l; } pv=null;
   for (const [l,c] of tl){ if (Q.bgt&&pv!=null) x.PA(`M${tx(pv)} ${a[1]}V${b[1]}H${tx(l)}V${a[1]}Z`,'stroke="none"',false,fa(c,Q.bt)); pv=l; }
   if (Q.an){ const z=stk(Q.gc,1,0); for (const p of [O,E,[O[0],E[1]],[E[0],O[1]]]){ const o=[p[0]===O[0]?E[0]:O[0],p[1]===O[1]?E[1]:O[1]]; tl.forEach(([l])=>x.L(p,[tx(l),o[1]],z,false)); pl.forEach(([l])=>x.L(p,[o[0],py(l)],z,false)); } }
@@ -2335,11 +2343,11 @@ DR.forecast=x=>{ const {Q,d,s,P:[a,b]}=x,[p,q]=d.pts, dp=q.p-p.p, up=dp>=0; x.PA
   x.BX(a[0],up?a[1]+8:a[1]-46,[x.fp(p.p),dDate(p.t,s.cfg.tf)],{a:'middle',bg:Q.sc,c:Q.st,z:12,hit:1}); const ty=up?b[1]-48:b[1]+10, w=x.BX(b[0],ty,[`${x.fp(dp)} (${(dp/p.p*100).toFixed(2)}%) in ${fmtDur(Math.abs(q.t-p.t))}`,`${x.fp(q.p)} · ${dDate(q.t,s.cfg.tf)}`],{a:'middle',bg:Q.gc,c:Q.gt,z:12,hit:1});
   const i0=Math.ceil(x.dl.t2l(p.t)), i1=x.dl.t2l(q.t), n=s.bars.length-1; let hitT=false; for (let i=Math.max(0,i0+1);i<=Math.min(n,i1);i++) if (up?s.bars[i].high>=q.p:s.bars[i].low<=q.p){ hitT=true; break; }
   if (hitT||i1<=n) x.BX(b[0],up?ty-24:ty+w[1]+3,[hitT?'SUCCESS':'FAILURE'],{a:'middle',bg:hitT?Q.yc:Q.nc,c:hitT?Q.yt:Q.nt,z:12,b:1,w:w[0]}); };
-DR.bars=x=>{ const {Q,d,P:[a,b]}=x; if (!d.bp) return x.PA(`M${a[0]} 0H${b[0]}V${x.H}H${a[0]}Z`,'stroke="none"',false,fa(Q.c,15)); const B=Q.mi?d.bp.slice().reverse():d.bp, n=B.length, v0=B[0][3], v1=B[n-1][3], p0=d.pts[0].p, p1=d.pts[1].p, k=(d.sc||1)*(Q.fl?-1:1), y=v=>x.s.ser.c.priceToCoordinate(p0+(v-v0)*k), X=i=>a[0]+(b[0]-a[0])*i/(n-1), g=Math.max(1,Math.abs(b[0]-a[0])/(n-1)*.35);
+DR.bars=x=>{ const {Q,d,P:[a,b]}=x; if (!d.bp) return x.PA(`M${a[0]} 0H${b[0]}V${x.H}H${a[0]}Z`,'stroke="none"',false,fa(Q.c,15)); const B=Q.mi?d.bp.slice().reverse():d.bp, n=B.length, v0=B[0][3], v1=B[n-1][3], cy=v=>x.s.ser.c.priceToCoordinate(v), e0=cy(d.bp[0][3]), e1=cy(d.bp[n-1][3]), k=(Math.abs(e1-e0)>.5?(b[1]-a[1])/(e1-e0):1)*(Q.fl?-1:1), y=v=>a[1]+(cy(v)-cy(v0))*k, X=i=>a[0]+(b[0]-a[0])*i/(n-1), g=Math.max(1,Math.abs(b[0]-a[0])/(n-1)*.35);
   const f={c:r=>r[3],o:r=>r[0],h:r=>r[1],l:r=>r[2],m:r=>(r[1]+r[2])/2}[Q.md]; if (f){ const l=B.map((r,i)=>[X(i),y(f(r))]).filter(p=>isFinite(p[1])); x.PA(PL(l)); } else { let s=''; B.forEach((r,i)=>{ s+=Q.md==='hl'?`M${X(i)} ${y(r[1])}V${y(r[2])}`:`M${X(i)-g} ${y(r[0])}H${X(i)}V${y(r[3])}H${X(i)+g}M${X(i)} ${y(r[1])}V${y(r[2])}`; }); x.PA(s,stk(Q.c,Q.w,0)); }
   x.hp=[[X(0),y(v0),0],[X(n-1),y(v1),1]]; };
 DR.ghost=x=>{ const {Q,d,s}=x, B=s.bars.slice(-50), av=B.reduce((t,b)=>t+b.high-b.low,0)/(B.length||1)*Q.hl/100, y=v=>s.ser.c.priceToCoordinate(v), L=d.pts.map(p=>Math.round(x.dl.t2l(p.t))); let sd=0; for (const c of String(d.id||'p')) sd=(sd*31+c.charCodeAt(0))>>>0; const rnd=()=>{ sd=(sd*1664525+1013904223)>>>0; return sd/4294967296; };
-  const bw=Math.max(1,(x.dl.lx(1)-x.dl.lx(0))*.35), out=[]; let o=d.pts[0].p, cnt=0; for (let k=1;k<L.length;k++){ const st=Math.sign(L[k]-L[k-1])||1, n=Math.abs(L[k]-L[k-1]); for (let i=k===1?0:1;i<=n&&cnt<800;i++,cnt++){ const c=d.pts[k-1].p+(d.pts[k].p-d.pts[k-1].p)*(n?i/n:1)+(rnd()-.5)*av*Q.vr/50, h=Math.max(o,c)+rnd()*av*.4, l=Math.min(o,c)-rnd()*av*.4, X=x.dl.lx(L[k-1]+st*i), up=c>=o, bc=Q.bd?(up?Q.ub:Q.db):'none'; if (Q.wk) out.push(`<path d="M${X} ${y(h)}V${y(Math.max(o,c))}M${X} ${y(Math.min(o,c))}V${y(l)}" stroke="${Q.kc}"/>`); const t=y(Math.max(o,c)), z=y(Math.min(o,c)); out.push(`<rect x="${X-bw}" y="${t}" width="${bw*2}" height="${Math.max(1,z-t)}" fill="${up?Q.uc:Q.dc}" stroke="${bc}"/>`); o=c; } }
+  const bw=Math.max(1,(x.dl.lx(1)-x.dl.lx(0))*.35), out=[]; let o=d.pts[0].p, cnt=0; for (let k=1;k<L.length;k++){ const st=Math.sign(L[k]-L[k-1])||1, n=Math.abs(L[k]-L[k-1]); for (let i=k===1?0:1;i<=n&&cnt<800;i++,cnt++){ const c=s.ser.c.coordinateToPrice(x.P[k-1][1]+(x.P[k][1]-x.P[k-1][1])*(n?i/n:1))+(rnd()-.5)*av*Q.vr/50, h=Math.max(o,c)+rnd()*av*.4, l=Math.min(o,c)-rnd()*av*.4, X=x.dl.lx(L[k-1]+st*i), up=c>=o, bc=Q.bd?(up?Q.ub:Q.db):'none'; if (Q.wk) out.push(`<path d="M${X} ${y(h)}V${y(Math.max(o,c))}M${X} ${y(Math.min(o,c))}V${y(l)}" stroke="${Q.kc}"/>`); const t=y(Math.max(o,c)), z=y(Math.min(o,c)); out.push(`<rect x="${X-bw}" y="${t}" width="${bw*2}" height="${Math.max(1,z-t)}" fill="${up?Q.uc:Q.dc}" stroke="${bc}"/>`); o=c; } }
   x.O.push(`<g opacity="${Q.go/100}">${out.join('')}</g>`); x.PA(PL(x.P),stk(FC.g,1,0)); };
 DR.avwap=x=>{ const {Q,s,d}=x,B=s.bars,i0=Math.max(0,Math.round(x.dl.t2l(d.pts[0].t))), f=srcOf[Q.src]; if (i0>=B.length) return x.L([x.P[0][0],0],[x.P[0][0],x.H],stk(Q.c,1,1)); let v=0,pv=0,p2=0; const M=[],SD=[],X=[]; for (let i=i0;i<B.length;i++){ const w=B[i].volume||0, p=f(B[i]); v+=w; pv+=p*w; p2+=p*p*w; const m=v?pv/v:p; M.push(m); SD.push(Q.bm==='pc'?m/100:v?Math.sqrt(Math.max(0,p2/v-m*m)):0); X.push(x.dl.lx(i)); }
   const y=q=>s.ser.c.priceToCoordinate(q), vis=X.map((q,i)=>i).filter(i=>X[i]>-60&&X[i]<x.W+60), ln=k=>vis.map(i=>[X[i],y(M[i]+k*SD[i])]).filter(p=>p[1]!=null&&isFinite(p[1]));
@@ -2618,6 +2626,7 @@ class DrawLayer {
     if (T==='regression'||T==='frvp'||T==='avp'||T==='vline'){ P[k].t=q.t; return; }
     if (T==='avwap'){ P[0]={t:q.t,p:P[0].p}; return; }
     if (T==='hline'){ P[0].p=q.p; return; }
+    if (T==='bars'&&k===1){ const Q=dP(d); P[1]=!!Q.fl!==!!Q.mi?this.raw(mx,2*o[0].y-my):q; return; }
     if (T==='cycles'&&k===1){ P[1].t=q.t; return; }
     if (T==='signpost'){ if (k===0){ P[0]=q; P[1].t=q.t; } else P[1].p=+this.s.ser.c.coordinateToPrice(my); return; }
     if (T==='rect'&&k>1){ if (k===2){ P[0].t=q.t; P[1].p=q.p; } if (k===3){ P[1].t=q.t; P[0].p=q.p; } if (k===4) P[0].t=q.t; if (k===5) P[1].t=q.t; if (k===6) P[0].p=q.p; if (k===7) P[1].p=q.p; return; }

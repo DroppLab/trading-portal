@@ -21,7 +21,8 @@ A personal, noise-free charting page: candles, chosen indicators, a local watchl
 - Indicator panes move up and down with the ▲▼ buttons on each pane.
 - Timeframe, indicators and number of screens are picked from dropdown menus.
 - Drag the line between screens, between the charts and the watchlist, or between panes to resize them. Double-click a line between screens or at the watchlist to reset it. Sizes are saved in the browser, separately for each number of screens.
-- Fib retracement, extension, time zones and speed fan have TradingView's levels and colors. Their ⚙ (or a double click) sets every level, its color, the background, reverse, extended lines, labels and levels by the log scale; "Save as default" keeps the set for new drawings.
+- Fib retracement, extension, time zones and speed fan have TradingView's levels and colors. Their ⚙ (or a double click) sets every level, its color, the background, reverse, extended lines, and labels; "Save as default" keeps the set for new drawings.
+- Price scale: on the `log` scale Fib retracement and trend-based extension count their levels by the logarithm, on the regular one by the price ("Fib levels follow the log scale" in their settings, on by default; TradingView has the same switch, off by default). The other tools and the linear regression channel keep TradingView's geometry on both scales. Indicator and oscillator values do not depend on the scale.
 - RSI and Stochastic: a fixed 0 to 100 scale, shaded zones 0-30 and 70-100 and a dashed line at 50. The ⚙ on the pane changes the limits, colors and strength.
 - MACD histogram in four colors: green growing, light green shrinking, red falling, light red recovering.
 - Arithmetic or logarithmic scale of the price: the `log` button at the bottom right of the price chart.
